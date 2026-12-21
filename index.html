@@ -1369,36 +1369,47 @@ svg.svg-chart {
           네이버가 직접 파는 건 전산실 상면이 아니라 GPU 연산 자원(AI 팩토리 · GPUaaS)입니다. 엔비디아 <strong>B300·베라루빈</strong>을 확보해 AI 모델 학습·추론 연산을 기업에 공급하고, 장기 마진율 <strong>20% 이상</strong>을 목표로 합니다.
         </div>
         <div style="margin:2px 0 4px;">
-          <svg class="svg-chart" viewBox="0 0 600 356" role="img" aria-label="네이버 AI 컴퓨팅 파워 생산 흐름도">
-            <rect x="0" y="0" width="600" height="356" rx="8" fill="var(--surface-alt)"/>
-            <text x="20" y="18" fill="var(--ink-muted)" font-size="10">컴퓨팅 파워를 만드는 순서 — 남의 전산실에서 남의 칩으로</text>
+          <svg class="svg-chart" viewBox="0 0 600 392" role="img" aria-label="네이버 AI 컴퓨팅 파워 생산 구조도">
+            <rect x="0" y="0" width="600" height="392" rx="8" fill="var(--surface-alt)"/>
+            <text x="20" y="18" fill="var(--ink-muted)" font-size="10">셋을 더하면 AI 팩토리 — 컴퓨팅 파워가 나오는 구조</text>
 
-            <rect x="60" y="34" width="480" height="58" rx="5" fill="var(--surface)" stroke="var(--teal)" stroke-width="1.4"/>
-            <text x="80" y="56" fill="var(--teal)" font-size="11.5" font-weight="700">① 수도권 임차 상면</text>
-            <text x="80" y="74" fill="var(--ink)" font-size="9.5">LG CNS 죽전·삼송, 다우기술 죽전 3곳 · 7~9년 장기 · 1조 1,900억 원 이상</text>
+            <circle cx="120" cy="118" r="54" fill="var(--surface)" stroke="var(--teal)" stroke-width="1.5"/>
+            <text x="120" y="106" text-anchor="middle" fill="var(--teal)" font-size="11" font-weight="700">임차 상면</text>
+            <text x="120" y="124" text-anchor="middle" fill="var(--ink)" font-size="9">죽전·삼송</text>
+            <text x="120" y="138" text-anchor="middle" fill="var(--ink-muted)" font-size="8.5">LG CNS · 다우기술</text>
 
-            <path d="M300 92 V108" fill="none" stroke="var(--line-strong)" stroke-width="1.5"/>
-            <polygon points="295,103 305,103 300,113" fill="var(--line-strong)"/>
+            <text x="210" y="126" text-anchor="middle" fill="var(--ink-muted)" font-size="22" font-weight="300">+</text>
 
-            <rect x="60" y="112" width="480" height="58" rx="5" fill="var(--surface)" stroke="var(--brass)" stroke-width="1.4"/>
-            <text x="80" y="134" fill="var(--brass)" font-size="11.5" font-weight="700">② 전력 · 냉각 · 네트워크 설비</text>
-            <text x="80" y="152" fill="var(--ink)" font-size="9.5">네이버클라우드가 직접 시공·운영 · MW 단위 전력 확보가 먼저</text>
+            <circle cx="300" cy="118" r="54" fill="var(--surface)" stroke="var(--brass)" stroke-width="1.5"/>
+            <text x="300" y="106" text-anchor="middle" fill="var(--brass)" font-size="11" font-weight="700">전력 · 냉각</text>
+            <text x="300" y="124" text-anchor="middle" fill="var(--ink)" font-size="9">MW 단위</text>
+            <text x="300" y="138" text-anchor="middle" fill="var(--ink-muted)" font-size="8.5">전력 확보가 먼저</text>
 
-            <path d="M300 170 V186" fill="none" stroke="var(--line-strong)" stroke-width="1.5"/>
-            <polygon points="295,181 305,181 300,191" fill="var(--line-strong)"/>
+            <text x="390" y="126" text-anchor="middle" fill="var(--ink-muted)" font-size="22" font-weight="300">+</text>
 
-            <rect x="60" y="190" width="480" height="58" rx="5" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.5"/>
-            <text x="80" y="212" fill="var(--ink)" font-size="11.5" font-weight="700">③ GPU 서버 탑재</text>
-            <text x="80" y="230" fill="var(--ink)" font-size="9.5">엔비디아 B300 · 베라루빈 · 2027년 상반기 첫 55MW</text>
+            <circle cx="480" cy="118" r="54" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.6"/>
+            <text x="480" y="106" text-anchor="middle" fill="var(--ink)" font-size="11" font-weight="700">GPU</text>
+            <text x="480" y="124" text-anchor="middle" fill="var(--ink)" font-size="9">B300 · 베라루빈</text>
+            <text x="480" y="138" text-anchor="middle" fill="var(--ink-muted)" font-size="8.5">엔비디아 공급</text>
 
-            <path d="M300 248 V264" fill="none" stroke="var(--line-strong)" stroke-width="1.5"/>
-            <polygon points="295,259 305,259 300,269" fill="var(--line-strong)"/>
+            <path d="M120 172 V192" fill="none" stroke="var(--line-strong)" stroke-width="1.5"/>
+            <path d="M300 172 V226" fill="none" stroke="var(--line-strong)" stroke-width="1.5"/>
+            <path d="M480 172 V192" fill="none" stroke="var(--line-strong)" stroke-width="1.5"/>
+            <path d="M120 192 H480" fill="none" stroke="var(--line-strong)" stroke-width="1.5"/>
+            <polygon points="295,221 305,221 300,231" fill="var(--line-strong)"/>
 
-            <rect x="60" y="268" width="480" height="58" rx="5" fill="var(--surface)" stroke="var(--accent)" stroke-width="1.5"/>
-            <text x="80" y="290" fill="var(--accent)" font-size="11.5" font-weight="700">④ AI 팩토리 → GPUaaS 판매</text>
-            <text x="80" y="308" fill="var(--ink)" font-size="9.5">20MW 계약 완료 · 나머지 180MW 협상 · 2028년 200MW</text>
+            <rect x="150" y="232" width="300" height="56" rx="26" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.8"/>
+            <text x="300" y="256" text-anchor="middle" fill="var(--ink)" font-size="12.5" font-weight="700">AI 팩토리</text>
+            <text x="300" y="273" text-anchor="middle" fill="var(--ink-muted)" font-size="9">상면 + 전력 + GPU가 만나는 지점</text>
 
-            <text x="20" y="344" fill="var(--ink-muted)" font-size="9">200MW까지는 임차 상면을 쓰고, 그 이후 1GW는 전력을 끌어온 그린필드 자체 구축입니다.</text>
+            <path d="M300 288 V306" fill="none" stroke="var(--line-strong)" stroke-width="1.5"/>
+            <polygon points="295,301 305,301 300,311" fill="var(--line-strong)"/>
+
+            <rect x="150" y="312" width="300" height="52" rx="5" fill="var(--surface)" stroke="var(--accent)" stroke-width="1.5"/>
+            <text x="300" y="333" text-anchor="middle" fill="var(--accent)" font-size="11.5" font-weight="700">GPUaaS 컴퓨팅 파워 판매</text>
+            <text x="300" y="350" text-anchor="middle" fill="var(--ink-muted)" font-size="9">20MW 계약 완료 · 나머지 180MW 협상</text>
+
+            <text x="20" y="382" fill="var(--ink-muted)" font-size="9">200MW까지는 임차 상면을 쓰고, 그 이후 1GW는 전력을 끌어온 그린필드 자체 구축입니다.</text>
           </svg>
         </div>
         <div class="policy-note" style="margin-top:0;">
