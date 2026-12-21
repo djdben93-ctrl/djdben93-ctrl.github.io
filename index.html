@@ -60,6 +60,10 @@
   }
 }
 
+@media (prefers-color-scheme: dark) {
+  .offshore-land, .offshore-land-inset { fill: #26323F; stroke: #46586A; }
+}
+
 * {
   box-sizing: border-box;
   margin: 0;
@@ -4913,9 +4917,70 @@ svg.svg-chart {
       </div>
     </div>
 
+    <!-- 국내 주요 해상풍력 프로젝트 18개소 한반도 위치 지도 -->
+    <div class="panel-card" id="offshore-project-map-card" style="margin-bottom:14px;">
+      <div class="chart-header">
+        <div>
+          <span class="sector-tag">국내 주요 해상풍력 18개소 위치</span>
+          <h3 class="chart-title">한반도 해상풍력 프로젝트 위치 지도</h3>
+        </div>
+        <span class="chart-unit">18개소 · 5,891 MW (탭하여 확대)</span>
+      </div>
+
+      <svg id="svg-offshore-project-map" class="svg-chart" viewBox="0 0 560 476" role="img" aria-label="대한민국 해상풍력 프로젝트 18개소 위치 지도">
+        <rect x="0" y="0" width="560" height="476" rx="10" fill="var(--surface-alt)"/>
+        <!-- 전국 지도 영역 (x: 10..310) -->
+        <path class="offshore-land" d="M106,42 L158,32 L202,40 L228,72 L240,115 L254,162 L266,208 L270,245 L260,282 L242,306 L214,318 L186,324 L154,332 L122,336 L98,326 L90,302 L102,274 L94,244 L88,216 L96,188 L90,158 L84,128 L94,92 Z"
+              fill="#EFEAE0" stroke="#BDB4A4" stroke-width="1.6" stroke-linejoin="round"/>
+        <!-- 제주도 -->
+        <path class="offshore-land" d="M90,362 Q116,352 142,360 Q138,376 114,378 Q92,376 90,362 Z"
+              fill="#EFEAE0" stroke="#BDB4A4" stroke-width="1.5"/>
+
+        <!-- 서남해 밀집지역 확대 연결 박스 -->
+        <rect x="74" y="236" width="84" height="106" rx="4" fill="none" stroke="var(--brass)" stroke-width="1.2" stroke-dasharray="3,2"/>
+        <text x="78" y="231" fill="var(--brass)" font-size="8.6" font-weight="700">서남해 12개소</text>
+        <line x1="158" y1="236" x2="322" y2="24" stroke="var(--brass)" stroke-width="1" stroke-dasharray="3,2" opacity="0.6"/>
+        <line x1="158" y1="342" x2="322" y2="352" stroke="var(--brass)" stroke-width="1" stroke-dasharray="3,2" opacity="0.6"/>
+
+        <!-- 서남해 확대 인셋 박스 (x: 322..546, y: 20..356) -->
+        <rect x="322" y="20" width="224" height="336" rx="8" fill="var(--surface)" stroke="var(--line-strong)" stroke-width="1.4"/>
+        <text x="333" y="37" fill="var(--ink)" font-size="11" font-weight="700">전북·전남 서남해 확대 (12개소)</text>
+        <line x1="322" y1="44" x2="546" y2="44" stroke="var(--line)" stroke-width="1"/>
+        <!-- 서남해 해안선 참고 윤곽 (부안·고창 - 영광 - 신안·목포 - 완도 - 여수) -->
+        <path class="offshore-land-inset" d="M420,54 Q412,80 404,112 Q396,140 390,172 Q386,204 404,228 Q434,250 484,258 Q514,252 534,232 L544,58 Z"
+              fill="#EFEAE0" stroke="#BDB4A4" stroke-width="1.2" opacity="0.75"/>
+        <text x="480" y="78" text-anchor="middle" fill="var(--ink-muted)" font-size="9" opacity="0.85">부안·고창</text>
+        <text x="490" y="128" text-anchor="middle" fill="var(--ink-muted)" font-size="9" opacity="0.85">영광</text>
+        <text x="490" y="186" text-anchor="middle" fill="var(--ink-muted)" font-size="9" opacity="0.85">신안·목포</text>
+        <text x="520" y="268" text-anchor="middle" fill="var(--ink-muted)" font-size="9" opacity="0.85">완도</text>
+        <text x="541" y="222" text-anchor="end" fill="var(--ink-muted)" font-size="9" opacity="0.85">여수</text>
+
+        <!-- JS로 18개소 핀 렌더링 -->
+        <g id="offshore-project-pins-national"></g>
+        <g id="offshore-project-pins-inset"></g>
+
+        <!-- 범례 -->
+        <rect x="16" y="390" width="528" height="76" rx="8" fill="var(--surface)" stroke="var(--line)" stroke-width="0.9"/>
+        <circle cx="33" cy="404" r="5.5" fill="var(--teal)"/>
+        <text x="43" y="408" fill="var(--ink)" font-size="10" font-weight="700">상업운전 · 공사중 2개소</text>
+        <circle cx="164" cy="404" r="5.5" fill="var(--accent)"/>
+        <text x="174" y="408" fill="var(--ink)" font-size="10" font-weight="700">PF·EPC 추진 15개소</text>
+        <circle cx="278" cy="404" r="5.5" fill="var(--brass)" stroke="#fff" stroke-width="1.2" stroke-dasharray="2 1.5" fill-opacity="0.78"/>
+        <text x="288" y="408" fill="var(--ink)" font-size="10" font-weight="700">계약 불발 1개소 (울산 반딧불이)</text>
+        <circle cx="33" cy="426" r="5.5" fill="var(--accent)"/>
+        <text x="33" y="428.4" text-anchor="middle" fill="#fff" font-size="6.8" font-weight="700">1</text>
+        <text x="43" y="430" fill="var(--ink-muted)" font-size="9.8">핀 번호 = 아래 프로젝트 세부탭 순서 · 핀을 누르면 해당 프로젝트 상세로 이동합니다</text>
+        <text x="24" y="452" fill="var(--ink-muted)" font-size="9.5">원 크기 = 설비용량 · ⑨ 반딧불이 · ⑱ 해울이 2 는 울산 부유식 · 지도 여백을 누르면 전체화면으로 확대됩니다</text>
+      </svg>
+
+      <div id="offshore-project-map-info" class="policy-note" style="margin-top:8px; min-height:44px;">
+        <strong>프로젝트를 선택해 보세요</strong> — 지도 위 번호 핀(18개소)을 누르면 아래 해당 프로젝트 상세로 이동합니다.
+      </div>
+    </div>
+
     <div class="sub-tabs" id="offshore-project-tabs" role="tablist" aria-label="해상풍력 발전소별 세부 목차" style="flex-wrap:wrap; gap:6px; margin-bottom:14px;"></div>
 
-    <div id="offshore-detail-panel"></div>
+    <div id="offshore-detail-panel" style="scroll-margin-top:132px;"></div>
 
     <div class="panel-card" style="margin-top:16px;">
       <div class="chart-header">
@@ -7202,6 +7267,7 @@ function renderOffshoreProjectDetail(projId) {
         tabsWrap.querySelectorAll(".offshore-proj-btn").forEach(b => b.classList.remove("active"));
         btn.classList.add("active");
         renderOffshoreProjectDetail(btn.dataset.proj);
+        if (typeof highlightOffshoreMapPin === "function") highlightOffshoreMapPin(btn.dataset.proj);
       });
     });
   }
@@ -7251,6 +7317,147 @@ function renderOffshoreProjectDetail(projId) {
 }
 
 renderOffshoreProjectDetail("jeonnam1");
+
+// ==================== 해상풍력 18개소 한반도 위치 지도 (#view-offshore) ====================
+const OFFSHORE_PROJECT_MAP = [
+  { no: 1, id: "jeonnam1", label: "전남해상 1 99", mw: 99, status: "oper", state: "상업운전 중", area: "전남 신안 자은도 서쪽 해상", map: "inset", x: 352, y: 190, lx: 360, ly: 185, anchor: "start" },
+  { no: 2, id: "nakwol", label: "낙월 365", mw: 365, status: "oper", state: "공사 중 (공정률 97.5%)", area: "전남 영광 낙월면 안마도 인근 해상", map: "inset", x: 362, y: 128, lx: 362, ly: 111, anchor: "middle" },
+  { no: 3, id: "shinanui", label: "신안우이 390", mw: 390, status: "pf", state: "PF 금융약정 완료 · EPC 계약", area: "전남 신안 우이도 남동측 해상", map: "inset", x: 348, y: 246, lx: 357, ly: 249, anchor: "start" },
+  { no: 4, id: "wandogeumil", label: "완도금일 1·2 600", mw: 600, status: "pf", state: "EPC 우협 · PF 주선 진행", area: "전남 완도 금일읍 해상", map: "inset", x: 468, y: 278, lx: 468, ly: 297, anchor: "middle" },
+  { no: 5, id: "gochang", label: "고창 76", mw: 76, status: "pf", state: "금융지원 MOU · 착공 준비", area: "전북 고창 구시포 서쪽 해상", map: "inset", x: 396, y: 96, lx: 402, ly: 99, anchor: "start" },
+  { no: 6, id: "taean", label: "태안 500", mw: 500, status: "pf", state: "REC 계약 완료 · '27년 착공 추진", area: "충남 태안 근흥면 서쪽 해상", map: "nat", x: 74, y: 150, lx: 63, ly: 153, anchor: "end" },
+  { no: 7, id: "anma", label: "안마 1·2 532", mw: 532, status: "pf", state: "REC 계약 완료 · 군 협의·지분인수 변수", area: "전남 영광 안마군도 해상", map: "inset", x: 340, y: 160, lx: 349, ly: 173, anchor: "start" },
+  { no: 8, id: "yawol", label: "야월 104", mw: 104, status: "pf", state: "국민성장펀드 1,300억 승인 · 상용 첫 국산 8MW", area: "전남 영광 낙월면·야월리 해상", map: "inset", x: 398, y: 142, lx: 407, ly: 145, anchor: "start" },
+  { no: 9, id: "banditbul", label: "반딧불이 750", mw: 750, status: "fail", state: "REC 계약 최종 불발 (5년 입찰 제한)", area: "울산 동쪽 EEZ 해역 (부유식)", map: "nat", x: 287, y: 222, lx: 282, ly: 207, anchor: "middle" },
+  { no: 10, id: "southwest", label: "서남권 시범 400", mw: 400, status: "pf", state: "공공주도형 선정 · 국산터빈 입찰 예정", area: "전북 부안 위도 남측 해상", map: "inset", x: 372, y: 70, lx: 372, ly: 56, anchor: "middle" },
+  { no: 11, id: "handong", label: "한동·평대 110", mw: 110, status: "pf", state: "공공주도형 선정 · 10MW 국산터빈", area: "제주 구좌읍 한동·평대리 앞 해상", map: "nat", x: 146, y: 357, lx: 152, ly: 361, anchor: "start" },
+  { no: 12, id: "dadaepo", label: "다대포 99", mw: 99, status: "pf", state: "PF 금융주선(신한·하나) · 군 협의 진행", area: "부산 사하구 다대포 앞 해상", map: "nat", x: 250, y: 312, lx: 246, ly: 330, anchor: "middle" },
+  { no: 13, id: "aphae", label: "압해 80", mw: 80, status: "pf", state: "공공주도형 선정 · '27년 착공 목표", area: "전남 신안 압해읍 인근 해상", map: "inset", x: 398, y: 202, lx: 406, ly: 205, anchor: "start" },
+  { no: 14, id: "haesong3", label: "해송 3 504", mw: 504, status: "pf", state: "'26 1H 선정 · 케이블 PSA·터빈 LOI 완료", area: "전남 신안 흑산·우이 해역", map: "inset", x: 334, y: 214, lx: 343, ly: 217, anchor: "start" },
+  { no: 15, id: "hanbit", label: "한빛 340", mw: 340, status: "pf", state: "'26 1H 선정 · 13.6MW 기술이전 모델", area: "전남 영광 낙월면 석만도·안마도 인근", map: "inset", x: 396, y: 116, lx: 405, ly: 119, anchor: "start" },
+  { no: 16, id: "guleopdo", label: "굴업도 250", mw: 250, status: "pf", state: "'26 1H 선정 · 국산 10MW · 공급망 87%", area: "인천 옹진군 굴업도 인근 해상", map: "nat", x: 66, y: 96, lx: 58, ly: 92, anchor: "end" },
+  { no: 17, id: "geumodo", label: "금오도 160", mw: 160, status: "pf", state: "'26 1H 공공주도형 단독 선정", area: "전남 여수 남면 금오도 해상", map: "inset", x: 520, y: 250, lx: 512, ly: 241, anchor: "end" },
+  { no: 18, id: "haeuli2", label: "해울이 2 532", mw: 532, status: "pf", state: "'26 1H 부유식 단독 선정", area: "울산 동쪽 해상 (부유식)", map: "nat", x: 288, y: 254, lx: 282, ly: 272, anchor: "middle" }
+];
+
+const OFFSHORE_MAP_NODES = {};
+
+function getOffshoreMapColor(status) {
+  if (status === "oper") return "var(--teal)";
+  if (status === "fail") return "var(--brass)";
+  return "var(--accent)";
+}
+
+function getOffshoreMapRadius(mw) {
+  if (mw >= 700) return 7.4;
+  if (mw >= 500) return 6.8;
+  if (mw >= 300) return 6.0;
+  if (mw >= 100) return 5.2;
+  return 4.6;
+}
+
+function highlightOffshoreMapPin(projId) {
+  Object.keys(OFFSHORE_MAP_NODES).forEach(id => {
+    const n = OFFSHORE_MAP_NODES[id];
+    const on = id === projId;
+    n.ring.setAttribute("opacity", on ? "1" : "0");
+    n.dot.setAttribute("stroke", on ? "var(--ink)" : "#fff");
+    n.dot.setAttribute("stroke-width", on ? "2.2" : "1.4");
+    n.label.setAttribute("font-weight", on ? "800" : "700");
+  });
+}
+
+function selectOffshoreProject(projId, opts) {
+  const o = opts || {};
+  const tabsWrap = document.getElementById("offshore-project-tabs");
+  if (tabsWrap) {
+    tabsWrap.querySelectorAll(".offshore-proj-btn").forEach(b => b.classList.toggle("active", b.dataset.proj === projId));
+  }
+  renderOffshoreProjectDetail(projId);
+  highlightOffshoreMapPin(projId);
+
+  const item = OFFSHORE_PROJECT_MAP.find(p => p.id === projId);
+  const detail = OFFSHORE_PROJECTS_DETAIL.find(p => p.id === projId);
+  const infoBox = document.getElementById("offshore-project-map-info");
+  if (item && infoBox && !o.keepInfo) {
+    infoBox.innerHTML = `<strong>${item.no}. ${detail ? detail.name : item.label}</strong> — <span style="font-family:'JetBrains Mono',monospace;color:var(--accent);font-weight:700;">${item.mw.toLocaleString()} MW</span> · ${item.state}<div style="margin-top:3px;font-size:12px;color:var(--ink-muted);">${item.area}${detail ? " · " + detail.yearTag : ""}</div>`;
+  }
+  if (!o.noScroll) {
+    const panel = document.getElementById("offshore-detail-panel");
+    if (panel && panel.scrollIntoView) panel.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+}
+
+function renderOffshoreProjectMap() {
+  const natGroup = document.getElementById("offshore-project-pins-national");
+  const insetGroup = document.getElementById("offshore-project-pins-inset");
+  if (!natGroup || !insetGroup) return;
+  const svgNS = "http://www.w3.org/2000/svg";
+  natGroup.innerHTML = "";
+  insetGroup.innerHTML = "";
+
+  OFFSHORE_PROJECT_MAP.forEach(p => {
+    const g = document.createElementNS(svgNS, "g");
+    g.setAttribute("class", "offshore-pin");
+    g.setAttribute("data-proj", p.id);
+    g.style.cursor = "pointer";
+
+    const r = getOffshoreMapRadius(p.mw);
+
+    const ring = document.createElementNS(svgNS, "circle");
+    ring.setAttribute("class", "offshore-pin-ring");
+    ring.setAttribute("cx", p.x);
+    ring.setAttribute("cy", p.y);
+    ring.setAttribute("r", r + 3.2);
+    ring.setAttribute("fill", "none");
+    ring.setAttribute("stroke", "var(--ink)");
+    ring.setAttribute("stroke-width", "1.3");
+    ring.setAttribute("opacity", "0");
+    g.appendChild(ring);
+
+    const dot = document.createElementNS(svgNS, "circle");
+    dot.setAttribute("class", "offshore-pin-dot");
+    dot.setAttribute("cx", p.x);
+    dot.setAttribute("cy", p.y);
+    dot.setAttribute("r", r);
+    dot.setAttribute("fill", getOffshoreMapColor(p.status));
+    dot.setAttribute("stroke", "#fff");
+    dot.setAttribute("stroke-width", "1.4");
+    if (p.status === "fail") {
+      dot.setAttribute("stroke-dasharray", "2 1.5");
+      dot.setAttribute("fill-opacity", "0.78");
+    }
+    g.appendChild(dot);
+
+    const num = document.createElementNS(svgNS, "text");
+    num.setAttribute("x", p.x);
+    num.setAttribute("y", p.y + (r >= 6.8 ? 2.7 : r >= 5.8 ? 2.4 : 2.0));
+    num.setAttribute("text-anchor", "middle");
+    num.setAttribute("fill", "#fff");
+    num.setAttribute("font-size", r >= 6.8 ? "7.4" : r >= 5.8 ? "6.8" : "5.8");
+    num.setAttribute("font-weight", "700");
+    num.textContent = String(p.no);
+    g.appendChild(num);
+
+    const label = document.createElementNS(svgNS, "text");
+    label.setAttribute("x", p.lx);
+    label.setAttribute("y", p.ly);
+    label.setAttribute("text-anchor", p.anchor);
+    label.setAttribute("fill", "var(--ink)");
+    label.setAttribute("font-size", "9.4");
+    label.setAttribute("font-weight", "700");
+    label.textContent = p.label;
+    g.appendChild(label);
+
+    g.addEventListener("click", () => selectOffshoreProject(p.id));
+    OFFSHORE_MAP_NODES[p.id] = { ring: ring, dot: dot, label: label };
+    (p.map === "nat" ? natGroup : insetGroup).appendChild(g);
+  });
+
+  highlightOffshoreMapPin("jeonnam1");
+}
+
+renderOffshoreProjectMap();
 
 // ==================== 7. 집단에너지 발전소별 개요·연혁 ====================
 const CHP_PROJECTS_DETAIL = [
