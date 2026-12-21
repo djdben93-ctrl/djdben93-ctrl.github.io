@@ -1006,6 +1006,7 @@ svg.svg-chart {
     </header>
     <nav class="main-tabs" role="tablist" aria-label="페이지 탭">
       <button class="main-tab-btn active" role="tab" aria-selected="true" data-view="home">프로필</button>
+      <button class="main-tab-btn" role="tab" aria-selected="false" data-view="naver">네이버</button>
       <button class="main-tab-btn" role="tab" aria-selected="false" data-view="policy">정책</button>
       <button class="main-tab-btn" role="tab" aria-selected="false" data-view="industry">산업</button>
       <button class="main-tab-btn" role="tab" aria-selected="false" data-view="power2025">전력현황</button>
@@ -1015,7 +1016,6 @@ svg.svg-chart {
       <button class="main-tab-btn" role="tab" aria-selected="false" data-view="deals">딜 · 구조화</button>
       <button class="main-tab-btn" role="tab" aria-selected="false" data-view="skgroup">SK그룹</button>
       <button class="main-tab-btn" role="tab" aria-selected="false" data-view="system">제도</button>
-      <button class="main-tab-btn" role="tab" aria-selected="false" data-view="naver">네이버</button>
     </nav>
   </div>
 
@@ -1347,6 +1347,266 @@ svg.svg-chart {
   </main>
 
   <!-- VIEW 3: POLICY (11차 전기본 / 12차 전기본 / 신에기 별도 탭) -->
+  <section id="view-naver" class="view-panel">
+    <div class="section-head">
+      <div>
+        <h2>네이버 데이터센터 · AI 팩토리</h2>
+      </div>
+      <span class="sector-tag">2026.11 기준</span>
+    </div>
+
+    <!-- 4. 한반도 위치 지도 -->
+    <div class="panel-card" style="margin-bottom:14px;">
+      <div class="chart-head" style="margin-bottom:8px;">
+        <div>
+          <h3 class="chart-title">1. 한반도 데이터센터 · 전력 거점 지도</h3>
+          <p class="chart-sub">자체 IDC · 수도권 임차 상면 · 재생에너지 PPA 발전원 연계 (탭하여 확대)</p>
+        </div>
+      </div>
+      <svg class="svg-chart" viewBox="0 0 360 440" role="img" aria-label="네이버 한반도 데이터센터 및 재생에너지 전력 거점 지도">
+        <rect x="0" y="0" width="360" height="440" rx="10" fill="var(--surface-alt)"/>
+        <!-- 한반도 남한 해안선 모형 -->
+        <path d="M 108 54 L 136 44 L 166 42 L 198 40 L 222 54 L 244 82 L 266 116 L 284 150 L 292 186 L 296 226 L 294 260 L 284 294 L 266 322 L 242 336 L 214 344 L 190 352 L 168 358 L 146 364 L 122 368 L 106 358 L 98 338 L 104 316 L 100 288 L 104 260 L 108 232 L 102 204 L 90 182 L 82 160 L 92 142 L 102 128 L 96 108 L 94 86 L 100 68 Z"
+          fill="#EFEAE0" stroke="#BDB4A4" stroke-width="1.6" stroke-linejoin="round"/>
+        <ellipse cx="102" cy="404" rx="28" ry="13" fill="#EFEAE0" stroke="#BDB4A4" stroke-width="1.5"/>
+
+        <!-- 보조선 -->
+        <line x1="18" y1="150" x2="342" y2="150" stroke="var(--line)" stroke-dasharray="2 4" opacity="0.45"/>
+        <line x1="18" y1="290" x2="342" y2="290" stroke="var(--line)" stroke-dasharray="2 4" opacity="0.45"/>
+
+        <!-- 재생에너지 PPA -> 데이터센터 전력 조달 연계선 -->
+        <path d="M 256 176 Q 195 162 134 174" fill="none" stroke="var(--teal)" stroke-width="2" stroke-dasharray="4 3" opacity="0.85"/>
+        <path d="M 256 176 Q 218 115 162 68" fill="none" stroke="var(--teal)" stroke-width="1.6" stroke-dasharray="4 3" opacity="0.65"/>
+        <path d="M 98 344 Q 108 255 134 174" fill="none" stroke="var(--brass)" stroke-width="2" stroke-dasharray="4 3" opacity="0.85"/>
+
+        <!-- 1. 각 춘천 (40MW) -->
+        <circle cx="162" cy="68" r="7" fill="#1D5B79" stroke="#fff" stroke-width="1.6"/>
+        <text x="173" y="64" fill="#1D5B79" font-size="10.5" font-weight="700">각 춘천 (40MW)</text>
+        <text x="173" y="76" fill="var(--ink-soft)" font-size="8.8">자체 제1 IDC · '13 가동</text>
+
+        <!-- 2. 수도권 임차 상면 + 본사 1784 -->
+        <rect x="115" y="92" width="13" height="13" rx="3" fill="#C84B31" stroke="#fff" stroke-width="1.5"/>
+        <text x="108" y="97" text-anchor="end" fill="#C84B31" font-size="10" font-weight="700">수도권 임차 상면</text>
+        <text x="108" y="109" text-anchor="end" fill="var(--ink-soft)" font-size="8.8">200MW+ 계약 (1784 포함)</text>
+
+        <!-- 3. 각 세종 (최대 270MW, AI 팩토리 거점) -->
+        <circle cx="134" cy="174" r="10" fill="#1D5B79" stroke="#fff" stroke-width="2"/>
+        <text x="134" y="177" text-anchor="middle" fill="#fff" font-size="8" font-weight="700">AI</text>
+        <text x="120" y="196" text-anchor="end" fill="#1D5B79" font-size="11" font-weight="700">각 세종 (최대 270MW)</text>
+        <text x="120" y="208" text-anchor="end" fill="var(--ink-soft)" font-size="8.8">AI 팩토리 핵심 거점 · 현재 ~47MW</text>
+
+        <!-- 4. 경북 영양 풍력 (GS풍력 PPA) -->
+        <polygon points="256,168 263,182 249,182" fill="var(--teal)" stroke="#fff" stroke-width="1.3"/>
+        <text x="266" y="175" fill="var(--teal)" font-size="9.8" font-weight="700">영양 풍력 (GS)</text>
+        <text x="266" y="187" fill="var(--ink-soft)" font-size="8.5">지분 30% · 연 180GWh PPA</text>
+
+        <!-- 5. 전남 진도 태양광 (거린에너지 MOU) -->
+        <polygon points="98,336 105,350 91,350" fill="var(--brass)" stroke="#fff" stroke-width="1.3"/>
+        <text x="110" y="344" fill="var(--brass)" font-size="9.8" font-weight="700">진도 태양광</text>
+        <text x="110" y="356" fill="var(--ink-soft)" font-size="8.5">216MW 허가 · 장기 PPA MOU</text>
+
+        <!-- 범례 -->
+        <rect x="16" y="378" width="194" height="50" rx="6" fill="var(--surface)" stroke="var(--line)" stroke-width="0.9"/>
+        <circle cx="28" cy="392" r="4.5" fill="#1D5B79"/>
+        <text x="38" y="395" fill="var(--ink)" font-size="8.8">자체 IDC (각 춘천·각 세종)</text>
+        <rect x="23.5" y="403" width="9" height="9" rx="2" fill="#C84B31"/>
+        <text x="38" y="411" fill="var(--ink)" font-size="8.8">외부 임차 상면 (200MW+)</text>
+        <polygon points="28,417 33,426 23,426" fill="var(--teal)"/>
+        <text x="38" y="425" fill="var(--ink)" font-size="8.8">재생에너지 PPA (영양·진도)</text>
+      </svg>
+    </div>
+
+    <!-- 1. 전략 개요 -->
+    <div class="panel-card" style="margin-bottom:14px;">
+      <div class="chart-head" style="margin-bottom:10px;">
+        <div>
+          <h3 class="chart-title">2. 데이터센터 · AI 인프라 추진 전략</h3>
+          <p class="chart-sub">에셋라이트 신속 진입 + 그린필드 장기 확장 + 재생에너지 직조달</p>
+        </div>
+      </div>
+      <div style="display:grid; gap:10px;">
+        <div class="policy-note" style="margin-top:0;">
+          <strong>① 에셋라이트(Asset-light) → 그린필드 병행 확장</strong><br>
+          2028년 <strong>200MW</strong>까지는 외부 투자자(브룩필드 SPV <code>Asset Co.</code>) 자본과 국내 외부 임차 상면을 활용해 초기 CapEx 부담을 낮추며 빠르게 시장에 진입('26.11 기준 200MW 초과 상면 계약 완료). 이후 <strong>1GW</strong> 확장은 글로벌 파트너와 부지·전력·냉각을 새로 설계하는 <strong>그린필드</strong> 방식으로 전환.
+        </div>
+        <div class="policy-note" style="margin-top:0;">
+          <strong>② 글로벌 AI 팩토리 사업화 · 풀스택 GPUaaS</strong><br>
+          자체 하이퍼스케일 거점 <strong>각 세종</strong>을 전초기지로 엔비디아 <strong>DSX 플랫폼(Blackwell · Vera Rubin)</strong>을 결합해 AI 컴퓨팅 서비스 매출 창출('27년 상반기 상용화, 장기 마진율 20%+ 목표). 아태·유럽·중동으로 단계적 확장.
+        </div>
+        <div class="policy-note" style="margin-top:0;">
+          <strong>③ DR(재해복구) 분산 배치 &amp; 재생에너지 직접 투자</strong><br>
+          수도권 밀집을 피해 강원(각 춘천)·충청(각 세종)에 자체 IDC 분산 구축. <code>2040 Carbon Negative</code> 달성을 위해 발전법인 지분 투자 + 25년 직접 PPA(GS풍력)·장기 PPA(진도그린태양광)로 안정적 전력 확보.
+        </div>
+      </div>
+    </div>
+
+    <!-- 2. 파트너 · 투자 금액 · 구조 -->
+    <div class="panel-card" style="margin-bottom:14px;">
+      <div class="chart-head" style="margin-bottom:10px;">
+        <div>
+          <h3 class="chart-title">3. 주요 파트너 및 투자 · 조달 규모</h3>
+          <p class="chart-sub">총 100억 달러(약 14.7조 원) AI 팩토리 자본·기술 동맹 + 정책금융·PPA</p>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>파트너 / 기관</th>
+              <th>금액 · 규모</th>
+              <th>역할 및 거래 구조</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>브룩필드</strong><br><span style="font-size:11px; color:var(--ink-soft);">Brookfield</span></td>
+              <td class="num"><strong>최대 $90억</strong><br><span style="font-size:11px; color:var(--ink-soft);">약 13.16조 원</span></td>
+              <td>독점 자본 파트너. SPV(<code>Asset Co.</code>) 설립해 GPU·데이터센터 자산 조달, 네이버클라우드 사용료 최대 8년 지급보증</td>
+            </tr>
+            <tr>
+              <td><strong>엔비디아</strong><br><span style="font-size:11px; color:var(--ink-soft);">NVIDIA</span></td>
+              <td class="num"><strong>$10억</strong><br><span style="font-size:11px; color:var(--ink-soft);">약 1.46조 원</span></td>
+              <td>제3자배정 유상증자(신주 724만 주) 참여 + DSX 아키텍처·Blackwell·Vera Rubin GPU 공급 및 기술 제휴</td>
+            </tr>
+            <tr>
+              <td><strong>국민성장펀드</strong><br><span style="font-size:11px; color:var(--ink-soft);">첨단기금·산업은행</span></td>
+              <td class="num"><strong>4,000억 원</strong><br><span style="font-size:11px; color:var(--ink-soft);">총사업비 9,221억</span></td>
+              <td>3%대 저리대출(만기 5년, 첨단기금 3,400억 + 산은 600억 + 자체 5,221억). 각 세종 상면 증설 및 GPU 서버 도입</td>
+            </tr>
+            <tr>
+              <td><strong>미국 AI 추론 기업</strong><br><span style="font-size:11px; color:var(--ink-soft);">글로벌 첫 매출 고객</span></td>
+              <td class="num"><strong>약 2조 원</strong><br><span style="font-size:11px; color:var(--ink-soft);">공급계약 체결</span></td>
+              <td>차세대 GPU 포함 컴퓨팅 서비스 공급계약('26.11 공시). 2027년 상반기 초기 공급 물량 매출 개시</td>
+            </tr>
+            <tr>
+              <td><strong>GS풍력발전</strong><br><span style="font-size:11px; color:var(--ink-soft);">직접 PPA · 지분</span></td>
+              <td class="num"><strong>지분 30%</strong><br><span style="font-size:11px; color:var(--ink-soft);">연 180GWh</span></td>
+              <td>경북 영양 풍력단지 지분 30% 인수 + 25년 직접 PPA('28 상업운전 후 각 세종·각 춘천 공급, 국내 RE100 직접투자 1호)</td>
+            </tr>
+            <tr>
+              <td><strong>거린에너지</strong><br><span style="font-size:11px; color:var(--ink-soft);">Gurīn Energy</span></td>
+              <td class="num"><strong>216MW 허가</strong><br><span style="font-size:11px; color:var(--ink-soft);">지분·PPA MOU</span></td>
+              <td>전남 진도 '진도그린태양광' 일부 지분 투자 및 장기 PPA 추진('26.09 MOU, 각 세종·각 춘천 전력 조달)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- 3. 위치 · 용량별 현황 -->
+    <div class="panel-card" style="margin-bottom:14px;">
+      <div class="chart-head" style="margin-bottom:10px;">
+        <div>
+          <h3 class="chart-title">4. 위치 · 용량별 데이터센터 및 전력 거점</h3>
+          <p class="chart-sub">자체 IDC 2개소(최대 310MW) + 외부 임차 200MW+ + 재생에너지 2개소</p>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>구분 / 거점명</th>
+              <th>위치</th>
+              <th>용량 · 규모</th>
+              <th>상태 · 비고</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>각 춘천</strong><br><span style="font-size:11px; color:var(--ink-soft);">자체 제1 IDC</span></td>
+              <td>강원 춘천시<br><span style="font-size:11px; color:var(--ink-soft);">구봉산 자락</span></td>
+              <td class="num"><strong>40MW</strong><br><span style="font-size:11px; color:var(--ink-soft);">46,850㎡ · ~10만 유닛</span></td>
+              <td>2013.06 가동(초기 ~2,600억 원). 10년+ 무중단·무사고 운영</td>
+            </tr>
+            <tr>
+              <td><strong>각 세종</strong><br><span style="font-size:11px; color:var(--ink-soft);">자체 제2 하이퍼스케일</span></td>
+              <td>세종시 집현동<br><span style="font-size:11px; color:var(--ink-soft);">4-2생활권</span></td>
+              <td class="num"><strong>현재 ~47MW<br>최대 270MW</strong><br><span style="font-size:11px; color:var(--ink-soft);">29.4만㎡ · 60만 유닛</span></td>
+              <td>2023.11 1차 가동(6,689억). 2~6차 증설 중('27 2차·'29 3차 130MW+). AI 팩토리 핵심 거점</td>
+            </tr>
+            <tr>
+              <td><strong>국내 외부 임차 상면</strong><br><span style="font-size:11px; color:var(--ink-soft);">AI 팩토리 1단계</span></td>
+              <td>수도권 중심<br><span style="font-size:11px; color:var(--ink-soft);">국내 코로케이션</span></td>
+              <td class="num"><strong>200MW 초과</strong><br><span style="font-size:11px; color:var(--ink-soft);">계약 완료</span></td>
+              <td>'27.1H 55MW → '27말 100MW → '28 200MW 단계적 가동(브룩필드 SPV 조달)</td>
+            </tr>
+            <tr>
+              <td><strong>영양 풍력</strong><br><span style="font-size:11px; color:var(--ink-soft);">GS풍력발전 PPA</span></td>
+              <td>경북 영양군</td>
+              <td class="num"><strong>연 ~180GWh</strong></td>
+              <td>2028년 상반기 상업운전. 지분 30% + 25년 직접 PPA</td>
+            </tr>
+            <tr>
+              <td><strong>진도 태양광</strong><br><span style="font-size:11px; color:var(--ink-soft);">진도그린태양광</span></td>
+              <td>전남 진도군</td>
+              <td class="num"><strong>216MW 허가</strong></td>
+              <td>2026.09 지분 투자·장기 PPA MOU(거린에너지 개발)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- 5. 추진 타임라인 -->
+    <div class="panel-card">
+      <div class="chart-head" style="margin-bottom:12px;">
+        <div>
+          <h3 class="chart-title">5. 네이버 데이터센터 · AI 팩토리 타임라인</h3>
+          <p class="chart-sub">2013년 각 춘천부터 2028년 200MW AI 팩토리 가동까지</p>
+        </div>
+      </div>
+      <div>
+        <div style="position:relative; padding-left:22px; padding-bottom:13px; border-left:2px solid var(--line-strong); margin-left:6px;">
+          <span style="position:absolute; left:-6px; top:3px; width:10px; height:10px; border-radius:50%; background:var(--brass); border:2px solid var(--surface);"></span>
+          <div style="font-family:'JetBrains Mono',monospace; font-size:11.5px; color:var(--brass); font-weight:700;">2013.06</div>
+          <div style="font-size:13px; font-weight:700; margin:2px 0;">제1 데이터센터 ‘각 춘천’ 오픈</div>
+          <div style="font-size:12px; color:var(--ink-soft);">국내 인터넷 기업 최초 자체 IDC (40MW, ~2,600억 원 투입)</div>
+        </div>
+        <div style="position:relative; padding-left:22px; padding-bottom:13px; border-left:2px solid var(--line-strong); margin-left:6px;">
+          <span style="position:absolute; left:-6px; top:3px; width:10px; height:10px; border-radius:50%; background:var(--brass); border:2px solid var(--surface);"></span>
+          <div style="font-family:'JetBrains Mono',monospace; font-size:11.5px; color:var(--brass); font-weight:700;">2023.11</div>
+          <div style="font-size:13px; font-weight:700; margin:2px 0;">제2 하이퍼스케일 ‘각 세종’ 1차 오픈</div>
+          <div style="font-size:12px; color:var(--ink-soft);">1차 ~6,689억 원 투입, 6차 전체 증설 시 최대 270MW·60만 유닛 설계</div>
+        </div>
+        <div style="position:relative; padding-left:22px; padding-bottom:13px; border-left:2px solid var(--line-strong); margin-left:6px;">
+          <span style="position:absolute; left:-6px; top:3px; width:10px; height:10px; border-radius:50%; background:var(--brass); border:2px solid var(--surface);"></span>
+          <div style="font-family:'JetBrains Mono',monospace; font-size:11.5px; color:var(--brass); font-weight:700;">2026.04.15</div>
+          <div style="font-size:13px; font-weight:700; margin:2px 0;">국민성장펀드 4,000억 원 저리대출 승인</div>
+          <div style="font-size:12px; color:var(--ink-soft);">총사업비 9,221억 원 규모 각 세종 상면 증설 및 최신 GPU 서버 도입</div>
+        </div>
+        <div style="position:relative; padding-left:22px; padding-bottom:13px; border-left:2px solid var(--line-strong); margin-left:6px;">
+          <span style="position:absolute; left:-6px; top:3px; width:10px; height:10px; border-radius:50%; background:var(--brass); border:2px solid var(--surface);"></span>
+          <div style="font-family:'JetBrains Mono',monospace; font-size:11.5px; color:var(--brass); font-weight:700;">2026.04.21</div>
+          <div style="font-size:13px; font-weight:700; margin:2px 0;">GS풍력발전 지분 30% · 25년 직접 PPA 체결</div>
+          <div style="font-size:12px; color:var(--ink-soft);">경북 영양 연 180GWh 규모, 국내 RE100 기업 발전법인 직접투자 1호</div>
+        </div>
+        <div style="position:relative; padding-left:22px; padding-bottom:13px; border-left:2px solid var(--line-strong); margin-left:6px;">
+          <span style="position:absolute; left:-6px; top:3px; width:10px; height:10px; border-radius:50%; background:var(--brass); border:2px solid var(--surface);"></span>
+          <div style="font-family:'JetBrains Mono',monospace; font-size:11.5px; color:var(--brass); font-weight:700;">2026.06 ~ 07</div>
+          <div style="font-size:13px; font-weight:700; margin:2px 0;">엔비디아 · 브룩필드 100억 달러(14.7조) AI 팩토리 동맹</div>
+          <div style="font-size:12px; color:var(--ink-soft);">6월 1GW 공동 합의 → 7월 브룩필드 $90억·엔비디아 $10억 유증 계약 공시</div>
+        </div>
+        <div style="position:relative; padding-left:22px; padding-bottom:13px; border-left:2px solid var(--line-strong); margin-left:6px;">
+          <span style="position:absolute; left:-6px; top:3px; width:10px; height:10px; border-radius:50%; background:var(--brass); border:2px solid var(--surface);"></span>
+          <div style="font-family:'JetBrains Mono',monospace; font-size:11.5px; color:var(--brass); font-weight:700;">2026.09 ~ 10</div>
+          <div style="font-size:13px; font-weight:700; margin:2px 0;">진도 216MW 태양광 MOU &amp; 브룩필드 $90억 본계약</div>
+          <div style="font-size:12px; color:var(--ink-soft);">거린에너지 장기 PPA 추진(9월) → 브룩필드 계약 체결로 엔비디아 유증 선결 충족(10월)</div>
+        </div>
+        <div style="position:relative; padding-left:22px; padding-bottom:13px; border-left:2px solid var(--line-strong); margin-left:6px;">
+          <span style="position:absolute; left:-6px; top:3px; width:10px; height:10px; border-radius:50%; background:var(--teal); border:2px solid var(--surface);"></span>
+          <div style="font-family:'JetBrains Mono',monospace; font-size:11.5px; color:var(--teal); font-weight:700;">2026.11.12</div>
+          <div style="font-size:13px; font-weight:700; margin:2px 0;">200MW 초과 상면 확보 및 美 AI 기업 2조 원 수주</div>
+          <div style="font-size:12px; color:var(--ink-soft);">3Q 컨콜 발표 — 2027년 초기 공급 물량 고객 확보 및 아시아 최대 서버 발주 협의</div>
+        </div>
+        <div style="position:relative; padding-left:22px; padding-bottom:0; margin-left:6px;">
+          <span style="position:absolute; left:-6px; top:3px; width:10px; height:10px; border-radius:50%; background:var(--teal); border:2px solid var(--surface);"></span>
+          <div style="font-family:'JetBrains Mono',monospace; font-size:11.5px; color:var(--teal); font-weight:700;">2027.1H ~ 2028+</div>
+          <div style="font-size:13px; font-weight:700; margin:2px 0;">55MW('27.1H) → 100MW('27말) → 200MW('28) → 1GW 확장</div>
+          <div style="font-size:12px; color:var(--ink-soft);">'27 상반기 매출 개시 및 각 세종 거점 아태·유럽·중동 글로벌 확장</div>
+        </div>
+      </div>
+    </div>
+  </section>
   <section id="view-policy" class="view-panel">
     <div class="section-head">
       <h2 class="section-title">정부 전력·재생에너지 정책</h2>
@@ -5602,266 +5862,6 @@ svg.svg-chart {
   </section>
 
   <!-- VIEW 11: NAVER -->
-  <section id="view-naver" class="view-panel">
-    <div class="section-head">
-      <div>
-        <h2>네이버 데이터센터 · AI 팩토리</h2>
-      </div>
-      <span class="sector-tag">2026.11 기준</span>
-    </div>
-
-    <!-- 4. 한반도 위치 지도 -->
-    <div class="panel-card" style="margin-bottom:14px;">
-      <div class="chart-head" style="margin-bottom:8px;">
-        <div>
-          <h3 class="chart-title">1. 한반도 데이터센터 · 전력 거점 지도</h3>
-          <p class="chart-sub">자체 IDC · 수도권 임차 상면 · 재생에너지 PPA 발전원 연계 (탭하여 확대)</p>
-        </div>
-      </div>
-      <svg class="svg-chart" viewBox="0 0 360 440" role="img" aria-label="네이버 한반도 데이터센터 및 재생에너지 전력 거점 지도">
-        <rect x="0" y="0" width="360" height="440" rx="10" fill="var(--surface-alt)"/>
-        <!-- 한반도 남한 해안선 모형 -->
-        <path d="M 108 54 L 136 44 L 166 42 L 198 40 L 222 54 L 244 82 L 266 116 L 284 150 L 292 186 L 296 226 L 294 260 L 284 294 L 266 322 L 242 336 L 214 344 L 190 352 L 168 358 L 146 364 L 122 368 L 106 358 L 98 338 L 104 316 L 100 288 L 104 260 L 108 232 L 102 204 L 90 182 L 82 160 L 92 142 L 102 128 L 96 108 L 94 86 L 100 68 Z"
-          fill="#EFEAE0" stroke="#BDB4A4" stroke-width="1.6" stroke-linejoin="round"/>
-        <ellipse cx="102" cy="404" rx="28" ry="13" fill="#EFEAE0" stroke="#BDB4A4" stroke-width="1.5"/>
-
-        <!-- 보조선 -->
-        <line x1="18" y1="150" x2="342" y2="150" stroke="var(--line)" stroke-dasharray="2 4" opacity="0.45"/>
-        <line x1="18" y1="290" x2="342" y2="290" stroke="var(--line)" stroke-dasharray="2 4" opacity="0.45"/>
-
-        <!-- 재생에너지 PPA -> 데이터센터 전력 조달 연계선 -->
-        <path d="M 256 176 Q 195 162 134 174" fill="none" stroke="var(--teal)" stroke-width="2" stroke-dasharray="4 3" opacity="0.85"/>
-        <path d="M 256 176 Q 218 115 162 68" fill="none" stroke="var(--teal)" stroke-width="1.6" stroke-dasharray="4 3" opacity="0.65"/>
-        <path d="M 98 344 Q 108 255 134 174" fill="none" stroke="var(--brass)" stroke-width="2" stroke-dasharray="4 3" opacity="0.85"/>
-
-        <!-- 1. 각 춘천 (40MW) -->
-        <circle cx="162" cy="68" r="7" fill="#1D5B79" stroke="#fff" stroke-width="1.6"/>
-        <text x="173" y="64" fill="#1D5B79" font-size="10.5" font-weight="700">각 춘천 (40MW)</text>
-        <text x="173" y="76" fill="var(--ink-soft)" font-size="8.8">자체 제1 IDC · '13 가동</text>
-
-        <!-- 2. 수도권 임차 상면 + 본사 1784 -->
-        <rect x="115" y="92" width="13" height="13" rx="3" fill="#C84B31" stroke="#fff" stroke-width="1.5"/>
-        <text x="108" y="97" text-anchor="end" fill="#C84B31" font-size="10" font-weight="700">수도권 임차 상면</text>
-        <text x="108" y="109" text-anchor="end" fill="var(--ink-soft)" font-size="8.8">200MW+ 계약 (1784 포함)</text>
-
-        <!-- 3. 각 세종 (최대 270MW, AI 팩토리 거점) -->
-        <circle cx="134" cy="174" r="10" fill="#1D5B79" stroke="#fff" stroke-width="2"/>
-        <text x="134" y="177" text-anchor="middle" fill="#fff" font-size="8" font-weight="700">AI</text>
-        <text x="120" y="196" text-anchor="end" fill="#1D5B79" font-size="11" font-weight="700">각 세종 (최대 270MW)</text>
-        <text x="120" y="208" text-anchor="end" fill="var(--ink-soft)" font-size="8.8">AI 팩토리 핵심 거점 · 현재 ~47MW</text>
-
-        <!-- 4. 경북 영양 풍력 (GS풍력 PPA) -->
-        <polygon points="256,168 263,182 249,182" fill="var(--teal)" stroke="#fff" stroke-width="1.3"/>
-        <text x="266" y="175" fill="var(--teal)" font-size="9.8" font-weight="700">영양 풍력 (GS)</text>
-        <text x="266" y="187" fill="var(--ink-soft)" font-size="8.5">지분 30% · 연 180GWh PPA</text>
-
-        <!-- 5. 전남 진도 태양광 (거린에너지 MOU) -->
-        <polygon points="98,336 105,350 91,350" fill="var(--brass)" stroke="#fff" stroke-width="1.3"/>
-        <text x="110" y="344" fill="var(--brass)" font-size="9.8" font-weight="700">진도 태양광</text>
-        <text x="110" y="356" fill="var(--ink-soft)" font-size="8.5">216MW 허가 · 장기 PPA MOU</text>
-
-        <!-- 범례 -->
-        <rect x="16" y="378" width="194" height="50" rx="6" fill="var(--surface)" stroke="var(--line)" stroke-width="0.9"/>
-        <circle cx="28" cy="392" r="4.5" fill="#1D5B79"/>
-        <text x="38" y="395" fill="var(--ink)" font-size="8.8">자체 IDC (각 춘천·각 세종)</text>
-        <rect x="23.5" y="403" width="9" height="9" rx="2" fill="#C84B31"/>
-        <text x="38" y="411" fill="var(--ink)" font-size="8.8">외부 임차 상면 (200MW+)</text>
-        <polygon points="28,417 33,426 23,426" fill="var(--teal)"/>
-        <text x="38" y="425" fill="var(--ink)" font-size="8.8">재생에너지 PPA (영양·진도)</text>
-      </svg>
-    </div>
-
-    <!-- 1. 전략 개요 -->
-    <div class="panel-card" style="margin-bottom:14px;">
-      <div class="chart-head" style="margin-bottom:10px;">
-        <div>
-          <h3 class="chart-title">2. 데이터센터 · AI 인프라 추진 전략</h3>
-          <p class="chart-sub">에셋라이트 신속 진입 + 그린필드 장기 확장 + 재생에너지 직조달</p>
-        </div>
-      </div>
-      <div style="display:grid; gap:10px;">
-        <div class="policy-note" style="margin-top:0;">
-          <strong>① 에셋라이트(Asset-light) → 그린필드 병행 확장</strong><br>
-          2028년 <strong>200MW</strong>까지는 외부 투자자(브룩필드 SPV <code>Asset Co.</code>) 자본과 국내 외부 임차 상면을 활용해 초기 CapEx 부담을 낮추며 빠르게 시장에 진입('26.11 기준 200MW 초과 상면 계약 완료). 이후 <strong>1GW</strong> 확장은 글로벌 파트너와 부지·전력·냉각을 새로 설계하는 <strong>그린필드</strong> 방식으로 전환.
-        </div>
-        <div class="policy-note" style="margin-top:0;">
-          <strong>② 글로벌 AI 팩토리 사업화 · 풀스택 GPUaaS</strong><br>
-          자체 하이퍼스케일 거점 <strong>각 세종</strong>을 전초기지로 엔비디아 <strong>DSX 플랫폼(Blackwell · Vera Rubin)</strong>을 결합해 AI 컴퓨팅 서비스 매출 창출('27년 상반기 상용화, 장기 마진율 20%+ 목표). 아태·유럽·중동으로 단계적 확장.
-        </div>
-        <div class="policy-note" style="margin-top:0;">
-          <strong>③ DR(재해복구) 분산 배치 &amp; 재생에너지 직접 투자</strong><br>
-          수도권 밀집을 피해 강원(각 춘천)·충청(각 세종)에 자체 IDC 분산 구축. <code>2040 Carbon Negative</code> 달성을 위해 발전법인 지분 투자 + 25년 직접 PPA(GS풍력)·장기 PPA(진도그린태양광)로 안정적 전력 확보.
-        </div>
-      </div>
-    </div>
-
-    <!-- 2. 파트너 · 투자 금액 · 구조 -->
-    <div class="panel-card" style="margin-bottom:14px;">
-      <div class="chart-head" style="margin-bottom:10px;">
-        <div>
-          <h3 class="chart-title">3. 주요 파트너 및 투자 · 조달 규모</h3>
-          <p class="chart-sub">총 100억 달러(약 14.7조 원) AI 팩토리 자본·기술 동맹 + 정책금융·PPA</p>
-        </div>
-      </div>
-      <div class="table-wrap">
-        <table class="data-table">
-          <thead>
-            <tr>
-              <th>파트너 / 기관</th>
-              <th>금액 · 규모</th>
-              <th>역할 및 거래 구조</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td><strong>브룩필드</strong><br><span style="font-size:11px; color:var(--ink-soft);">Brookfield</span></td>
-              <td class="num"><strong>최대 $90억</strong><br><span style="font-size:11px; color:var(--ink-soft);">약 13.16조 원</span></td>
-              <td>독점 자본 파트너. SPV(<code>Asset Co.</code>) 설립해 GPU·데이터센터 자산 조달, 네이버클라우드 사용료 최대 8년 지급보증</td>
-            </tr>
-            <tr>
-              <td><strong>엔비디아</strong><br><span style="font-size:11px; color:var(--ink-soft);">NVIDIA</span></td>
-              <td class="num"><strong>$10억</strong><br><span style="font-size:11px; color:var(--ink-soft);">약 1.46조 원</span></td>
-              <td>제3자배정 유상증자(신주 724만 주) 참여 + DSX 아키텍처·Blackwell·Vera Rubin GPU 공급 및 기술 제휴</td>
-            </tr>
-            <tr>
-              <td><strong>국민성장펀드</strong><br><span style="font-size:11px; color:var(--ink-soft);">첨단기금·산업은행</span></td>
-              <td class="num"><strong>4,000억 원</strong><br><span style="font-size:11px; color:var(--ink-soft);">총사업비 9,221억</span></td>
-              <td>3%대 저리대출(만기 5년, 첨단기금 3,400억 + 산은 600억 + 자체 5,221억). 각 세종 상면 증설 및 GPU 서버 도입</td>
-            </tr>
-            <tr>
-              <td><strong>미국 AI 추론 기업</strong><br><span style="font-size:11px; color:var(--ink-soft);">글로벌 첫 매출 고객</span></td>
-              <td class="num"><strong>약 2조 원</strong><br><span style="font-size:11px; color:var(--ink-soft);">공급계약 체결</span></td>
-              <td>차세대 GPU 포함 컴퓨팅 서비스 공급계약('26.11 공시). 2027년 상반기 초기 공급 물량 매출 개시</td>
-            </tr>
-            <tr>
-              <td><strong>GS풍력발전</strong><br><span style="font-size:11px; color:var(--ink-soft);">직접 PPA · 지분</span></td>
-              <td class="num"><strong>지분 30%</strong><br><span style="font-size:11px; color:var(--ink-soft);">연 180GWh</span></td>
-              <td>경북 영양 풍력단지 지분 30% 인수 + 25년 직접 PPA('28 상업운전 후 각 세종·각 춘천 공급, 국내 RE100 직접투자 1호)</td>
-            </tr>
-            <tr>
-              <td><strong>거린에너지</strong><br><span style="font-size:11px; color:var(--ink-soft);">Gurīn Energy</span></td>
-              <td class="num"><strong>216MW 허가</strong><br><span style="font-size:11px; color:var(--ink-soft);">지분·PPA MOU</span></td>
-              <td>전남 진도 '진도그린태양광' 일부 지분 투자 및 장기 PPA 추진('26.09 MOU, 각 세종·각 춘천 전력 조달)</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-    </div>
-
-    <!-- 3. 위치 · 용량별 현황 -->
-    <div class="panel-card" style="margin-bottom:14px;">
-      <div class="chart-head" style="margin-bottom:10px;">
-        <div>
-          <h3 class="chart-title">4. 위치 · 용량별 데이터센터 및 전력 거점</h3>
-          <p class="chart-sub">자체 IDC 2개소(최대 310MW) + 외부 임차 200MW+ + 재생에너지 2개소</p>
-        </div>
-      </div>
-      <div class="table-wrap">
-        <table class="data-table">
-          <thead>
-            <tr>
-              <th>구분 / 거점명</th>
-              <th>위치</th>
-              <th>용량 · 규모</th>
-              <th>상태 · 비고</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td><strong>각 춘천</strong><br><span style="font-size:11px; color:var(--ink-soft);">자체 제1 IDC</span></td>
-              <td>강원 춘천시<br><span style="font-size:11px; color:var(--ink-soft);">구봉산 자락</span></td>
-              <td class="num"><strong>40MW</strong><br><span style="font-size:11px; color:var(--ink-soft);">46,850㎡ · ~10만 유닛</span></td>
-              <td>2013.06 가동(초기 ~2,600억 원). 10년+ 무중단·무사고 운영</td>
-            </tr>
-            <tr>
-              <td><strong>각 세종</strong><br><span style="font-size:11px; color:var(--ink-soft);">자체 제2 하이퍼스케일</span></td>
-              <td>세종시 집현동<br><span style="font-size:11px; color:var(--ink-soft);">4-2생활권</span></td>
-              <td class="num"><strong>현재 ~47MW<br>최대 270MW</strong><br><span style="font-size:11px; color:var(--ink-soft);">29.4만㎡ · 60만 유닛</span></td>
-              <td>2023.11 1차 가동(6,689억). 2~6차 증설 중('27 2차·'29 3차 130MW+). AI 팩토리 핵심 거점</td>
-            </tr>
-            <tr>
-              <td><strong>국내 외부 임차 상면</strong><br><span style="font-size:11px; color:var(--ink-soft);">AI 팩토리 1단계</span></td>
-              <td>수도권 중심<br><span style="font-size:11px; color:var(--ink-soft);">국내 코로케이션</span></td>
-              <td class="num"><strong>200MW 초과</strong><br><span style="font-size:11px; color:var(--ink-soft);">계약 완료</span></td>
-              <td>'27.1H 55MW → '27말 100MW → '28 200MW 단계적 가동(브룩필드 SPV 조달)</td>
-            </tr>
-            <tr>
-              <td><strong>영양 풍력</strong><br><span style="font-size:11px; color:var(--ink-soft);">GS풍력발전 PPA</span></td>
-              <td>경북 영양군</td>
-              <td class="num"><strong>연 ~180GWh</strong></td>
-              <td>2028년 상반기 상업운전. 지분 30% + 25년 직접 PPA</td>
-            </tr>
-            <tr>
-              <td><strong>진도 태양광</strong><br><span style="font-size:11px; color:var(--ink-soft);">진도그린태양광</span></td>
-              <td>전남 진도군</td>
-              <td class="num"><strong>216MW 허가</strong></td>
-              <td>2026.09 지분 투자·장기 PPA MOU(거린에너지 개발)</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-    </div>
-
-    <!-- 5. 추진 타임라인 -->
-    <div class="panel-card">
-      <div class="chart-head" style="margin-bottom:12px;">
-        <div>
-          <h3 class="chart-title">5. 네이버 데이터센터 · AI 팩토리 타임라인</h3>
-          <p class="chart-sub">2013년 각 춘천부터 2028년 200MW AI 팩토리 가동까지</p>
-        </div>
-      </div>
-      <div>
-        <div style="position:relative; padding-left:22px; padding-bottom:13px; border-left:2px solid var(--line-strong); margin-left:6px;">
-          <span style="position:absolute; left:-6px; top:3px; width:10px; height:10px; border-radius:50%; background:var(--brass); border:2px solid var(--surface);"></span>
-          <div style="font-family:'JetBrains Mono',monospace; font-size:11.5px; color:var(--brass); font-weight:700;">2013.06</div>
-          <div style="font-size:13px; font-weight:700; margin:2px 0;">제1 데이터센터 ‘각 춘천’ 오픈</div>
-          <div style="font-size:12px; color:var(--ink-soft);">국내 인터넷 기업 최초 자체 IDC (40MW, ~2,600억 원 투입)</div>
-        </div>
-        <div style="position:relative; padding-left:22px; padding-bottom:13px; border-left:2px solid var(--line-strong); margin-left:6px;">
-          <span style="position:absolute; left:-6px; top:3px; width:10px; height:10px; border-radius:50%; background:var(--brass); border:2px solid var(--surface);"></span>
-          <div style="font-family:'JetBrains Mono',monospace; font-size:11.5px; color:var(--brass); font-weight:700;">2023.11</div>
-          <div style="font-size:13px; font-weight:700; margin:2px 0;">제2 하이퍼스케일 ‘각 세종’ 1차 오픈</div>
-          <div style="font-size:12px; color:var(--ink-soft);">1차 ~6,689억 원 투입, 6차 전체 증설 시 최대 270MW·60만 유닛 설계</div>
-        </div>
-        <div style="position:relative; padding-left:22px; padding-bottom:13px; border-left:2px solid var(--line-strong); margin-left:6px;">
-          <span style="position:absolute; left:-6px; top:3px; width:10px; height:10px; border-radius:50%; background:var(--brass); border:2px solid var(--surface);"></span>
-          <div style="font-family:'JetBrains Mono',monospace; font-size:11.5px; color:var(--brass); font-weight:700;">2026.04.15</div>
-          <div style="font-size:13px; font-weight:700; margin:2px 0;">국민성장펀드 4,000억 원 저리대출 승인</div>
-          <div style="font-size:12px; color:var(--ink-soft);">총사업비 9,221억 원 규모 각 세종 상면 증설 및 최신 GPU 서버 도입</div>
-        </div>
-        <div style="position:relative; padding-left:22px; padding-bottom:13px; border-left:2px solid var(--line-strong); margin-left:6px;">
-          <span style="position:absolute; left:-6px; top:3px; width:10px; height:10px; border-radius:50%; background:var(--brass); border:2px solid var(--surface);"></span>
-          <div style="font-family:'JetBrains Mono',monospace; font-size:11.5px; color:var(--brass); font-weight:700;">2026.04.21</div>
-          <div style="font-size:13px; font-weight:700; margin:2px 0;">GS풍력발전 지분 30% · 25년 직접 PPA 체결</div>
-          <div style="font-size:12px; color:var(--ink-soft);">경북 영양 연 180GWh 규모, 국내 RE100 기업 발전법인 직접투자 1호</div>
-        </div>
-        <div style="position:relative; padding-left:22px; padding-bottom:13px; border-left:2px solid var(--line-strong); margin-left:6px;">
-          <span style="position:absolute; left:-6px; top:3px; width:10px; height:10px; border-radius:50%; background:var(--brass); border:2px solid var(--surface);"></span>
-          <div style="font-family:'JetBrains Mono',monospace; font-size:11.5px; color:var(--brass); font-weight:700;">2026.06 ~ 07</div>
-          <div style="font-size:13px; font-weight:700; margin:2px 0;">엔비디아 · 브룩필드 100억 달러(14.7조) AI 팩토리 동맹</div>
-          <div style="font-size:12px; color:var(--ink-soft);">6월 1GW 공동 합의 → 7월 브룩필드 $90억·엔비디아 $10억 유증 계약 공시</div>
-        </div>
-        <div style="position:relative; padding-left:22px; padding-bottom:13px; border-left:2px solid var(--line-strong); margin-left:6px;">
-          <span style="position:absolute; left:-6px; top:3px; width:10px; height:10px; border-radius:50%; background:var(--brass); border:2px solid var(--surface);"></span>
-          <div style="font-family:'JetBrains Mono',monospace; font-size:11.5px; color:var(--brass); font-weight:700;">2026.09 ~ 10</div>
-          <div style="font-size:13px; font-weight:700; margin:2px 0;">진도 216MW 태양광 MOU &amp; 브룩필드 $90억 본계약</div>
-          <div style="font-size:12px; color:var(--ink-soft);">거린에너지 장기 PPA 추진(9월) → 브룩필드 계약 체결로 엔비디아 유증 선결 충족(10월)</div>
-        </div>
-        <div style="position:relative; padding-left:22px; padding-bottom:13px; border-left:2px solid var(--line-strong); margin-left:6px;">
-          <span style="position:absolute; left:-6px; top:3px; width:10px; height:10px; border-radius:50%; background:var(--teal); border:2px solid var(--surface);"></span>
-          <div style="font-family:'JetBrains Mono',monospace; font-size:11.5px; color:var(--teal); font-weight:700;">2026.11.12</div>
-          <div style="font-size:13px; font-weight:700; margin:2px 0;">200MW 초과 상면 확보 및 美 AI 기업 2조 원 수주</div>
-          <div style="font-size:12px; color:var(--ink-soft);">3Q 컨콜 발표 — 2027년 초기 공급 물량 고객 확보 및 아시아 최대 서버 발주 협의</div>
-        </div>
-        <div style="position:relative; padding-left:22px; padding-bottom:0; margin-left:6px;">
-          <span style="position:absolute; left:-6px; top:3px; width:10px; height:10px; border-radius:50%; background:var(--teal); border:2px solid var(--surface);"></span>
-          <div style="font-family:'JetBrains Mono',monospace; font-size:11.5px; color:var(--teal); font-weight:700;">2027.1H ~ 2028+</div>
-          <div style="font-size:13px; font-weight:700; margin:2px 0;">55MW('27.1H) → 100MW('27말) → 200MW('28) → 1GW 확장</div>
-          <div style="font-size:12px; color:var(--ink-soft);">'27 상반기 매출 개시 및 각 세종 거점 아태·유럽·중동 글로벌 확장</div>
-        </div>
-      </div>
-    </div>
-  </section>
 
   <footer>
     <span>© 2026 김대진 회계사 (Daejin Kim, KICPA)</span>
