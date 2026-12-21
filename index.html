@@ -7106,8 +7106,8 @@ function renderOffshoreProjectDetail(projId) {
   if (!tabsWrap || !panel) return;
 
   if (!tabsWrap.dataset.rendered) {
-    tabsWrap.innerHTML = OFFSHORE_PROJECTS_DETAIL.map(p =>
-      `<button class="tab-btn offshore-proj-btn${p.id === proj.id ? " active" : ""}" type="button" data-proj="${p.id}" style="padding:7px 12px; font-size:12.5px;">${p.tab}</button>`
+    tabsWrap.innerHTML = OFFSHORE_PROJECTS_DETAIL.map((p, i) =>
+      `<button class="tab-btn offshore-proj-btn${p.id === proj.id ? " active" : ""}" type="button" data-proj="${p.id}" style="padding:7px 12px; font-size:12.5px;">${i + 1}. ${p.tab}</button>`
     ).join("");
     tabsWrap.dataset.rendered = "1";
     tabsWrap.querySelectorAll(".offshore-proj-btn").forEach(btn => {
@@ -7135,7 +7135,7 @@ function renderOffshoreProjectDetail(projId) {
       <div class="chart-header" style="margin-bottom:12px;">
         <div>
           <span class="sector-tag">${proj.yearTag}</span>
-          <h3 class="chart-title" style="font-size:18px;">${proj.name}</h3>
+          <h3 class="chart-title" style="font-size:18px;">${(OFFSHORE_PROJECTS_DETAIL.indexOf(proj) + 1)}. ${proj.name}</h3>
         </div>
         <span class="career-sector-badge">${proj.badge}</span>
       </div>
