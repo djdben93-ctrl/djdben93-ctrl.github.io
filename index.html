@@ -1355,11 +1355,67 @@ svg.svg-chart {
       <span class="sector-tag">2026.11 기준</span>
     </div>
 
-    <!-- 4. 한반도 위치 지도 -->
+    <!-- 1. 연도별 확장 계획 -->
+    <div class="panel-card" style="margin-bottom:14px;">
+      <div class="chart-head" style="margin-bottom:10px;">
+        <div>
+          <h3 class="chart-title">1. 연도별 데이터센터 확장 계획</h3>
+          <p class="chart-sub">가동 상면 기준 · 2028년 287MW까지, 2029년 이후 그린필드로 1GW</p>
+        </div>
+      </div>
+      <svg class="svg-chart" viewBox="0 0 420 250" role="img" aria-label="네이버 데이터센터 연도별 가동 상면 확장 계획 막대 그래프">
+        <rect x="0" y="0" width="420" height="250" rx="8" fill="var(--surface-alt)"/>
+
+        <line x1="44" y1="30" x2="400" y2="30" stroke="var(--line)" stroke-dasharray="2 4" opacity="0.5"/>
+        <line x1="44" y1="83.3" x2="400" y2="83.3" stroke="var(--line)" stroke-dasharray="2 4" opacity="0.5"/>
+        <line x1="44" y1="136.7" x2="400" y2="136.7" stroke="var(--line)" stroke-dasharray="2 4" opacity="0.5"/>
+        <line x1="44" y1="190" x2="400" y2="190" stroke="var(--line-strong)" stroke-width="1.2"/>
+
+        <text x="38" y="33" text-anchor="end" fill="var(--ink-muted)" font-size="9">300MW</text>
+        <text x="38" y="86" text-anchor="end" fill="var(--ink-muted)" font-size="9">200</text>
+        <text x="38" y="140" text-anchor="end" fill="var(--ink-muted)" font-size="9">100</text>
+        <text x="38" y="193" text-anchor="end" fill="var(--ink-muted)" font-size="9">0</text>
+
+        <rect x="57" y="143.6" width="46" height="46.4" fill="#1D5B79"/>
+        <text x="80" y="138" text-anchor="middle" fill="#1D5B79" font-size="10" font-weight="700">87MW</text>
+        <text x="80" y="205" text-anchor="middle" fill="var(--ink-soft)" font-size="9.5">2023</text>
+
+        <rect x="125" y="143.6" width="46" height="46.4" fill="#1D5B79"/>
+        <text x="148" y="138" text-anchor="middle" fill="#1D5B79" font-size="10" font-weight="700">87MW</text>
+        <text x="148" y="205" text-anchor="middle" fill="var(--ink-soft)" font-size="9.5">2025</text>
+
+        <rect x="193" y="143.6" width="46" height="46.4" fill="#1D5B79"/>
+        <text x="216" y="138" text-anchor="middle" fill="#1D5B79" font-size="10" font-weight="700">87MW</text>
+        <text x="216" y="205" text-anchor="middle" fill="var(--ink-soft)" font-size="9.5">2026</text>
+        <text x="216" y="216" text-anchor="middle" fill="#C84B31" font-size="8.3">임차 200 계약</text>
+
+        <rect x="261" y="143.6" width="46" height="46.4" fill="#1D5B79"/>
+        <rect x="261" y="90.3" width="46" height="53.3" fill="#C84B31"/>
+        <text x="284" y="84" text-anchor="middle" fill="#1D5B79" font-size="10" font-weight="700">187MW</text>
+        <text x="284" y="122" text-anchor="middle" fill="#fff" font-size="8.5">100</text>
+        <text x="284" y="170" text-anchor="middle" fill="#fff" font-size="8.5">87</text>
+        <text x="284" y="205" text-anchor="middle" fill="var(--ink-soft)" font-size="9.5">2027</text>
+
+        <rect x="329" y="143.6" width="46" height="46.4" fill="#1D5B79"/>
+        <rect x="329" y="36.9" width="46" height="106.7" fill="#C84B31"/>
+        <text x="352" y="31" text-anchor="middle" fill="#1D5B79" font-size="10" font-weight="700">287MW</text>
+        <text x="352" y="95" text-anchor="middle" fill="#fff" font-size="8.5">200</text>
+        <text x="352" y="170" text-anchor="middle" fill="#fff" font-size="8.5">87</text>
+        <text x="352" y="205" text-anchor="middle" fill="var(--ink-soft)" font-size="9.5">2028</text>
+
+        <rect x="16" y="228" width="10" height="10" rx="2" fill="#1D5B79"/>
+        <text x="31" y="237" fill="var(--ink)" font-size="8.8">자체 IDC (각 춘천 · 각 세종)</text>
+        <rect x="196" y="228" width="10" height="10" rx="2" fill="#C84B31"/>
+        <text x="211" y="237" fill="var(--ink)" font-size="8.8">수도권 외부 임차 상면</text>
+      </svg>
+      <p style="font-size:12px; color:var(--ink-muted); line-height:1.55; margin:10px 0 0;">2029년 이후는 글로벌 파트너와 부지 · 전력 · 냉각을 새로 설계하는 그린필드 방식으로 <strong>1GW</strong>까지 확장하는 목표입니다. 각 세종은 2~6차 증설로 최대 270MW까지 늘어납니다.</p>
+    </div>
+
+    <!-- 2. 한반도 위치 지도 -->
     <div class="panel-card" style="margin-bottom:14px;">
       <div class="chart-head" style="margin-bottom:8px;">
         <div>
-          <h3 class="chart-title">1. 한반도 데이터센터 · 전력 거점 지도</h3>
+          <h3 class="chart-title">2. 한반도 데이터센터 · 전력 거점 지도</h3>
           <p class="chart-sub">자체 IDC · 수도권 임차 상면 · 재생에너지 PPA 발전원 연계 (탭하여 확대)</p>
         </div>
       </div>
@@ -1417,11 +1473,11 @@ svg.svg-chart {
       </svg>
     </div>
 
-    <!-- 1. 전략 개요 -->
+    <!-- 3. 전략 개요 -->
     <div class="panel-card" style="margin-bottom:14px;">
       <div class="chart-head" style="margin-bottom:10px;">
         <div>
-          <h3 class="chart-title">2. 데이터센터 · AI 인프라 추진 전략</h3>
+          <h3 class="chart-title">3. 데이터센터 · AI 인프라 추진 전략</h3>
           <p class="chart-sub">에셋라이트 신속 진입 + 그린필드 장기 확장 + 재생에너지 직조달</p>
         </div>
       </div>
@@ -1441,11 +1497,11 @@ svg.svg-chart {
       </div>
     </div>
 
-    <!-- 2. 파트너 · 투자 금액 · 구조 -->
+    <!-- 4. 파트너 · 투자 금액 · 구조 -->
     <div class="panel-card" style="margin-bottom:14px;">
       <div class="chart-head" style="margin-bottom:10px;">
         <div>
-          <h3 class="chart-title">3. 주요 파트너 및 투자 · 조달 규모</h3>
+          <h3 class="chart-title">4. 주요 파트너 및 투자 · 조달 규모</h3>
           <p class="chart-sub">총 100억 달러(약 14.7조 원) AI 팩토리 자본·기술 동맹 + 정책금융·PPA</p>
         </div>
       </div>
@@ -1494,11 +1550,11 @@ svg.svg-chart {
       </div>
     </div>
 
-    <!-- 3. 위치 · 용량별 현황 -->
+    <!-- 5. 위치 · 용량별 현황 -->
     <div class="panel-card" style="margin-bottom:14px;">
       <div class="chart-head" style="margin-bottom:10px;">
         <div>
-          <h3 class="chart-title">4. 위치 · 용량별 데이터센터 및 전력 거점</h3>
+          <h3 class="chart-title">5. 위치 · 용량별 데이터센터 및 전력 거점</h3>
           <p class="chart-sub">자체 IDC 2개소(최대 310MW) + 외부 임차 200MW+ + 재생에너지 2개소</p>
         </div>
       </div>
@@ -1548,63 +1604,7 @@ svg.svg-chart {
       </div>
     </div>
 
-    <!-- 5. 연도별 확장 계획 -->
-    <div class="panel-card" style="margin-bottom:14px;">
-      <div class="chart-head" style="margin-bottom:10px;">
-        <div>
-          <h3 class="chart-title">5. 연도별 데이터센터 확장 계획</h3>
-          <p class="chart-sub">가동 상면 기준 · 2028년 287MW까지, 2029년 이후 그린필드로 1GW</p>
-        </div>
-      </div>
-      <svg class="svg-chart" viewBox="0 0 420 250" role="img" aria-label="네이버 데이터센터 연도별 가동 상면 확장 계획 막대 그래프">
-        <rect x="0" y="0" width="420" height="250" rx="8" fill="var(--surface-alt)"/>
-
-        <line x1="44" y1="30" x2="400" y2="30" stroke="var(--line)" stroke-dasharray="2 4" opacity="0.5"/>
-        <line x1="44" y1="83.3" x2="400" y2="83.3" stroke="var(--line)" stroke-dasharray="2 4" opacity="0.5"/>
-        <line x1="44" y1="136.7" x2="400" y2="136.7" stroke="var(--line)" stroke-dasharray="2 4" opacity="0.5"/>
-        <line x1="44" y1="190" x2="400" y2="190" stroke="var(--line-strong)" stroke-width="1.2"/>
-
-        <text x="38" y="33" text-anchor="end" fill="var(--ink-muted)" font-size="9">300MW</text>
-        <text x="38" y="86" text-anchor="end" fill="var(--ink-muted)" font-size="9">200</text>
-        <text x="38" y="140" text-anchor="end" fill="var(--ink-muted)" font-size="9">100</text>
-        <text x="38" y="193" text-anchor="end" fill="var(--ink-muted)" font-size="9">0</text>
-
-        <rect x="57" y="143.6" width="46" height="46.4" fill="#1D5B79"/>
-        <text x="80" y="138" text-anchor="middle" fill="#1D5B79" font-size="10" font-weight="700">87MW</text>
-        <text x="80" y="205" text-anchor="middle" fill="var(--ink-soft)" font-size="9.5">2023</text>
-
-        <rect x="125" y="143.6" width="46" height="46.4" fill="#1D5B79"/>
-        <text x="148" y="138" text-anchor="middle" fill="#1D5B79" font-size="10" font-weight="700">87MW</text>
-        <text x="148" y="205" text-anchor="middle" fill="var(--ink-soft)" font-size="9.5">2025</text>
-
-        <rect x="193" y="143.6" width="46" height="46.4" fill="#1D5B79"/>
-        <text x="216" y="138" text-anchor="middle" fill="#1D5B79" font-size="10" font-weight="700">87MW</text>
-        <text x="216" y="205" text-anchor="middle" fill="var(--ink-soft)" font-size="9.5">2026</text>
-        <text x="216" y="216" text-anchor="middle" fill="#C84B31" font-size="8.3">임차 200 계약</text>
-
-        <rect x="261" y="143.6" width="46" height="46.4" fill="#1D5B79"/>
-        <rect x="261" y="90.3" width="46" height="53.3" fill="#C84B31"/>
-        <text x="284" y="84" text-anchor="middle" fill="#1D5B79" font-size="10" font-weight="700">187MW</text>
-        <text x="284" y="122" text-anchor="middle" fill="#fff" font-size="8.5">100</text>
-        <text x="284" y="170" text-anchor="middle" fill="#fff" font-size="8.5">87</text>
-        <text x="284" y="205" text-anchor="middle" fill="var(--ink-soft)" font-size="9.5">2027</text>
-
-        <rect x="329" y="143.6" width="46" height="46.4" fill="#1D5B79"/>
-        <rect x="329" y="36.9" width="46" height="106.7" fill="#C84B31"/>
-        <text x="352" y="31" text-anchor="middle" fill="#1D5B79" font-size="10" font-weight="700">287MW</text>
-        <text x="352" y="95" text-anchor="middle" fill="#fff" font-size="8.5">200</text>
-        <text x="352" y="170" text-anchor="middle" fill="#fff" font-size="8.5">87</text>
-        <text x="352" y="205" text-anchor="middle" fill="var(--ink-soft)" font-size="9.5">2028</text>
-
-        <rect x="16" y="228" width="10" height="10" rx="2" fill="#1D5B79"/>
-        <text x="31" y="237" fill="var(--ink)" font-size="8.8">자체 IDC (각 춘천 · 각 세종)</text>
-        <rect x="196" y="228" width="10" height="10" rx="2" fill="#C84B31"/>
-        <text x="211" y="237" fill="var(--ink)" font-size="8.8">수도권 외부 임차 상면</text>
-      </svg>
-      <p style="font-size:12px; color:var(--ink-muted); line-height:1.55; margin:10px 0 0;">2029년 이후는 글로벌 파트너와 부지 · 전력 · 냉각을 새로 설계하는 그린필드 방식으로 <strong>1GW</strong>까지 확장하는 목표입니다. 각 세종은 2~6차 증설로 최대 270MW까지 늘어납니다.</p>
-    </div>
-
-    <!-- 5. 추진 타임라인 -->
+    <!-- 6. 추진 타임라인 -->
     <div class="panel-card">
       <div class="chart-head" style="margin-bottom:12px;">
         <div>
