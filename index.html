@@ -4947,13 +4947,13 @@ svg.svg-chart {
         <text x="333" y="37" fill="var(--ink)" font-size="11" font-weight="700">전북·전남 서남해 확대 (12개소)</text>
         <line x1="322" y1="44" x2="546" y2="44" stroke="var(--line)" stroke-width="1"/>
         <!-- 서남해 해안선 참고 윤곽 (부안·고창 - 영광 - 신안·목포 - 완도 - 여수) -->
-        <path class="offshore-land-inset" d="M420,54 Q412,80 404,112 Q396,140 390,172 Q386,204 404,228 Q434,250 484,258 Q514,252 534,232 L544,58 Z"
+        <path class="offshore-land-inset" d="M436,50 Q426,80 416,112 Q406,146 398,178 Q394,206 402,228 Q420,250 456,268 Q496,278 524,266 Q538,250 542,228 L542,54 Z"
               fill="#EFEAE0" stroke="#BDB4A4" stroke-width="1.2" opacity="0.75"/>
-        <text x="480" y="78" text-anchor="middle" fill="var(--ink-muted)" font-size="9" opacity="0.85">부안·고창</text>
-        <text x="490" y="128" text-anchor="middle" fill="var(--ink-muted)" font-size="9" opacity="0.85">영광</text>
-        <text x="490" y="186" text-anchor="middle" fill="var(--ink-muted)" font-size="9" opacity="0.85">신안·목포</text>
-        <text x="520" y="268" text-anchor="middle" fill="var(--ink-muted)" font-size="9" opacity="0.85">완도</text>
-        <text x="541" y="222" text-anchor="end" fill="var(--ink-muted)" font-size="9" opacity="0.85">여수</text>
+        <text x="486" y="76" text-anchor="middle" fill="var(--ink-muted)" font-size="9" opacity="0.85">부안·고창</text>
+        <text x="482" y="130" text-anchor="middle" fill="var(--ink-muted)" font-size="9" opacity="0.85">영광</text>
+        <text x="482" y="200" text-anchor="middle" fill="var(--ink-muted)" font-size="9" opacity="0.85">신안·목포</text>
+        <text x="498" y="252" text-anchor="middle" fill="var(--ink-muted)" font-size="9" opacity="0.85">완도</text>
+        <text x="532" y="230" text-anchor="end" fill="var(--ink-muted)" font-size="9" opacity="0.85">여수</text>
 
         <!-- JS로 18개소 핀 렌더링 -->
         <g id="offshore-project-pins-national"></g>
@@ -7320,23 +7320,23 @@ renderOffshoreProjectDetail("jeonnam1");
 
 // ==================== 해상풍력 18개소 한반도 위치 지도 (#view-offshore) ====================
 const OFFSHORE_PROJECT_MAP = [
-  { no: 1, id: "jeonnam1", label: "전남해상 1 99", mw: 99, status: "oper", state: "상업운전 중", area: "전남 신안 자은도 서쪽 해상", map: "inset", x: 352, y: 190, lx: 360, ly: 185, anchor: "start" },
-  { no: 2, id: "nakwol", label: "낙월 365", mw: 365, status: "oper", state: "공사 중 (공정률 97.5%)", area: "전남 영광 낙월면 안마도 인근 해상", map: "inset", x: 362, y: 128, lx: 362, ly: 111, anchor: "middle" },
-  { no: 3, id: "shinanui", label: "신안우이 390", mw: 390, status: "pf", state: "PF 금융약정 완료 · EPC 계약", area: "전남 신안 우이도 남동측 해상", map: "inset", x: 348, y: 246, lx: 357, ly: 249, anchor: "start" },
-  { no: 4, id: "wandogeumil", label: "완도금일 1·2 600", mw: 600, status: "pf", state: "EPC 우협 · PF 주선 진행", area: "전남 완도 금일읍 해상", map: "inset", x: 468, y: 278, lx: 468, ly: 297, anchor: "middle" },
-  { no: 5, id: "gochang", label: "고창 76", mw: 76, status: "pf", state: "금융지원 MOU · 착공 준비", area: "전북 고창 구시포 서쪽 해상", map: "inset", x: 396, y: 96, lx: 402, ly: 99, anchor: "start" },
+  { no: 1, id: "jeonnam1", label: "전남해상 1 99", mw: 99, status: "oper", state: "상업운전 중", area: "전남 신안 자은도 서쪽 해상", map: "inset", x: 354, y: 198, lx: 364, ly: 201, anchor: "start" },
+  { no: 2, id: "nakwol", label: "낙월 365", mw: 365, status: "oper", state: "공사 중 (공정률 97.5%)", area: "전남 영광 낙월면 안마도 인근 해상", map: "inset", x: 348, y: 134, lx: 357, ly: 137, anchor: "start" },
+  { no: 3, id: "shinanui", label: "신안우이 390", mw: 390, status: "pf", state: "PF 금융약정 완료 · EPC 계약", area: "전남 신안 우이도 남동측 해상", map: "inset", x: 344, y: 252, lx: 353, ly: 255, anchor: "start" },
+  { no: 4, id: "wandogeumil", label: "완도금일 1·2 600", mw: 600, status: "pf", state: "EPC 우협 · PF 주선 진행", area: "전남 완도 금일읍 해상", map: "inset", x: 456, y: 296, lx: 456, ly: 316, anchor: "middle" },
+  { no: 5, id: "gochang", label: "고창 76", mw: 76, status: "pf", state: "금융지원 MOU · 착공 준비", area: "전북 고창 구시포 서쪽 해상", map: "inset", x: 362, y: 98, lx: 371, ly: 101, anchor: "start" },
   { no: 6, id: "taean", label: "태안 500", mw: 500, status: "pf", state: "REC 계약 완료 · '27년 착공 추진", area: "충남 태안 근흥면 서쪽 해상", map: "nat", x: 74, y: 150, lx: 63, ly: 153, anchor: "end" },
-  { no: 7, id: "anma", label: "안마 1·2 532", mw: 532, status: "pf", state: "REC 계약 완료 · 군 협의·지분인수 변수", area: "전남 영광 안마군도 해상", map: "inset", x: 340, y: 160, lx: 349, ly: 173, anchor: "start" },
-  { no: 8, id: "yawol", label: "야월 104", mw: 104, status: "pf", state: "국민성장펀드 1,300억 승인 · 상용 첫 국산 8MW", area: "전남 영광 낙월면·야월리 해상", map: "inset", x: 398, y: 142, lx: 407, ly: 145, anchor: "start" },
-  { no: 9, id: "banditbul", label: "반딧불이 750", mw: 750, status: "fail", state: "REC 계약 최종 불발 (5년 입찰 제한)", area: "울산 동쪽 EEZ 해역 (부유식)", map: "nat", x: 287, y: 222, lx: 282, ly: 207, anchor: "middle" },
-  { no: 10, id: "southwest", label: "서남권 시범 400", mw: 400, status: "pf", state: "공공주도형 선정 · 국산터빈 입찰 예정", area: "전북 부안 위도 남측 해상", map: "inset", x: 372, y: 70, lx: 372, ly: 56, anchor: "middle" },
+  { no: 7, id: "anma", label: "안마 1·2 532", mw: 532, status: "pf", state: "REC 계약 완료 · 군 협의·지분인수 변수", area: "전남 영광 안마군도 해상", map: "inset", x: 336, y: 162, lx: 345, ly: 175, anchor: "start" },
+  { no: 8, id: "yawol", label: "야월 104", mw: 104, status: "pf", state: "국민성장펀드 1,300억 승인 · 상용 첫 국산 8MW", area: "전남 영광 낙월면·야월리 해상", map: "inset", x: 404, y: 148, lx: 413, ly: 151, anchor: "start" },
+  { no: 9, id: "banditbul", label: "반딧불이 750", mw: 750, status: "fail", state: "REC 계약 최종 불발 (5년 입찰 제한)", area: "울산 동쪽 EEZ 해역 (부유식)", map: "nat", x: 287, y: 222, lx: 315, ly: 207, anchor: "end" },
+  { no: 10, id: "southwest", label: "서남권 시범 400", mw: 400, status: "pf", state: "공공주도형 선정 · 국산터빈 입찰 예정", area: "전북 부안 위도 남측 해상", map: "inset", x: 352, y: 66, lx: 361, ly: 69, anchor: "start" },
   { no: 11, id: "handong", label: "한동·평대 110", mw: 110, status: "pf", state: "공공주도형 선정 · 10MW 국산터빈", area: "제주 구좌읍 한동·평대리 앞 해상", map: "nat", x: 146, y: 357, lx: 152, ly: 361, anchor: "start" },
   { no: 12, id: "dadaepo", label: "다대포 99", mw: 99, status: "pf", state: "PF 금융주선(신한·하나) · 군 협의 진행", area: "부산 사하구 다대포 앞 해상", map: "nat", x: 250, y: 312, lx: 246, ly: 330, anchor: "middle" },
-  { no: 13, id: "aphae", label: "압해 80", mw: 80, status: "pf", state: "공공주도형 선정 · '27년 착공 목표", area: "전남 신안 압해읍 인근 해상", map: "inset", x: 398, y: 202, lx: 406, ly: 205, anchor: "start" },
-  { no: 14, id: "haesong3", label: "해송 3 504", mw: 504, status: "pf", state: "'26 1H 선정 · 케이블 PSA·터빈 LOI 완료", area: "전남 신안 흑산·우이 해역", map: "inset", x: 334, y: 214, lx: 343, ly: 217, anchor: "start" },
-  { no: 15, id: "hanbit", label: "한빛 340", mw: 340, status: "pf", state: "'26 1H 선정 · 13.6MW 기술이전 모델", area: "전남 영광 낙월면 석만도·안마도 인근", map: "inset", x: 396, y: 116, lx: 405, ly: 119, anchor: "start" },
+  { no: 13, id: "aphae", label: "압해 80", mw: 80, status: "pf", state: "공공주도형 선정 · '27년 착공 목표", area: "전남 신안 압해읍 인근 해상", map: "inset", x: 392, y: 214, lx: 400, ly: 217, anchor: "start" },
+  { no: 14, id: "haesong3", label: "해송 3 504", mw: 504, status: "pf", state: "'26 1H 선정 · 케이블 PSA·터빈 LOI 완료", area: "전남 신안 흑산·우이 해역", map: "inset", x: 334, y: 220, lx: 343, ly: 223, anchor: "start" },
+  { no: 15, id: "hanbit", label: "한빛 340", mw: 340, status: "pf", state: "'26 1H 선정 · 13.6MW 기술이전 모델", area: "전남 영광 낙월면 석만도·안마도 인근", map: "inset", x: 382, y: 120, lx: 391, ly: 123, anchor: "start" },
   { no: 16, id: "guleopdo", label: "굴업도 250", mw: 250, status: "pf", state: "'26 1H 선정 · 국산 10MW · 공급망 87%", area: "인천 옹진군 굴업도 인근 해상", map: "nat", x: 66, y: 96, lx: 58, ly: 92, anchor: "end" },
-  { no: 17, id: "geumodo", label: "금오도 160", mw: 160, status: "pf", state: "'26 1H 공공주도형 단독 선정", area: "전남 여수 남면 금오도 해상", map: "inset", x: 520, y: 250, lx: 512, ly: 241, anchor: "end" },
+  { no: 17, id: "geumodo", label: "금오도 160", mw: 160, status: "pf", state: "'26 1H 공공주도형 단독 선정", area: "전남 여수 남면 금오도 해상", map: "inset", x: 522, y: 288, lx: 514, ly: 285, anchor: "end" },
   { no: 18, id: "haeuli2", label: "해울이 2 532", mw: 532, status: "pf", state: "'26 1H 부유식 단독 선정", area: "울산 동쪽 해상 (부유식)", map: "nat", x: 288, y: 254, lx: 282, ly: 272, anchor: "middle" }
 ];
 
