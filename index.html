@@ -6707,7 +6707,13 @@ const OFFSHORE_PROJECTS_DETAIL = [
       capex: "약 8,700억 원 (2026.09 언론 보도)",
       unitCapex: "약 90.6억 원/MW (총 8,700억 ÷ 96MW 실제 설치 기준)",
       supply: "터빈: 지멘스가메사 9.6 MW × 10기(CS윈드 타워) / 하부구조물: 현대스틸산업 모노파일(국내 최초) / 해저케이블: LS전선·LS마린솔루션 시공·KT서브마린 / 육상 설비: 현대일렉트릭·가온",
-      finance: "산업은행·크레디트아그리콜(CACIB) 자문 · 국내 금융기관 2곳 + 해외 금융기관 7곳(총 9개 기관) 비소구(Non-recourse) PF 약 6,000억 원 (2023.01 금융종결) · DART 2025.12 차입금 5,818억 · 자기자본 2,542억",
+      finance: "산업은행·크레디트아그리콜(CACIB) 자문 · 국내 금융기관 2곳 + 해외 금융기관 7곳(총 9개 기관) 비소구(Non-recourse)* PF 약 6,000억 원 (2023.01 금융종결) · DART 2025.12 차입금 5,818억 · 자기자본 2,542억",
+      lenders: "해외 대주단 6곳: 미국 뱅크오브아메리카(BofA) · 일본 SMBC(미쓰이스미토모)·MUFG(미쓰비시UFJ)·미즈호 · 프랑스 소시에테제네랄(SG)·크레디아그리콜(CA-CIB) (SMBC·SG MLA 공동주선) — 나머지 해외 1곳과 국내 2곳은 공개 자료에서 미확인",
+      financeSources: [
+        { label: "동아일보 2026.04.06", url: "https://n.news.naver.com/mnews/article/020/0003709993?type=journalists" },
+        { label: "SMBC PFI 기고문", url: "https://www.smbc.co.jp/asia/insights/jeonnam-a-first-for-south-korea.html" }
+      ],
+      financeNote: "*비소구(Non-recourse): 사업이 부실화돼도 주주(모회사)에 상환을 청구하지 않고, 해당 SPC의 자산과 전력·REC 판매 현금흐름만으로 회수하는 대출 구조.",
       track: "2022년 풍력 고정가격계약 경쟁입찰 (육·해상 통합 최초 낙찰)",
       schedule: "2023년 3월 착공 → 2025년 5월 16일 상업운전(COD) → 2025년 12월 11일 준공식"
     },
@@ -7460,7 +7466,7 @@ function renderOffshoreProjectDetail(projId) {
             <tr><th>총사업비</th><td><strong>${ov.capex}</strong></td></tr>
             <tr><th>단위당 사업비</th><td>${ov.unitCapex}</td></tr>
             <tr><th>터빈 · 공급망</th><td>${ov.supply}</td></tr>
-            <tr><th>금융주선 · PF</th><td>${ov.finance}</td></tr>
+            <tr><th>금융주선 · PF</th><td>${ov.finance}${ov.lenders ? `<div style="margin-top:6px; font-size:12.5px; line-height:1.6;">${ov.lenders}</div>` : ""}${ov.financeSources ? `<div style="margin-top:4px; font-size:11.5px; color:var(--ink-muted); line-height:1.6;">출처: ${ov.financeSources.map(s => `<a href="${s.url}" target="_blank" rel="noopener noreferrer" style="color:var(--teal);">${s.label}</a>`).join(" · ")}</div>` : ""}${ov.financeNote ? `<div style="margin-top:6px; font-size:11.5px; color:var(--ink-muted); line-height:1.6;">${ov.financeNote}</div>` : ""}</td></tr>
             <tr><th>입찰 · 트랙</th><td>${ov.track}</td></tr>
           </tbody>
         </table>
