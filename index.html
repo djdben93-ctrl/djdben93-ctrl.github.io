@@ -7503,9 +7503,9 @@ function renderOffshoreProjectDetail(projId) {
             <tr><th>사업자 · 지분</th><td>${offshoreSponsorHtml(ov.sponsor)}</td></tr>
             <tr><th>총사업비</th><td><strong>${ov.capex}</strong></td></tr>
             <tr><th>단위당 사업비</th><td>${ov.unitCapex}</td></tr>
-            <tr><th>터빈 · 공급망</th><td>${ov.supply}</td></tr>
             <tr><th>금융주선 · PF</th><td>${ov.finance}${ov.lenders ? `<div style="margin-top:6px; font-size:12.5px; line-height:1.6;">${ov.lenders}</div>` : ""}${ov.financeSources ? `<div style="margin-top:4px; font-size:11.5px; color:var(--ink-muted); line-height:1.6;">출처: ${ov.financeSources.map(s => `<a href="${s.url}" target="_blank" rel="noopener noreferrer" style="color:var(--teal);">${s.label}</a>`).join(" · ")}</div>` : ""}${ov.financeNote ? `<div style="margin-top:6px; font-size:11.5px; color:var(--ink-muted); line-height:1.6;">${ov.financeNote}</div>` : ""}</td></tr>
             <tr><th>입찰 · 트랙</th><td>${ov.track}</td></tr>
+            <tr><th>터빈 · 공급망</th><td>${ov.supply}</td></tr>
           </tbody>
         </table>
       </div>
