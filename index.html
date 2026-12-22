@@ -5452,6 +5452,7 @@ svg.svg-chart {
 
       <svg id="svg-offshore-project-map" class="svg-chart" viewBox="0 0 620 430" role="img" aria-label="대한민국 해상풍력 프로젝트 18개소 위치 지도">
         <rect x="0" y="0" width="620" height="430" rx="10" fill="var(--surface-alt)"/>
+        <g transform="translate(0,40)">
         <!-- 전국 지도 영역 (x: 10..310) -->
         <path class="offshore-land" d="M106,42 L158,32 L202,40 L228,72 L240,115 L254,162 L266,208 L270,245 L260,282 L242,306 L214,318 L186,324 L154,332 L122,336 L98,326 L90,302 L102,274 L94,244 L88,216 L96,188 L90,158 L84,128 L94,92 Z"
               fill="#EFEAE0" stroke="#BDB4A4" stroke-width="1.6" stroke-linejoin="round"/>
@@ -5483,16 +5484,18 @@ svg.svg-chart {
         <g id="offshore-project-pins-national"></g>
         <g id="offshore-project-pins-inset" transform="translate(54,0)"></g>
 
+        </g>
+
         <!-- 범례 -->
-        <rect x="16" y="388" width="588" height="32" rx="8" fill="var(--surface)" stroke="var(--line)" stroke-width="0.9"/>
-        <circle cx="28" cy="404" r="5.5" fill="var(--teal)"/>
-        <text x="38" y="408" fill="var(--ink)" font-size="10" font-weight="700">상업운전 2개소</text>
-        <circle cx="118" cy="404" r="5.5" fill="var(--amber)"/>
-        <text x="128" y="408" fill="var(--ink)" font-size="10" font-weight="700">공사 중 2개소</text>
-        <circle cx="240" cy="404" r="5.5" fill="var(--accent)"/>
-        <text x="250" y="408" fill="var(--ink)" font-size="10" font-weight="700">PF·EPC 추진 13개소</text>
-        <circle cx="370" cy="404" r="5.5" fill="var(--brass)" stroke="#fff" stroke-width="1.2" stroke-dasharray="2 1.5" fill-opacity="0.78"/>
-        <text x="380" y="408" fill="var(--ink)" font-size="10" font-weight="700">사업 중단 1개소</text>
+        <rect x="16" y="6" width="588" height="32" rx="8" fill="none" stroke="var(--line)" stroke-width="0.9"/>
+        <circle cx="28" cy="22" r="5.5" fill="var(--teal)"/>
+        <text x="38" y="26" fill="var(--ink)" font-size="10" font-weight="700">상업운전 2개소</text>
+        <circle cx="118" cy="22" r="5.5" fill="var(--amber)"/>
+        <text x="128" y="26" fill="var(--ink)" font-size="10" font-weight="700">공사 중 2개소</text>
+        <circle cx="240" cy="22" r="5.5" fill="var(--accent)"/>
+        <text x="250" y="26" fill="var(--ink)" font-size="10" font-weight="700">PF·EPC 추진 13개소</text>
+        <circle cx="370" cy="22" r="5.5" fill="var(--brass)" stroke="#fff" stroke-width="1.2" stroke-dasharray="2 1.5" fill-opacity="0.78"/>
+        <text x="380" y="26" fill="var(--ink)" font-size="10" font-weight="700">사업 중단 1개소</text>
       </svg>
 
       <div id="offshore-project-map-info" class="policy-note" style="display:none; margin-top:8px;"></div>
