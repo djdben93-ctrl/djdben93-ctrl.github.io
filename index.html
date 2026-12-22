@@ -7180,26 +7180,38 @@ dealSubBtns.forEach(btn => {
         if (name === "전북집단에너지") name = "전북집단";
         if (name === "상공에너지") name = "상공";
 
-        // 발전소명: 번호 오른쪽 고정, 겹치면 글자 크기를 줄이고 약간 위아래로 비킴
-        const sizes = [9, 8.4, 7.8, 7.2, 6.6, 6.0, 5.6];
+        // 발전소명: 번호 주위에서 가장 가까운 빈 자리에 배치 (오른쪽 → 왼쪽 → 위/아래 순 선호)
+        const sizes = [9, 8.4, 7.8, 7.2, 6.6, 6.0];
+        const angles = [0, 180, -90, 90, -30, 30, -150, 150, -60, 60, -120, 120, -45, 45, -135, 135, -20, 20, -160, 160, -70, 70, -110, 110];
+        const anchorOf = (dx) => (dx > 0.25 ? "start" : dx < -0.25 ? "end" : "middle");
+        const boxGap = (b) => {
+          const nx = Math.min(Math.max(cx, b[0]), b[2]), ny = Math.min(Math.max(cy, b[1]), b[3]);
+          return Math.hypot(nx - cx, ny - cy);
+        };
         let pick = null;
         for (const fsTry of sizes) {
-          for (let sh = 0; sh <= 8 && !pick; sh++) {
-            for (const sign of (sh === 0 ? [1] : [-1, 1])) {
-              const y = cy + fsTry * 0.34 + sign * sh * fsTry * 0.7;
-              const w = measure(name, fsTry);
-              const b = [cx + R + 2.2 - 1, y - fsTry * 0.85 - 1, cx + R + 2.2 + w + 1, y + fsTry * 0.25 + 1];
+          const w = measure(name, fsTry);
+          for (let ring = 0; ring <= 6; ring++) {
+            const d = R + 2.4 + ring * 3.4;
+            for (let ai = 0; ai < angles.length; ai++) {
+              const ang = angles[ai], a = ang * Math.PI / 180, dx = Math.cos(a), dy = Math.sin(a);
+              let px, py, anchor;
+              if (Math.abs(ang) === 90) {
+                anchor = "middle"; px = cx; py = cy + (d + fsTry * 0.55) * (ang > 0 ? 1 : -1);
+              } else {
+                anchor = anchorOf(dx); px = cx + dx * d; py = cy + dy * d + fsTry * 0.34;
+              }
+              const b = textBox(px, py, anchor, w, fsTry);
               if (hits(b)) continue;
-              pick = { x: cx + R + 2.2, y, fs: fsTry, box: b };
-              break;
+              const cost = boxGap(b) + ai * 1.6 + (9 - fsTry) * 3.0 + Math.abs(ang) * 0.02;
+              if (!pick || cost < pick.cost) pick = { x: px, y: py, anchor, fs: fsTry, box: b, cost };
             }
           }
           if (pick) break;
         }
         if (!pick) {
-          const fsTry = 5.6;
-          const y = cy + fsTry * 0.34;
-          pick = { x: cx + R + 2.2, y, fs: fsTry, box: textBox(cx + R + 2.2, y, "start", measure(name, fsTry), fsTry) };
+          const fsTry = 6.0, y = cy + fsTry * 0.34;
+          pick = { x: cx + R + 2.2, y, anchor: "start", fs: fsTry, box: textBox(cx + R + 2.2, y, "start", measure(name, fsTry), fsTry) };
         }
         placed.push(pick.box);
 
@@ -7225,7 +7237,7 @@ dealSubBtns.forEach(btn => {
         const tl = document.createElementNS(ns, "text");
         tl.setAttribute("x", pick.x);
         tl.setAttribute("y", pick.y);
-        tl.setAttribute("text-anchor", "start");
+        tl.setAttribute("text-anchor", pick.anchor);
         tl.setAttribute("fill", "var(--ink)");
         tl.setAttribute("stroke", "var(--surface-alt)");
         tl.setAttribute("stroke-width", "2");
