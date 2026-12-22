@@ -7445,6 +7445,14 @@ function offshoreFinancingBlock(proj) {
       </svg>`;
 }
 
+function offshoreSponsorHtml(s) {
+  const m = s.match(/\s—\s(?=\d{4}\.)/);
+  if (!m) return s;
+  const main = s.slice(0, m.index).trim();
+  const src = s.slice(m.index + m[0].length).trim();
+  return `${main}<div style="margin-top:4px; font-size:11.5px; color:var(--ink-muted); line-height:1.55;">${src}</div>`;
+}
+
 function renderOffshoreProjectDetail(projId) {
   const proj = OFFSHORE_PROJECTS_DETAIL.find(p => p.id === projId) || OFFSHORE_PROJECTS_DETAIL[0];
   const tabsWrap = document.getElementById("offshore-project-tabs");
@@ -7492,7 +7500,7 @@ function renderOffshoreProjectDetail(projId) {
           <tbody>
             <tr><th style="width:110px;">설비용량</th><td><strong>${ov.capacity}</strong></td></tr>
             <tr><th>위치 · 해역</th><td>${ov.location}</td></tr>
-            <tr><th>사업자 · 지분</th><td>${ov.sponsor}</td></tr>
+            <tr><th>사업자 · 지분</th><td>${offshoreSponsorHtml(ov.sponsor)}</td></tr>
             <tr><th>총사업비</th><td><strong>${ov.capex}</strong></td></tr>
             <tr><th>단위당 사업비</th><td>${ov.unitCapex}</td></tr>
             <tr><th>터빈 · 공급망</th><td>${ov.supply}</td></tr>
