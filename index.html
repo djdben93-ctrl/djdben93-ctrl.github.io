@@ -942,6 +942,359 @@ footer {
   font-size: 11px;
   color: var(--teal);
 }
+/* 수정 메모 플로팅 버튼 · 더블클릭 스위치 · 모달 (GitHub Pages용) */
+.memo-fab-wrap {
+  position: fixed;
+  left: 14px;
+  bottom: calc(16px + env(safe-area-inset-bottom));
+  z-index: 900;
+  display: flex;
+  flex-direction: column-reverse;
+  align-items: flex-start;
+  gap: 6px;
+}
+.memo-fab {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 0 14px;
+  height: 42px;
+  font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 4px 16px rgba(20, 28, 36, 0.16);
+}
+.memo-fab:active { background: var(--surface-alt); }
+.memo-dbl-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 30px;
+  padding: 0 10px 0 7px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink-muted);
+  font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 11.5px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 3px 10px rgba(20, 28, 36, 0.12);
+}
+.memo-dbl-dot {
+  width: 22px;
+  height: 14px;
+  border-radius: 999px;
+  background: var(--line-strong);
+  position: relative;
+  transition: background 0.15s;
+  flex: 0 0 auto;
+}
+.memo-dbl-dot::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #FFFFFF;
+  transition: transform 0.15s;
+}
+.memo-dbl-toggle.on { color: var(--teal); border-color: var(--teal); }
+.memo-dbl-toggle.on .memo-dbl-dot { background: var(--teal); }
+.memo-dbl-toggle.on .memo-dbl-dot::after { transform: translateX(8px); }
+.memo-dbl-state { font-family: 'JetBrains Mono', monospace; font-size: 10.5px; }
+.memo-modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 1200;
+  background: rgba(13, 19, 26, 0.55);
+  align-items: center;
+  justify-content: center;
+  padding: 14px;
+  padding-bottom: calc(14px + env(safe-area-inset-bottom));
+}
+.memo-modal.open { display: flex; }
+.memo-dialog {
+  width: min(480px, 100%);
+  max-height: calc(100dvh - 40px);
+  overflow: auto;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  box-shadow: 0 16px 48px rgba(20, 28, 36, 0.32);
+  padding: 14px 14px 12px;
+}
+.memo-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+.memo-title {
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--ink);
+  margin-right: auto;
+}
+.memo-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--ink-muted);
+  cursor: pointer;
+  user-select: none;
+  white-space: nowrap;
+}
+.memo-switch input { position: absolute; opacity: 0; width: 1px; height: 1px; pointer-events: none; }
+.memo-switch-slider {
+  width: 28px;
+  height: 16px;
+  border-radius: 999px;
+  background: var(--line-strong);
+  position: relative;
+  transition: background 0.15s;
+  flex: 0 0 auto;
+}
+.memo-switch-slider::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #FFFFFF;
+  transition: transform 0.15s;
+}
+.memo-switch input:checked + .memo-switch-slider { background: var(--teal); }
+.memo-switch input:checked + .memo-switch-slider::after { transform: translateX(12px); }
+.memo-close {
+  border: none;
+  background: transparent;
+  color: var(--ink-muted);
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+  padding: 2px 6px;
+  border-radius: 6px;
+}
+.memo-close:hover { background: var(--surface-alt); }
+.memo-hint {
+  font-size: 12px;
+  color: var(--ink-muted);
+  line-height: 1.5;
+  margin-bottom: 8px;
+}
+.memo-selection {
+  background: var(--brass-soft);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 8px 10px;
+  margin-bottom: 8px;
+}
+.memo-selection[hidden] { display: none; }
+.memo-sel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 3px;
+}
+.memo-sel-label {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--brass);
+  letter-spacing: 0.02em;
+}
+.memo-clear-sel {
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink-muted);
+  border-radius: 999px;
+  padding: 2px 9px;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+  font-family: inherit;
+}
+.memo-clear-sel:active { background: var(--surface-alt); }
+.memo-sel-input,
+.memo-sel-excerpt {
+  width: 100%;
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 6px 8px;
+  font-family: inherit;
+  font-size: 12.5px;
+  line-height: 1.45;
+}
+.memo-sel-excerpt { resize: vertical; min-height: 44px; }
+.memo-sel-input:focus,
+.memo-sel-excerpt:focus {
+  outline: 2px solid var(--brass);
+  outline-offset: 1px;
+}
+.memo-textarea {
+  width: 100%;
+  min-height: 110px;
+  resize: vertical;
+  background: var(--bg);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 10px 11px;
+  font-family: inherit;
+  font-size: 13.5px;
+  line-height: 1.55;
+}
+.memo-textarea:focus {
+  outline: 2px solid var(--brass);
+  outline-offset: 1px;
+}
+.memo-context {
+  font-size: 11.5px;
+  color: var(--ink-muted);
+  margin: 6px 0 10px;
+  font-family: 'JetBrains Mono', monospace;
+}
+.memo-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.memo-btn {
+  flex: 1 1 auto;
+  min-height: 38px;
+  padding: 8px 12px;
+  border-radius: 9px;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  border: 1px solid var(--line);
+  background: var(--surface-alt);
+  color: var(--ink);
+}
+.memo-btn.primary {
+  background: var(--accent);
+  color: var(--surface);
+  border-color: transparent;
+}
+.memo-btn:active { opacity: 0.85; }
+.memo-btn[disabled] { opacity: 0.6; cursor: default; }
+.memo-btn-sub {
+  flex: 0 0 auto;
+  background: transparent;
+  color: var(--ink-muted);
+  font-weight: 600;
+  padding: 8px 10px;
+}
+.memo-status {
+  min-height: 17px;
+  margin-top: 8px;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--teal);
+}
+.memo-status.info { color: var(--ink-muted); }
+.memo-status.ok { color: var(--teal); font-weight: 700; }
+.memo-status.err { color: #B3261E; font-weight: 700; }
+@media (prefers-color-scheme: dark) {
+  .memo-status.err { color: #F28B82; }
+}
+.memo-saved {
+  margin-top: 10px;
+  border-top: 1px solid var(--line);
+  padding-top: 8px;
+}
+.memo-saved > summary {
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ink-muted);
+  user-select: none;
+}
+.memo-saved-list {
+  margin-top: 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  max-height: 168px;
+  overflow: auto;
+}
+.memo-saved-item {
+  display: flex;
+  align-items: stretch;
+  gap: 4px;
+}
+.memo-saved-load {
+  flex: 1 1 auto;
+  min-width: 0;
+  text-align: left;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  color: var(--ink);
+  border-radius: 8px;
+  padding: 6px 8px;
+  font-family: inherit;
+  font-size: 11.5px;
+  line-height: 1.4;
+  cursor: pointer;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.memo-saved-load:active { background: var(--surface-alt); }
+.memo-saved-del {
+  flex: 0 0 auto;
+  width: 28px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  color: var(--ink-muted);
+  border-radius: 8px;
+  font-size: 15px;
+  line-height: 1;
+  cursor: pointer;
+}
+.memo-saved-empty {
+  font-size: 11.5px;
+  color: var(--ink-muted);
+  padding: 2px 0;
+}
+/* 더블클릭으로 선택된 블록 잠깐 강조 */
+.memo-dbl-flash {
+  outline: 3px solid var(--brass) !important;
+  outline-offset: 2px !important;
+  box-shadow: 0 0 0 6px var(--brass-soft) !important;
+  background-color: var(--brass-soft) !important;
+}
+.memo-dbl-flash > td,
+.memo-dbl-flash > th {
+  background-color: var(--brass-soft) !important;
+}
+svg.memo-dbl-flash {
+  outline: none !important;
+  box-shadow: none !important;
+  background-color: transparent !important;
+  filter: drop-shadow(0 0 6px var(--brass)) !important;
+}
+@media (max-width: 420px) {
+  .memo-fab { height: 38px; font-size: 12px; padding: 0 12px; }
+  .memo-dbl-toggle { height: 28px; font-size: 11px; }
+  .memo-switch-text { display: none; }
+}
 svg.svg-chart {
   cursor: zoom-in;
 }
@@ -3081,7 +3434,7 @@ svg.svg-chart {
           <div class="policy-note" style="margin-top:0;">
             <strong>인천 터미널 (가스공사)</strong>
             <div style="margin-top:6px; display:flex; flex-direction:column; gap:3px;">
-              <div>• <strong>주주</strong>: 한국가스공사 100% ('26.03 기준)</div>
+              <div>• <strong>주주</strong>: 한국가스공사 100%<div style="margin-top:2px; padding-left:0; font-size:11px; color:var(--ink-muted); line-height:1.5;">'26.03 기준</div></div>
               <div>• <strong>용량</strong>: 154만톤 (348만㎘ · 23기 · 2선좌 · 기화 6,270t/h)</div>
               <div>• <strong>가동개시</strong>: 1996년 10월</div>
               <div>• <strong>증설여부</strong>: 없음 (1부두 12.7만t급 접안 확대 완료, '25)</div>
@@ -3091,7 +3444,7 @@ svg.svg-chart {
           <div class="policy-note" style="margin-top:0;">
             <strong>평택 터미널 (가스공사)</strong>
             <div style="margin-top:6px; display:flex; flex-direction:column; gap:3px;">
-              <div>• <strong>주주</strong>: 한국가스공사 100% ('26.03 기준)</div>
+              <div>• <strong>주주</strong>: 한국가스공사 100%<div style="margin-top:2px; padding-left:0; font-size:11px; color:var(--ink-muted); line-height:1.5;">'26.03 기준</div></div>
               <div>• <strong>용량</strong>: 150만톤 (336만㎘ · 23기 · 2선좌 · 기화 4,680t/h)</div>
               <div>• <strong>가동개시</strong>: 1986년 11월 (국내 최초)</div>
               <div>• <strong>증설여부</strong>: 없음 (1부두 접안능력 확대 추진, '27)</div>
@@ -3101,7 +3454,7 @@ svg.svg-chart {
           <div class="policy-note" style="margin-top:0;">
             <strong>통영 터미널 (가스공사)</strong>
             <div style="margin-top:6px; display:flex; flex-direction:column; gap:3px;">
-              <div>• <strong>주주</strong>: 한국가스공사 100% ('26.03 기준)</div>
+              <div>• <strong>주주</strong>: 한국가스공사 100%<div style="margin-top:2px; padding-left:0; font-size:11px; color:var(--ink-muted); line-height:1.5;">'26.03 기준</div></div>
               <div>• <strong>용량</strong>: 116만톤 (262만㎘ · 17기 · 2선좌 · 기화 3,030t/h)</div>
               <div>• <strong>가동개시</strong>: 2002년 9월</div>
               <div>• <strong>증설여부</strong>: 없음 (1부두 접안 확대 '26 · 통영에코파워 직배관 연계)</div>
@@ -3111,7 +3464,7 @@ svg.svg-chart {
           <div class="policy-note" style="margin-top:0;">
             <strong>삼척 터미널 (가스공사)</strong>
             <div style="margin-top:6px; display:flex; flex-direction:column; gap:3px;">
-              <div>• <strong>주주</strong>: 한국가스공사 100% ('26.03 기준)</div>
+              <div>• <strong>주주</strong>: 한국가스공사 100%<div style="margin-top:2px; padding-left:0; font-size:11px; color:var(--ink-muted); line-height:1.5;">'26.03 기준</div></div>
               <div>• <strong>용량</strong>: 116만톤 (261만㎘ · 12기 · 1선좌 · 기화 1,320t/h)</div>
               <div>• <strong>가동개시</strong>: 2014년 7월</div>
               <div>• <strong>증설여부</strong>: 없음 (제16차 수급계획상 국가 비축기지 활용 검토)</div>
@@ -3121,7 +3474,7 @@ svg.svg-chart {
           <div class="policy-note" style="margin-top:0;">
             <strong>제주(애월) 터미널 (가스공사)</strong>
             <div style="margin-top:6px; display:flex; flex-direction:column; gap:3px;">
-              <div>• <strong>주주</strong>: 한국가스공사 100% ('26.03 기준)</div>
+              <div>• <strong>주주</strong>: 한국가스공사 100%<div style="margin-top:2px; padding-left:0; font-size:11px; color:var(--ink-muted); line-height:1.5;">'26.03 기준</div></div>
               <div>• <strong>용량</strong>: 4만톤 (9만㎘ · 2기 · 1선좌 · 기화 120t/h)</div>
               <div>• <strong>가동개시</strong>: 2019년 10월</div>
               <div>• <strong>증설여부</strong>: 기화송출설비 +60t/h 증설 예정 (총 180t/h)</div>
@@ -3131,7 +3484,7 @@ svg.svg-chart {
           <div class="policy-note" style="margin-top:0;">
             <strong>당진 터미널 · 제5기지 (가스공사)</strong>
             <div style="margin-top:6px; display:flex; flex-direction:column; gap:3px;">
-              <div>• <strong>주주</strong>: 한국가스공사 100% ('26.11 기준)</div>
+              <div>• <strong>주주</strong>: 한국가스공사 100%<div style="margin-top:2px; padding-left:0; font-size:11px; color:var(--ink-muted); line-height:1.5;">'26.11 기준</div></div>
               <div>• <strong>용량</strong>: 총 120만톤 계획 (27만㎘급 10기 · 1선좌 · 기화 1,560t/h)</div>
               <div>• <strong>가동개시</strong>: 미개시 (1단계 4기 2027년 5월 준공 목표)</div>
               <div>• <strong>증설여부</strong>: 건설 중 ('26.11 시운전 인력 투입 · 2단계 '29.12 · 3단계 '33)</div>
@@ -3141,7 +3494,7 @@ svg.svg-chart {
           <div class="policy-note" style="margin-top:0;">
             <strong>보령 LNG터미널 (민간)</strong>
             <div style="margin-top:6px; display:flex; flex-direction:column; gap:3px;">
-              <div>• <strong>주주</strong>: GS에너지 50.1% · IMM인베스트먼트 35.9% · KB발해인프라 14.0% ('26.03 기준)</div>
+              <div>• <strong>주주</strong>: GS에너지 50.1% · IMM인베스트먼트 35.9% · KB발해인프라 14.0%<div style="margin-top:2px; padding-left:0; font-size:11px; color:var(--ink-muted); line-height:1.5;">'26.03 기준</div></div>
               <div>• <strong>용량</strong>: 62만톤 (140만㎘ · LNG 7기 + LPG 1기 · 2선좌 · 기화 1,590t/h)</div>
               <div>• <strong>가동개시</strong>: 2017년 1월</div>
               <div>• <strong>증설여부</strong>: 없음 (TUA 2047년까지 연장 · '25.12 SK이노 지분 매각 완료)</div>
@@ -3151,7 +3504,7 @@ svg.svg-chart {
           <div class="policy-note" style="margin-top:0;">
             <strong>광양 LNG터미널 (민간)</strong>
             <div style="margin-top:6px; display:flex; flex-direction:column; gap:3px;">
-              <div>• <strong>주주</strong>: 포스코인터내셔널 100% ('26.11 기준)</div>
+              <div>• <strong>주주</strong>: 포스코인터내셔널 100%<div style="margin-top:2px; padding-left:0; font-size:11px; color:var(--ink-muted); line-height:1.5;">'26.11 기준</div></div>
               <div>• <strong>용량</strong>: 59만톤 (133만㎘ · 8기 · 2선좌 · 기화 1,410t/h)</div>
               <div>• <strong>가동개시</strong>: 2005년 7월 (1터미널) · 2026년 11월 (제2터미널)</div>
               <div>• <strong>증설여부</strong>: '26.11.10 제2터미널(7·8호기) 종합준공 완료 · 9~12호기 부지 확보</div>
@@ -3161,7 +3514,7 @@ svg.svg-chart {
           <div class="policy-note" style="margin-top:0;">
             <strong>울산 코리아에너지터미널 · KET (민간)</strong>
             <div style="margin-top:6px; display:flex; flex-direction:column; gap:3px;">
-              <div>• <strong>주주</strong>: 한국석유공사 52.4% · SK가스 47.6% ('26.11 기준)</div>
+              <div>• <strong>주주</strong>: 한국석유공사 52.4% · SK가스 47.6%<div style="margin-top:2px; padding-left:0; font-size:11px; color:var(--ink-muted); line-height:1.5;">'26.11 기준</div></div>
               <div>• <strong>용량</strong>: LNG 3기 64.5만㎘ (수급계획상 4기 38만t) · 기화 540t/h + 오일 27만㎘</div>
               <div>• <strong>가동개시</strong>: 2024년 11월 (1·2호기) · 2026년 7월 (3호기)</div>
               <div>• <strong>증설여부</strong>: 3호기 상업운전 완료 · 제4기 증설은 잠재 수요 논의 중(미확정)</div>
@@ -3171,7 +3524,7 @@ svg.svg-chart {
           <div class="policy-note" style="margin-top:0;">
             <strong>통영에코파워 LNG터미널 (민간)</strong>
             <div style="margin-top:6px; display:flex; flex-direction:column; gap:3px;">
-              <div>• <strong>주주</strong>: HDC 60.5% · 한화에너지 39.5% ('26.08 기준)</div>
+              <div>• <strong>주주</strong>: HDC 60.5% · 한화에너지 39.5%<div style="margin-top:2px; padding-left:0; font-size:11px; color:var(--ink-muted); line-height:1.5;">'26.08 기준</div></div>
               <div>• <strong>용량</strong>: 9만톤 (20~21만㎘급 1기) + 1,012MW 복합화력발전소</div>
               <div>• <strong>가동개시</strong>: 2024년 10월</div>
               <div>• <strong>증설여부</strong>: 향후 저장탱크 2기 수준 추가 투자 및 벙커링·수소 검토</div>
@@ -3181,7 +3534,7 @@ svg.svg-chart {
           <div class="policy-note" style="margin-top:0;">
             <strong>여수 동북아LNG허브터미널 (민간)</strong>
             <div style="margin-top:6px; display:flex; flex-direction:column; gap:3px;">
-              <div>• <strong>주주</strong>: BS한양 · GS에너지 공동출자 + 전남도·여수시·지역활성화펀드 ('26.01 기준)</div>
+              <div>• <strong>주주</strong>: BS한양 · GS에너지 공동출자 + 전남도·여수시·지역활성화펀드<div style="margin-top:2px; padding-left:0; font-size:11px; color:var(--ink-muted); line-height:1.5;">'26.01 기준</div></div>
               <div>• <strong>용량</strong>: 36만톤 계획 (20만㎘급 4기 · 1선좌 · 기화 860t/h)</div>
               <div>• <strong>가동개시</strong>: 미개시 (1·2호기 2027년 12월 준공 예정)</div>
               <div>• <strong>증설여부</strong>: 1단계 4기 건설 중 ('28.12 3호기 · '29.12 4호기) · 향후 5~8호기 확장 계획</div>
@@ -3622,7 +3975,7 @@ svg.svg-chart {
           <div class="policy-note" style="margin-top:0;">
             <strong>고리 원전 (부산 기장군)</strong>
             <div style="margin-top:6px; display:flex; flex-direction:column; gap:3px;">
-              <div>• <strong>운영</strong>: 한국수력원자력 100% ('26.10 기준)</div>
+              <div>• <strong>운영</strong>: 한국수력원자력 100%<div style="margin-top:2px; padding-left:0; font-size:11px; color:var(--ink-muted); line-height:1.5;">'26.10 기준</div></div>
               <div>• <strong>용량</strong>: 2,550 MW (3기: 650MW×1, 950MW×2)</div>
               <div>• <strong>가동개시</strong>: 2호기 '83 · 3호기 '85 · 4호기 '86 (1호기 '17 영구정지)</div>
               <div>• <strong>중단예정</strong>: 2호기 <strong>'33.04.08</strong> · 3호기 <strong>'34.09.28</strong> · 4호기 <strong>'35.08.06</strong> (계속운전 연장)</div>
@@ -3633,7 +3986,7 @@ svg.svg-chart {
           <div class="policy-note" style="margin-top:0;">
             <strong>신고리 원전 (부산 기장군)</strong>
             <div style="margin-top:6px; display:flex; flex-direction:column; gap:3px;">
-              <div>• <strong>운영</strong>: 한국수력원자력 100% ('26.10 기준)</div>
+              <div>• <strong>운영</strong>: 한국수력원자력 100%<div style="margin-top:2px; padding-left:0; font-size:11px; color:var(--ink-muted); line-height:1.5;">'26.10 기준</div></div>
               <div>• <strong>용량</strong>: 2,000 MW (2기: OPR1000 1,000MW×2)</div>
               <div>• <strong>가동개시</strong>: 1호기 2011년 2월 · 2호기 2012년 7월</div>
               <div>• <strong>중단예정</strong>: 1호기 <strong>2050년</strong> · 2호기 <strong>2051년</strong> (설계수명 40년 기준)</div>
@@ -3644,7 +3997,7 @@ svg.svg-chart {
           <div class="policy-note" style="margin-top:0;">
             <strong>새울 원전 (울산 울주군 · 구 신고리 3~6)</strong>
             <div style="margin-top:6px; display:flex; flex-direction:column; gap:3px;">
-              <div>• <strong>운영</strong>: 한국수력원자력 100% ('26.12 기준)</div>
+              <div>• <strong>운영</strong>: 한국수력원자력 100%<div style="margin-top:2px; padding-left:0; font-size:11px; color:var(--ink-muted); line-height:1.5;">'26.12 기준</div></div>
               <div>• <strong>용량</strong>: 2,800 MW (2기: APR1400 1,400MW×2)</div>
               <div>• <strong>가동개시</strong>: 1호기 2016년 12월 · 2호기 2019년 8월</div>
               <div>• <strong>중단예정</strong>: 1호기 <strong>2056년</strong> · 2호기 <strong>2059년</strong> (설계수명 40년 기준)</div>
@@ -3655,7 +4008,7 @@ svg.svg-chart {
           <div class="policy-note" style="margin-top:0;">
             <strong>월성 원전 (경북 경주시)</strong>
             <div style="margin-top:6px; display:flex; flex-direction:column; gap:3px;">
-              <div>• <strong>운영</strong>: 한국수력원자력 100% ('26.10 기준)</div>
+              <div>• <strong>운영</strong>: 한국수력원자력 100%<div style="margin-top:2px; padding-left:0; font-size:11px; color:var(--ink-muted); line-height:1.5;">'26.10 기준</div></div>
               <div>• <strong>용량</strong>: 2,100 MW (3기: 중수로 PHWR 700MW×3)</div>
               <div>• <strong>가동개시</strong>: 2호기 '97 · 3호기 '98 · 4호기 '99 (1호기 '19 영구정지)</div>
               <div>• <strong>중단예정</strong>: 2호기 <strong>'26.11.01 만료(정지)</strong> · 3호기 <strong>'27.12.29</strong> · 4호기 <strong>'29.02.07</strong></div>
@@ -3666,7 +4019,7 @@ svg.svg-chart {
           <div class="policy-note" style="margin-top:0;">
             <strong>신월성 원전 (경북 경주시)</strong>
             <div style="margin-top:6px; display:flex; flex-direction:column; gap:3px;">
-              <div>• <strong>운영</strong>: 한국수력원자력 100% ('26.10 기준)</div>
+              <div>• <strong>운영</strong>: 한국수력원자력 100%<div style="margin-top:2px; padding-left:0; font-size:11px; color:var(--ink-muted); line-height:1.5;">'26.10 기준</div></div>
               <div>• <strong>용량</strong>: 2,000 MW (2기: OPR1000 1,000MW×2)</div>
               <div>• <strong>가동개시</strong>: 1호기 2012년 7월 · 2호기 2015년 7월</div>
               <div>• <strong>중단예정</strong>: 1호기 <strong>2052년</strong> · 2호기 <strong>2055년</strong> (설계수명 40년 기준)</div>
@@ -3677,7 +4030,7 @@ svg.svg-chart {
           <div class="policy-note" style="margin-top:0;">
             <strong>한빛 원전 (전남 영광군)</strong>
             <div style="margin-top:6px; display:flex; flex-direction:column; gap:3px;">
-              <div>• <strong>운영</strong>: 한국수력원자력 100% ('26.12 기준)</div>
+              <div>• <strong>운영</strong>: 한국수력원자력 100%<div style="margin-top:2px; padding-left:0; font-size:11px; color:var(--ink-muted); line-height:1.5;">'26.12 기준</div></div>
               <div>• <strong>용량</strong>: 5,900 MW (6기: 950MW×2, 1,000MW×4)</div>
               <div>• <strong>가동개시</strong>: 1~2호기 '86~'87 · 3~6호기 '95~'02</div>
               <div>• <strong>중단예정</strong>: 1호기 <strong>'25.12.22(정지)</strong> · 2호기 <strong>'26.09.11(정지)</strong> · 3~4호기 <strong>'34~'35</strong> · 5~6호기 <strong>'41~'42</strong></div>
@@ -3688,7 +4041,7 @@ svg.svg-chart {
           <div class="policy-note" style="margin-top:0;">
             <strong>한울 원전 (경북 울진군)</strong>
             <div style="margin-top:6px; display:flex; flex-direction:column; gap:3px;">
-              <div>• <strong>운영</strong>: 한국수력원자력 100% ('26.12 기준)</div>
+              <div>• <strong>운영</strong>: 한국수력원자력 100%<div style="margin-top:2px; padding-left:0; font-size:11px; color:var(--ink-muted); line-height:1.5;">'26.12 기준</div></div>
               <div>• <strong>용량</strong>: 5,900 MW (6기: 950MW×2, 1,000MW×4)</div>
               <div>• <strong>가동개시</strong>: 1~2호기 '88~'89 · 3~6호기 '98~'05</div>
               <div>• <strong>중단예정</strong>: 1호기 <strong>'27.12.22</strong> · 2호기 <strong>'28.12.28</strong> · 3~4호기 <strong>'37~'38</strong> · 5~6호기 <strong>'43~'44</strong></div>
@@ -3699,7 +4052,7 @@ svg.svg-chart {
           <div class="policy-note" style="margin-top:0;">
             <strong>신한울 원전 (경북 울진군)</strong>
             <div style="margin-top:6px; display:flex; flex-direction:column; gap:3px;">
-              <div>• <strong>운영</strong>: 한국수력원자력 100% ('26.12 기준)</div>
+              <div>• <strong>운영</strong>: 한국수력원자력 100%<div style="margin-top:2px; padding-left:0; font-size:11px; color:var(--ink-muted); line-height:1.5;">'26.12 기준</div></div>
               <div>• <strong>용량</strong>: 2,800 MW (2기: APR1400 1,400MW×2)</div>
               <div>• <strong>가동개시</strong>: 1호기 2022년 12월 · 2호기 2024년 4월</div>
               <div>• <strong>중단예정</strong>: 1호기 <strong>2062년</strong> · 2호기 <strong>2064년</strong> (설계수명 40년 기준)</div>
@@ -6131,6 +6484,53 @@ svg.svg-chart {
 </div>
 
 
+<!-- 수정 메모 (GitHub Pages용, 토큰 없음) -->
+<div class="memo-fab-wrap">
+  <button id="memo-dbl-toggle" class="memo-dbl-toggle on" type="button" role="switch" aria-checked="true" title="더블클릭으로 수정 메모 열기 켜기/끄기">
+    <span class="memo-dbl-dot" aria-hidden="true"></span>
+    <span class="memo-dbl-label">더블클릭 메모</span>
+    <span id="memo-dbl-state" class="memo-dbl-state">ON</span>
+  </button>
+  <button id="memo-fab" class="memo-fab" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="memo-modal" title="수정 메모 남기기">📝 수정 메모</button>
+</div>
+<div id="memo-modal" class="memo-modal" role="dialog" aria-modal="true" aria-labelledby="memo-modal-title" aria-hidden="true">
+  <div class="memo-dialog">
+    <div class="memo-head">
+      <span id="memo-modal-title" class="memo-title">📝 수정 메모</span>
+      <label class="memo-switch" title="본문 더블클릭으로 수정 메모 열기">
+        <input id="memo-dbl-switch" type="checkbox" checked>
+        <span class="memo-switch-slider" aria-hidden="true"></span>
+        <span class="memo-switch-text">더블클릭 메모</span>
+      </label>
+      <button id="memo-close" class="memo-close" type="button" aria-label="닫기">×</button>
+    </div>
+    <p class="memo-hint">고칠 부분을 적고 <b>메모 전송</b>을 누르면 바로 전달돼요. (로그인 필요 없음)<br>본문을 <b>더블클릭</b>하면 그 위치와 원문이 자동으로 잡혀요.</p>
+    <div id="memo-selection" class="memo-selection" hidden>
+      <div class="memo-sel-head">
+        <span class="memo-sel-label">선택한 위치</span>
+        <button id="memo-clear-sel" class="memo-clear-sel" type="button">지우기 (전체 메모)</button>
+      </div>
+      <input id="memo-location" class="memo-sel-input" type="text" aria-label="선택한 위치" autocomplete="off">
+      <div class="memo-sel-head" style="margin-top:6px;">
+        <span class="memo-sel-label">선택한 원문</span>
+      </div>
+      <textarea id="memo-excerpt" class="memo-sel-excerpt" rows="2" aria-label="선택한 원문"></textarea>
+    </div>
+    <textarea id="memo-text" class="memo-textarea" placeholder="예) 해상풍력 입찰 표의 2025년 선정 용량 숫자 수정 필요"></textarea>
+    <div id="memo-context" class="memo-context"></div>
+    <div class="memo-actions">
+      <button id="memo-send-btn" class="memo-btn primary" type="button">메모 전송</button>
+      <button id="memo-copy-btn" class="memo-btn" type="button">메모 복사</button>
+      <button id="memo-issue-btn" class="memo-btn memo-btn-sub" type="button" title="GitHub 로그인이 되는 곳에서만 사용">GitHub 이슈</button>
+    </div>
+    <div id="memo-status" class="memo-status" role="status" aria-live="polite"></div>
+    <details id="memo-saved" class="memo-saved">
+      <summary>이 브라우저에 저장된 메모 (<span id="memo-saved-count">0</span>)</summary>
+      <div id="memo-saved-list" class="memo-saved-list"></div>
+    </details>
+  </div>
+</div>
+
 <script>
 // 1. Top-level View Tabs
 const mainTabBtns = document.querySelectorAll(".main-tab-btn");
@@ -8057,6 +8457,15 @@ const CHP_PROJECTS_DETAIL = [
   }
 ];
 
+function chpBasisHtml(s) {
+  const m = s.match(/\s?\((\d{4}\.\d{2}(?:\.\d{2})?\s*(?:말|공시)?\s*기준)\)/);
+  if (!m) return s;
+  const before = s.slice(0, m.index).trim();
+  const after = s.slice(m.index + m[0].length).replace(/^\s*·\s*/, "").trim();
+  const basis = m[1] + (after ? " · " + after : "");
+  return `${before}<div style="margin-top:4px; font-size:11.5px; color:var(--ink-muted); line-height:1.55;">${basis}</div>`;
+}
+
 function renderChpProjectDetail(chpId) {
   const proj = CHP_PROJECTS_DETAIL.find(p => p.id === chpId) || CHP_PROJECTS_DETAIL[0];
   const tabsWrap = document.getElementById("chp-project-tabs");
@@ -8103,7 +8512,7 @@ function renderChpProjectDetail(chpId) {
           <tbody>
             <tr><th style="width:110px;">설비용량</th><td><strong>${ov.capacity}</strong></td></tr>
             <tr><th>열공급 권역</th><td>${ov.area}</td></tr>
-            <tr><th>사업자 · 지분</th><td>${ov.operator}</td></tr>
+            <tr><th>사업자 · 지분</th><td>${chpBasisHtml(ov.operator)}</td></tr>
             <tr><th>연료 · 급전</th><td>${ov.fuel}</td></tr>
             <tr><th>수급개시 · 일정</th><td>${ov.cod}</td></tr>
             <tr><th>핵심 특징</th><td>${ov.note}</td></tr>
@@ -8331,6 +8740,424 @@ document.querySelectorAll(".ess-year-btn").forEach(btn => {
   if (mIn) mIn.addEventListener("click", () => { svgScale = Math.min(340, svgScale + 30); applySvgScale(); });
   if (mClose) mClose.addEventListener("click", () => modal.classList.remove("open"));
   if (modal) modal.addEventListener("click", (e) => { if (e.target === modal) modal.classList.remove("open"); });
+})();
+// 수정 메모 모달 (GitHub Pages용 — 로그인 없이 Web3Forms 쓰기 전용 수신함으로 바로 전송 + 더블클릭 위치 잡기)
+(function() {
+  const MEMO_REPO = "djdben93-ctrl/djdben93-ctrl.github.io"; // 배포 저장소 (owner/repo)
+  const MEMO_ENDPOINT = "https://api.web3forms.com/submit";
+  const MEMO_ACCESS_KEY = "418a8010-892f-40f0-982c-6936b4009116"; // Web3Forms 공개 키 (이메일 주소 없음, 쓰기 전용)
+  const MEMO_FROM_NAME = "김대진 회계사 개인 PR 홈페이지";
+  const fab = document.getElementById("memo-fab");
+  const modal = document.getElementById("memo-modal");
+  const closeBtn = document.getElementById("memo-close");
+  const textEl = document.getElementById("memo-text");
+  const ctxEl = document.getElementById("memo-context");
+  const sendBtn = document.getElementById("memo-send-btn");
+  const issueBtn = document.getElementById("memo-issue-btn");
+  const copyBtn = document.getElementById("memo-copy-btn");
+  const statusEl = document.getElementById("memo-status");
+  const selBox = document.getElementById("memo-selection");
+  const locEl = document.getElementById("memo-location");
+  const excEl = document.getElementById("memo-excerpt");
+  const clearSelBtn = document.getElementById("memo-clear-sel");
+  const dblToggle = document.getElementById("memo-dbl-toggle");
+  const dblSwitch = document.getElementById("memo-dbl-switch");
+  const dblState = document.getElementById("memo-dbl-state");
+  const savedBox = document.getElementById("memo-saved");
+  const savedCountEl = document.getElementById("memo-saved-count");
+  const savedListEl = document.getElementById("memo-saved-list");
+  if (!fab || !modal || !textEl) return;
+  const DRAFT_KEY = "daejin-pr-memo-draft";
+  const DBL_KEY = "daejin-pr-memo-dblclick"; // "on" | "off"
+  const LIST_KEY = "daejin-pr-memo-list"; // 최근 보낸/실패한 메모 목록
+  const LIST_MAX = 20;
+
+  let dblEnabled = true;
+  try { dblEnabled = localStorage.getItem(DBL_KEY) !== "off"; } catch (_) {}
+  let sel = null; // { location, excerpt }
+  let flashEl = null;
+  let flashTimer = null;
+  let sending = false;
+
+  function setStatus(msg, kind) {
+    if (!statusEl) return;
+    statusEl.textContent = msg || "";
+    statusEl.className = "memo-status" + (kind ? " " + kind : "");
+  }
+  function cleanText(s) { return (s || "").replace(/\s+/g, " ").trim(); }
+  function activeTabName() {
+    const b = document.querySelector(".main-tab-btn.active");
+    return b ? b.textContent.trim() : "";
+  }
+  function activeSubTabNames() {
+    const view = document.querySelector(".view-panel.active");
+    if (!view) return [];
+    const names = [];
+    view.querySelectorAll(".sub-tabs .active, .policy-subtabs .active, .sub-tab-btn.active").forEach(b => {
+      if (b.classList.contains("career-filter-btn")) return; // 섹터 필터는 세부 탭으로 쓰지 않음
+      if (b.offsetParent === null && b.getClientRects().length === 0) return; // 숨은 세부 탭 제외
+      const t = cleanText(b.textContent);
+      if (t && !names.includes(t)) names.push(t);
+    });
+    return names;
+  }
+  function currentTabPath() {
+    const parts = [activeTabName() || "프로필"].concat(activeSubTabNames());
+    return parts.join(" › ");
+  }
+  function nowKst() {
+    try {
+      return new Intl.DateTimeFormat("ko-KR", { timeZone: "Asia/Seoul", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hour12: false }).format(new Date());
+    } catch (_) { return new Date().toISOString(); }
+  }
+  function refreshContext() {
+    if (ctxEl) ctxEl.textContent = "현재 탭: " + currentTabPath();
+  }
+  function renderSelection() {
+    if (selBox) selBox.hidden = !sel;
+    if (locEl) locEl.value = sel ? sel.location : "";
+    if (excEl) excEl.value = sel ? sel.excerpt : "";
+  }
+  function currentSelection() {
+    if (!sel) return null;
+    const location = locEl ? cleanText(locEl.value) : cleanText(sel.location);
+    const excerpt = excEl ? cleanText(excEl.value) : cleanText(sel.excerpt);
+    if (!location && !excerpt) return null;
+    return { location, excerpt };
+  }
+  function openPanel(block, view, selectedText) {
+    if (block && view) {
+      sel = { location: buildLocation(block, view), excerpt: excerptOf(block, selectedText) };
+    } else {
+      sel = null;
+    }
+    renderSelection();
+    modal.classList.add("open");
+    modal.setAttribute("aria-hidden", "false");
+    fab.setAttribute("aria-expanded", "true");
+    refreshContext();
+    setStatus("");
+    try { textEl.value = localStorage.getItem(DRAFT_KEY) || ""; } catch (_) {}
+    setTimeout(() => textEl.focus(), 40);
+  }
+  function closePanel() {
+    modal.classList.remove("open");
+    modal.setAttribute("aria-hidden", "true");
+    fab.setAttribute("aria-expanded", "false");
+  }
+  function buildMemoText() {
+    const memo = textEl.value.trim();
+    const s = currentSelection();
+    const tab = activeTabName() || "프로필";
+    const subs = activeSubTabNames();
+    const loc = s && s.location
+      ? s.location
+      : tab + (subs.length ? " › " + subs.join(" › ") : "") + " (전체)";
+    const excerpt = s && s.excerpt ? s.excerpt : "(선택 없음)";
+    return [
+      "[대상 위치]",
+      loc,
+      "",
+      "[원문 발췌]",
+      excerpt,
+      "",
+      "[수정 요청 내용]",
+      memo,
+      "",
+      "작성 시각: " + nowKst() + " (KST)",
+      "페이지 주소: " + location.href
+    ].join("\n");
+  }
+  function buildTitle() {
+    const memo = textEl.value.trim();
+    const first = memo.split(/\r?\n/).find(l => l.trim()) || "수정 요청";
+    const tab = activeTabName() || "프로필";
+    return "[수정요청] " + tab + " - " + first.trim().slice(0, 70);
+  }
+  function buildIssueUrl() {
+    return "https://github.com/" + MEMO_REPO + "/issues/new?title=" + encodeURIComponent(buildTitle()) + "&body=" + encodeURIComponent(buildMemoText());
+  }
+
+  // ---- localStorage에 남기는 최근 메모 목록 ----
+  function loadSaved() {
+    try {
+      const raw = localStorage.getItem(LIST_KEY);
+      const arr = raw ? JSON.parse(raw) : [];
+      return Array.isArray(arr) ? arr.filter(x => x && typeof x === "object") : [];
+    } catch (_) { return []; }
+  }
+  function persistSaved(list) {
+    try { localStorage.setItem(LIST_KEY, JSON.stringify(list.slice(0, LIST_MAX))); } catch (_) {}
+  }
+  function addSaved(entry) {
+    const list = loadSaved();
+    list.unshift(entry);
+    persistSaved(list);
+    renderSaved();
+  }
+  function removeSaved(id) {
+    persistSaved(loadSaved().filter(x => x.id !== id));
+    renderSaved();
+  }
+  function renderSaved() {
+    const list = loadSaved();
+    if (savedCountEl) savedCountEl.textContent = String(list.length);
+    if (!savedListEl) return;
+    savedListEl.innerHTML = "";
+    if (!list.length) {
+      const empty = document.createElement("div");
+      empty.className = "memo-saved-empty";
+      empty.textContent = "아직 저장된 메모가 없어요.";
+      savedListEl.appendChild(empty);
+      return;
+    }
+    list.forEach(item => {
+      const row = document.createElement("div");
+      row.className = "memo-saved-item";
+      const load = document.createElement("button");
+      load.type = "button";
+      load.className = "memo-saved-load";
+      const first = cleanText((item.memo || "").split(/\r?\n/)[0] || "(내용 없음)");
+      load.textContent = (item.sent ? "✓ 전송됨" : "⚠ 전송 실패") + " · " + (item.at || "") + " · " + first.slice(0, 48);
+      load.title = item.location || "";
+      load.addEventListener("click", () => {
+        textEl.value = item.memo || "";
+        sel = (item.location || item.excerpt) ? { location: item.location || "", excerpt: item.excerpt || "" } : null;
+        renderSelection();
+        refreshContext();
+        try { localStorage.setItem(DRAFT_KEY, textEl.value); } catch (_) {}
+        setStatus("저장된 메모를 불러왔어요.", "info");
+        textEl.focus();
+      });
+      const del = document.createElement("button");
+      del.type = "button";
+      del.className = "memo-saved-del";
+      del.setAttribute("aria-label", "저장된 메모 지우기");
+      del.textContent = "×";
+      del.addEventListener("click", () => removeSaved(item.id));
+      row.appendChild(load);
+      row.appendChild(del);
+      savedListEl.appendChild(row);
+    });
+  }
+
+  // ---- 로그인 없는 바로 전송 (Web3Forms) ----
+  async function sendMemo() {
+    if (sending) return;
+    const memo = textEl.value.trim();
+    if (!memo) { setStatus("수정 요청 내용을 먼저 적어 주세요.", "err"); textEl.focus(); return; }
+    sending = true;
+    const label = sendBtn ? sendBtn.textContent : "메모 전송";
+    if (sendBtn) { sendBtn.disabled = true; sendBtn.textContent = "전송 중…"; }
+    setStatus("전송 중…", "info");
+    const s = currentSelection();
+    const tab = activeTabName() || "프로필";
+    const subs = activeSubTabNames();
+    const entryBase = {
+      id: String(Date.now()) + "-" + Math.random().toString(36).slice(2, 7),
+      at: nowKst(),
+      memo,
+      location: s && s.location ? s.location : tab + (subs.length ? " › " + subs.join(" › ") : "") + " (전체)",
+      excerpt: s ? s.excerpt : ""
+    };
+    const payload = {
+      access_key: MEMO_ACCESS_KEY,
+      subject: buildTitle(),
+      from_name: MEMO_FROM_NAME,
+      message: buildMemoText(),
+      botcheck: ""
+    };
+    const ctrl = typeof AbortController !== "undefined" ? new AbortController() : null;
+    const timer = ctrl ? setTimeout(() => { try { ctrl.abort(); } catch (_) {} }, 15000) : null;
+    try {
+      const res = await fetch(MEMO_ENDPOINT, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "Accept": "application/json" },
+        body: JSON.stringify(payload),
+        signal: ctrl ? ctrl.signal : undefined
+      });
+      let data = null;
+      try { data = await res.json(); } catch (_) {}
+      if (res.ok && data && data.success) {
+        addSaved(Object.assign({}, entryBase, { sent: true }));
+        textEl.value = "";
+        sel = null;
+        renderSelection();
+        refreshContext();
+        try { localStorage.removeItem(DRAFT_KEY); } catch (_) {}
+        setStatus("메모를 전송했어요.", "ok");
+      } else {
+        addSaved(Object.assign({}, entryBase, { sent: false }));
+        const detail = data && data.message ? " (" + data.message + ")" : "";
+        setStatus("전송에 실패했어요." + detail + " 네트워크가 막혀 있으면 [메모 복사]로 내용을 복사해 두세요.", "err");
+      }
+    } catch (err) {
+      addSaved(Object.assign({}, entryBase, { sent: false }));
+      const aborted = !!(err && err.name === "AbortError");
+      setStatus(aborted
+        ? "전송 시간이 초과됐어요. 네트워크가 막혀 있으면 [메모 복사]로 내용을 복사해 두세요."
+        : "네트워크에 연결하지 못해 전송하지 못했어요. [메모 복사]로 내용을 복사해 두거나 연결되는 곳에서 다시 시도하세요.", "err");
+    } finally {
+      sending = false;
+      if (timer) clearTimeout(timer);
+      if (sendBtn) { sendBtn.disabled = false; sendBtn.textContent = label || "메모 전송"; }
+    }
+  }
+
+  // ---- 더블클릭으로 본문 블록 잡기 ----
+  const BLOCK_SEL = "tr, li, p, .timeline-item, .career-step, .career-card, .panel-card, .metric-box, .card, blockquote, figcaption, dt, dd, h2, h3, h4, .chart-title, .timeline-title, .career-step-title, svg";
+  const HEADING_SEL = "h2, h3, h4, .section-title, .career-title, .chart-title, .timeline-title, .card-title, .panel-title, .career-step-title";
+  const EXCLUDE_SEL = "button, a, input, textarea, select, option, label, [contenteditable='true'], #memo-modal, #memo-fab, #memo-dbl-toggle, .memo-fab-wrap, .zoom-fab, #svg-zoom-modal, .svg-modal, .main-tabs, .sub-tabs, .policy-subtabs, .topbar, script, style";
+
+  function nearestHeading(block, view) {
+    if (block.matches && block.matches(HEADING_SEL)) return cleanText(block.textContent);
+    const parts = [];
+    const card = block.closest ? block.closest(".panel-card, .career-card, .card") : null;
+    const isCard = !!(block.matches && block.matches(".panel-card, .career-card, .card"));
+    if (card && !isCard) {
+      const ch = card.querySelector(".chart-title, .career-title, .card-title, .panel-title") || card.querySelector("h2, h3, h4");
+      if (ch && !block.contains(ch)) parts.push(cleanText(ch.textContent));
+    }
+    let selfHeading = "";
+    const inside = block.querySelector ? block.querySelector(HEADING_SEL) : null;
+    if (inside) selfHeading = cleanText(inside.textContent);
+    if (!selfHeading) {
+      const step = block.closest ? block.closest(".career-step") : null;
+      const stepTitle = step && step.querySelector(".career-step-title");
+      if (stepTitle) selfHeading = cleanText(stepTitle.textContent);
+    }
+    if (!selfHeading) {
+      const item = block.closest ? block.closest(".timeline-item") : null;
+      const itemTitle = item && item.querySelector(".timeline-title");
+      if (itemTitle) selfHeading = cleanText(itemTitle.textContent);
+    }
+    if (selfHeading && !parts.includes(selfHeading)) parts.push(selfHeading);
+    if (parts.length) return parts.join(" › ");
+    let found = "";
+    view.querySelectorAll(HEADING_SEL).forEach(h => {
+      if (h.offsetParent === null && h.getClientRects().length === 0) return;
+      const rel = block.compareDocumentPosition(h);
+      if (rel & Node.DOCUMENT_POSITION_PRECEDING) found = cleanText(h.textContent);
+    });
+    return found;
+  }
+  function buildLocation(block, view) {
+    const parts = [activeTabName() || "프로필"].concat(activeSubTabNames());
+    const heading = nearestHeading(block, view);
+    heading.split(" › ").forEach(h => {
+      const t = cleanText(h);
+      if (t && !parts.includes(t)) parts.push(t);
+    });
+    return parts.join(" › ");
+  }
+  function excerptOf(block, selectedText) {
+    let raw = "";
+    if (typeof SVGElement !== "undefined" && block instanceof SVGElement) {
+      raw = block.getAttribute("aria-label") || "";
+      if (!raw) {
+        raw = Array.from(block.querySelectorAll("text")).map(t => cleanText(t.textContent)).filter(Boolean).join(" ");
+      }
+    } else {
+      raw = block.innerText || block.textContent || "";
+    }
+    raw = cleanText(raw);
+    if (!raw && selectedText) raw = cleanText(selectedText);
+    if (raw.length > 200) raw = raw.slice(0, 199).trimEnd() + "…";
+    return raw;
+  }
+  function flash(block) {
+    if (flashEl) flashEl.classList.remove("memo-dbl-flash");
+    if (flashTimer) clearTimeout(flashTimer);
+    flashEl = block;
+    void block.getBoundingClientRect();
+    block.classList.add("memo-dbl-flash");
+    flashTimer = setTimeout(() => {
+      if (flashEl) flashEl.classList.remove("memo-dbl-flash");
+      flashEl = null;
+      flashTimer = null;
+    }, 1700);
+  }
+  function applyDblState(persist) {
+    if (dblToggle) {
+      dblToggle.classList.toggle("on", dblEnabled);
+      dblToggle.setAttribute("aria-checked", dblEnabled ? "true" : "false");
+    }
+    if (dblSwitch) dblSwitch.checked = dblEnabled;
+    if (dblState) dblState.textContent = dblEnabled ? "ON" : "OFF";
+    window.__memoDblOn = function() { return dblEnabled; };
+    if (persist) { try { localStorage.setItem(DBL_KEY, dblEnabled ? "on" : "off"); } catch (_) {} }
+  }
+  function setDblEnabled(v, persist) {
+    dblEnabled = !!v;
+    applyDblState(persist);
+    if (persist) setStatus(dblEnabled ? "더블클릭 메모를 켰어요." : "더블클릭 메모를 껐어요. 이제 본문 더블클릭은 일반 선택으로 동작해요.");
+  }
+
+  document.addEventListener("dblclick", (e) => {
+    if (!dblEnabled) return;
+    const t = e.target instanceof Element ? e.target : null;
+    if (!t) return;
+    if (t.closest(EXCLUDE_SEL)) return;
+    const view = t.closest(".view-panel");
+    if (!view || !view.classList.contains("active")) return;
+    const block = t.closest(BLOCK_SEL);
+    if (!block || !view.contains(block)) return;
+    if (window.__svgZoomTimer) { clearTimeout(window.__svgZoomTimer); window.__svgZoomTimer = null; }
+    const selectedText = window.getSelection ? window.getSelection().toString() : "";
+    try { const s = window.getSelection(); if (s && s.removeAllRanges) s.removeAllRanges(); } catch (_) {}
+    e.preventDefault();
+    flash(block);
+    openPanel(block, view, selectedText);
+  }, true);
+
+  applyDblState(false);
+  fab.addEventListener("click", () => modal.classList.contains("open") ? closePanel() : openPanel());
+  if (closeBtn) closeBtn.addEventListener("click", closePanel);
+  if (modal) modal.addEventListener("click", (e) => { if (e.target === modal) closePanel(); });
+  if (dblToggle) dblToggle.addEventListener("click", () => setDblEnabled(!dblEnabled, true));
+  if (dblSwitch) dblSwitch.addEventListener("change", () => setDblEnabled(dblSwitch.checked, true));
+  if (clearSelBtn) clearSelBtn.addEventListener("click", () => {
+    sel = null;
+    renderSelection();
+    refreshContext();
+    setStatus("선택한 위치를 지우고 전체 메모로 전환했어요.");
+    textEl.focus();
+  });
+  textEl.addEventListener("input", () => {
+    try { localStorage.setItem(DRAFT_KEY, textEl.value); } catch (_) {}
+    setStatus("");
+  });
+  if (locEl) locEl.addEventListener("input", () => setStatus(""));
+  if (excEl) excEl.addEventListener("input", () => setStatus(""));
+  if (sendBtn) sendBtn.addEventListener("click", () => { sendMemo(); });
+  if (issueBtn) issueBtn.addEventListener("click", () => {
+    if (!textEl.value.trim()) { setStatus("수정 요청 내용을 먼저 적어 주세요.", "err"); textEl.focus(); return; }
+    window.open(buildIssueUrl(), "_blank", "noopener");
+    setStatus("새 탭에서 GitHub 이슈 화면이 열렸어요. GitHub 로그인 후 제출하세요.", "info");
+  });
+  if (copyBtn) copyBtn.addEventListener("click", async () => {
+    if (!textEl.value.trim()) { setStatus("수정 요청 내용을 먼저 적어 주세요.", "err"); textEl.focus(); return; }
+    const txt = buildMemoText();
+    try {
+      await navigator.clipboard.writeText(txt);
+      setStatus("메모 형식 그대로 클립보드에 복사했어요.", "ok");
+    } catch (_) {
+      const ta = document.createElement("textarea");
+      ta.value = txt;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand("copy"); setStatus("메모 형식 그대로 클립보드에 복사했어요.", "ok"); }
+      catch (e) { setStatus("복사가 막혔어요. 메모를 길게 눌러 직접 복사해 주세요.", "err"); }
+      ta.remove();
+    }
+  });
+  renderSaved();
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && modal.classList.contains("open")) closePanel();
+    if ((e.ctrlKey || e.metaKey) && e.key === "Enter" && modal.classList.contains("open") && sendBtn) { e.preventDefault(); sendBtn.click(); }
+  });
 })();
 </script>
 
