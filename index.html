@@ -5548,6 +5548,40 @@ svg.svg-chart {
       </div>
     </div>
 
+    <div class="panel-card" style="margin-bottom:14px;">
+      <div class="chart-header">
+        <div>
+          <span class="sector-tag">2025년 전력거래소 발전설비현황 기준</span>
+          <h3 class="chart-title">집단에너지 47개소 위치</h3>
+        </div>
+        <span class="chart-unit">중앙 36개소 · 비중앙 11개소</span>
+      </div>
+      <svg id="svg-chp-map" class="svg-chart" viewBox="0 0 560 405" role="img" aria-label="대한민국 집단에너지 47개소 위치 지도">
+        <rect x="0" y="0" width="560" height="405" rx="10" fill="var(--surface-alt)"/>
+        <path d="M106,42 L158,32 L202,40 L228,72 L240,115 L254,162 L266,208 L270,245 L260,282 L242,306 L214,318 L186,324 L154,332 L122,336 L98,326 L90,302 L102,274 L94,244 L88,216 L96,188 L90,158 L84,128 L94,92 Z"
+              fill="#EFEAE0" stroke="#BDB4A4" stroke-width="1.6" stroke-linejoin="round"/>
+        <path d="M90,362 Q116,352 142,360 Q138,376 114,378 Q92,376 90,362 Z"
+              fill="#EFEAE0" stroke="#BDB4A4" stroke-width="1.5"/>
+        <rect x="92" y="64" width="52" height="54" fill="none" stroke="var(--amber)" stroke-width="1.2" stroke-dasharray="3,2"/>
+        <line x1="144" y1="64" x2="320" y2="26" stroke="var(--amber)" stroke-width="1" stroke-dasharray="3,2" opacity="0.6"/>
+        <line x1="144" y1="118" x2="320" y2="340" stroke="var(--amber)" stroke-width="1" stroke-dasharray="3,2" opacity="0.6"/>
+
+        <rect x="320" y="20" width="226" height="331" rx="8" fill="var(--surface)" stroke="var(--line-strong)" stroke-width="1.4"/>
+        <text x="331" y="37" fill="var(--ink)" font-size="11" font-weight="700">수도권 벨트 확대 (24개소)</text>
+        <line x1="320" y1="44" x2="546" y2="44" stroke="var(--line)" stroke-width="1"/>
+
+        <g id="chp-pins-national"></g>
+        <g id="chp-pins-metro"></g>
+
+        <circle cx="340" cy="382" r="5" fill="var(--amber)"/>
+        <text x="350" y="386" fill="var(--ink-muted)" font-size="10">중앙</text>
+        <circle cx="400" cy="382" r="5" fill="var(--teal)"/>
+        <text x="410" y="386" fill="var(--ink-muted)" font-size="10">비중앙</text>
+        <text x="450" y="386" fill="var(--ink-muted)" font-size="9.5">번호는 아래 일람 순서</text>
+      </svg>
+      <div id="chp-pin-info" class="policy-note" style="display:none; margin-top:8px;"></div>
+    </div>
+
     <div class="sub-tabs" id="chp-project-tabs" role="tablist" aria-label="집단에너지 발전소별 세부 목차" style="flex-wrap:wrap; gap:6px; margin-bottom:14px;"></div>
 
     <div id="chp-detail-panel"></div>
@@ -7091,10 +7125,10 @@ dealSubBtns.forEach(btn => {
     {name:"아산배방열병합", mw:102, meta:"중앙 · 충남 아산 · '14.10 수급개시", x:122, y:148, color:chpC, metro:false, label:"아산", dx:-5, dy:-2, anchor:"end"},
     {name:"내포그린에너지", mw:495, meta:"중앙 · 충남 홍성 · '23.02 수급개시", x:102, y:162, color:chpC, metro:false, label:"내포", dx:-5, dy:4, anchor:"end"},
     {name:"청주열병합", mw:270, meta:"중앙 · 충북 청주 · '25.01 수급개시", x:154, y:162, color:chpC, metro:false, label:"청주", dx:6, dy:2},
-    {name:"세종열병합", mw:530, meta:"중앙 · 세종 · '13.11 수급개시", x:134, y:174, color:chpC, metro:false, label:"세종", dx:6, dy:1},
-    {name:"신세종열병합", mw:597, meta:"중앙 · 세종 · '24.06 수급개시", x:136, y:186, color:chpC, metro:false, label:"신세종", dx:6, dy:4},
-    {name:"대전열병합", mw:88, meta:"중앙 · 대전 · '97.07 수급개시", x:146, y:198, color:chpC, metro:false, label:"대전", dx:6, dy:2},
-    {name:"대전서남부", mw:48, meta:"중앙 · 대전 · '11.01 수급개시", x:136, y:204, color:chpC, metro:false},
+    x:134, y:171, color:chpC, metro:false, label:"세종", dx:6, dy:1},
+    x:136, y:190, color:chpC, metro:false, label:"신세종", dx:6, dy:4},
+    x:148, y:199, color:chpC, metro:false, label:"대전", dx:6, dy:2},
+    x:131, y:205, color:chpC, metro:false},
     {name:"SGC에너지", mw:114, meta:"비중앙 · 전북 군산 · '08.01~'17.04", x:98, y:214, color:chpN, metro:false, label:"군산SGC", dx:-5, dy:-3, anchor:"end"},
     {name:"새만금열병합", mw:303, meta:"비중앙 · 전북 군산 · '15.10~11", x:94, y:228, color:chpN, metro:false, label:"새만금", dx:-5, dy:5, anchor:"end"},
     {name:"전북집단에너지", mw:19, meta:"비중앙 · 전북 익산 · '92.04", x:114, y:222, color:chpN, metro:false},
@@ -7102,10 +7136,10 @@ dealSubBtns.forEach(btn => {
     {name:"금호여수열병합", mw:264, meta:"비중앙 · 전남 여수 · '09.04 / '16.02", x:166, y:304, color:chpN, metro:false, label:"금호여수", dx:5, dy:6},
     {name:"김천열병합", mw:59, meta:"비중앙 · 경북 김천 · '13.04", x:190, y:204, color:chpN, metro:false, label:"김천", dx:5, dy:-3},
     {name:"구미열병합", mw:97, meta:"비중앙 · 경북 구미 · '91.11", x:204, y:210, color:chpN, metro:false, label:"구미", dx:6, dy:2},
-    {name:"대구염색열병합", mw:73, meta:"비중앙 · 대구 서구 · '04.02~07", x:212, y:226, color:chpN, metro:false},
-    {name:"대구열병합", mw:270, meta:"중앙 · 대구 · '24.09", x:220, y:234, color:chpC, metro:false, label:"대구", dx:6, dy:-1},
-    {name:"대구그린파워", mw:371, meta:"중앙 · 대구 · '14.12", x:224, y:246, color:chpC, metro:false, label:"대구그린", dx:6, dy:4},
-    {name:"상공에너지열병합", mw:10, meta:"비중앙 · 대구 · '12.03", x:210, y:242, color:chpN, metro:false},
+    x:206, y:223, color:chpN, metro:false},
+    x:224, y:232, color:chpC, metro:false, label:"대구", dx:6, dy:-1},
+    x:230, y:251, color:chpC, metro:false, label:"대구그린", dx:6, dy:4},
+    x:205, y:246, color:chpN, metro:false},
     {name:"무림파워텍열병합", mw:26, meta:"중앙 · 경남 진주 · '99.04", x:186, y:278, color:chpC, metro:false, label:"무림(진주)", dx:-5, dy:4, anchor:"end"},
     {name:"데이원에너지", mw:48, meta:"비중앙 · 울산 · '13.03", x:250, y:236, color:chpN, metro:false},
     {name:"양산열병합", mw:119, meta:"중앙 · 경남 양산 · '23.02", x:240, y:260, color:chpC, metro:false, label:"양산", dx:6, dy:2},
@@ -7113,12 +7147,56 @@ dealSubBtns.forEach(btn => {
   ];
   renderMap("lngchp-pins-national", "lngchp-pins-metro", "lngchp-pin-info", lngchpItems);
 
+  const chpSorted = [...lngchpItems].sort((a, b) => b.mw - a.mw);
+  const circled = (n) => {
+    if (n <= 20) return String.fromCharCode(0x2460 + n - 1);
+    if (n <= 35) return String.fromCharCode(0x3251 + n - 21);
+    if (n <= 50) return String.fromCharCode(0x32B1 + n - 36);
+    return String(n);
+  };
+
+  // 집단에너지 탭: 번호 핀 지도 (동그라미 크기 통일)
+  const chpNatG = document.getElementById("chp-pins-national");
+  const chpMetG = document.getElementById("chp-pins-metro");
+  const chpInfo = document.getElementById("chp-pin-info");
+  if (chpNatG && chpMetG && chpInfo) {
+    const R = 6.2;
+    chpSorted.forEach((p, idx) => {
+      const num = idx + 1;
+      const cx = p.metro ? 320 + (p.x - 325) * 1.26 : p.x;
+      const cy = p.metro ? 20 + (p.y - 20) * 1.4 : p.y;
+      const g = document.createElementNS(ns, "g");
+      g.style.cursor = "pointer";
+      const c = document.createElementNS(ns, "circle");
+      c.setAttribute("cx", cx);
+      c.setAttribute("cy", cy);
+      c.setAttribute("r", R);
+      c.setAttribute("fill", p.color);
+      c.setAttribute("stroke", "#fff");
+      c.setAttribute("stroke-width", "1.1");
+      g.appendChild(c);
+      const t = document.createElementNS(ns, "text");
+      t.setAttribute("x", cx);
+      t.setAttribute("y", cy + 2.4);
+      t.setAttribute("text-anchor", "middle");
+      t.setAttribute("fill", "#fff");
+      t.setAttribute("font-size", num >= 10 ? "6.2" : "6.8");
+      t.setAttribute("font-weight", "700");
+      t.textContent = String(num);
+      g.appendChild(t);
+      g.addEventListener("click", () => {
+        chpInfo.style.display = "block";
+        chpInfo.innerHTML = `<strong>${circled(num)} ${p.name}</strong> · <span style="font-family:'JetBrains Mono',monospace;color:var(--accent);font-weight:700;">${p.mw.toLocaleString()} MW</span><div style="margin-top:2px; color:var(--ink-muted); font-size:12px;">${p.meta}</div>`;
+      });
+      (p.metro ? chpMetG : chpNatG).appendChild(g);
+    });
+  }
+
   const chpBody = document.getElementById("chp-all-table-body");
   if (chpBody) {
-    const sorted = [...lngchpItems].sort((a, b) => b.mw - a.mw);
-    chpBody.innerHTML = sorted.map(item => {
+    chpBody.innerHTML = chpSorted.map((item, idx) => {
       const dispatch = item.meta.startsWith("비중앙") ? "비중앙" : "중앙";
-      return `<tr><td><strong>${item.name}</strong></td><td class="num">${item.mw.toLocaleString()}</td><td>${dispatch}</td></tr>`;
+      return `<tr><td><span style="color:var(--ink-muted); margin-right:4px;">${circled(idx + 1)}</span><strong>${item.name}</strong></td><td class="num">${item.mw.toLocaleString()}</td><td>${dispatch}</td></tr>`;
     }).join("") + `<tr class="total-row"><td>합계 (47개소)</td><td class="num">10,959</td><td>중앙 36 · 비중앙 11</td></tr>`;
   }
 })();
