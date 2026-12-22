@@ -5556,12 +5556,14 @@ svg.svg-chart {
         </div>
         <span class="chart-unit">중앙 36개소 · 비중앙 11개소</span>
       </div>
-      <svg id="svg-chp-map-national" class="svg-chart" viewBox="54 22 302 376" role="img" aria-label="대한민국 집단에너지 23개소 위치 지도(수도권 제외)">
-        <path d="M106,42 L158,32 L202,40 L228,72 L240,115 L254,162 L266,208 L270,245 L260,282 L242,306 L214,318 L186,324 L154,332 L122,336 L98,326 L90,302 L102,274 L94,244 L88,216 L96,188 L90,158 L84,128 L94,92 Z"
-              fill="#EFEAE0" stroke="#BDB4A4" stroke-width="1.2" stroke-linejoin="round"/>
-        <path d="M90,362 Q116,352 142,360 Q138,376 114,378 Q92,376 90,362 Z"
-              fill="#EFEAE0" stroke="#BDB4A4" stroke-width="1"/>
-        <rect x="90" y="60" width="54" height="58" rx="4" fill="none" stroke="var(--amber)" stroke-width="1.3" stroke-dasharray="4,3"/>
+      <svg id="svg-chp-map-national" class="svg-chart" viewBox="54 22 302 677" role="img" aria-label="대한민국 집단에너지 23개소 위치 지도(수도권 제외)">
+        <g transform="matrix(1 0 0 1.8 0 -17.6)">
+          <path d="M106,42 L158,32 L202,40 L228,72 L240,115 L254,162 L266,208 L270,245 L260,282 L242,306 L214,318 L186,324 L154,332 L122,336 L98,326 L90,302 L102,274 L94,244 L88,216 L96,188 L90,158 L84,128 L94,92 Z"
+                fill="#EFEAE0" stroke="#BDB4A4" stroke-width="1.2" stroke-linejoin="round"/>
+          <path d="M90,362 Q116,352 142,360 Q138,376 114,378 Q92,376 90,362 Z"
+                fill="#EFEAE0" stroke="#BDB4A4" stroke-width="1"/>
+          <rect x="90" y="60" width="54" height="58" rx="4" fill="none" stroke="var(--amber)" stroke-width="1.3" stroke-dasharray="4,3"/>
+        </g>
         <g id="chp-pins-national"></g>
       </svg>
 
@@ -5571,8 +5573,8 @@ svg.svg-chart {
         </div>
         <span class="chart-unit">서울·인천·경기</span>
       </div>
-      <svg id="svg-chp-map-metro" class="svg-chart" viewBox="244 4 386 298" role="img" aria-label="수도권 벨트 집단에너지 24개소 위치 지도">
-        <rect x="244" y="4" width="386" height="298" rx="10" fill="var(--surface-alt)"/>
+      <svg id="svg-chp-map-metro" class="svg-chart" viewBox="244 0 386 324" role="img" aria-label="수도권 벨트 집단에너지 24개소 위치 지도">
+        <rect x="244" y="0" width="386" height="324" rx="10" fill="var(--surface-alt)"/>
         <g id="chp-pins-metro"></g>
       </svg>
       <div id="chp-pin-info" class="policy-note" style="display:none; margin-top:8px;"></div>
@@ -7092,26 +7094,26 @@ dealSubBtns.forEach(btn => {
   const chpC = "var(--amber)";
   const chpN = "var(--teal)";
   const lngchpItems = [
-    {name:"파주열병합", mw:516, meta:"중앙 · '11.01 수급개시", x:368, y:70, color:chpC, metro:true, label:"파주", dx:6, dy:2},
-    {name:"양주열병합", mw:524, meta:"중앙 · '14.04 수급개시", x:424, y:74, color:chpC, metro:true, label:"양주", dx:6, dy:2},
-    {name:"포천그린에너지", mw:170, meta:"비중앙 · '18.05 수급개시", x:476, y:70, color:chpN, metro:true, label:"포천그린", dx:6, dy:2},
-    {name:"별내열병합", mw:115, meta:"중앙 · '13.07 수급개시", x:452, y:102, color:chpC, metro:true, label:"별내", dx:6, dy:2},
-    {name:"노원열병합", mw:37, meta:"중앙 · '97.01 수급개시", x:434, y:106, color:chpC, metro:true, label:"노원", dx:-5, dy:-5, anchor:"end"},
+    {name:"파주열병합", mw:516, meta:"중앙 · '11.01 수급개시", x:368, y:77, color:chpC, metro:true, label:"파주", dx:6, dy:2},
+    {name:"양주열병합", mw:524, meta:"중앙 · '14.04 수급개시", x:424, y:76, color:chpC, metro:true, label:"양주", dx:6, dy:2},
+    {name:"포천그린에너지", mw:170, meta:"비중앙 · '18.05 수급개시", x:477, y:76, color:chpN, metro:true, label:"포천그린", dx:6, dy:2},
+    {name:"별내열병합", mw:115, meta:"중앙 · '13.07 수급개시", x:452, y:101, color:chpC, metro:true, label:"별내", dx:6, dy:2},
+    {name:"노원열병합", mw:37, meta:"중앙 · '97.01 수급개시", x:434, y:110, color:chpC, metro:true, label:"노원", dx:-5, dy:-5, anchor:"end"},
     {name:"김포열병합", mw:350, meta:"중앙 · '23.03~05 수급개시", x:354, y:112, color:chpC, metro:true, label:"김포", dx:5, dy:-4},
     {name:"인천공항", mw:127, meta:"중앙 · '01.03 수급개시", x:336, y:134, color:chpC, metro:true, label:"인천공항", dx:5, dy:-4},
     {name:"부천복합", mw:450, meta:"중앙 · '93.01~11 수급개시", x:376, y:134, color:chpC, metro:true, label:"부천", dx:5, dy:-4},
-    {name:"목동열병합", mw:21, meta:"중앙 · '87.12 수급개시", x:398, y:130, color:chpC, metro:true},
-    {name:"신정열병합", mw:6, meta:"비중앙 · '11.08 수급개시", x:392, y:142, color:chpN, metro:true},
+    {name:"목동열병합", mw:21, meta:"중앙 · '87.12 수급개시", x:398, y:131, color:chpC, metro:true},
+    {name:"신정열병합", mw:6, meta:"비중앙 · '11.08 수급개시", x:392, y:143, color:chpN, metro:true},
     {name:"하남열병합", mw:364, meta:"중앙 · '15.10 수급개시", x:470, y:134, color:chpC, metro:true, label:"하남", dx:6, dy:2},
-    {name:"위례열병합", mw:413, meta:"중앙 · '17.04 수급개시", x:454, y:150, color:chpC, metro:true, label:"위례", dx:6, dy:2},
-    {name:"송도열병합", mw:187, meta:"중앙 · '10.04 수급개시", x:344, y:168, color:chpC, metro:true, label:"송도", dx:5, dy:4},
-    {name:"논현열병합", mw:24, meta:"중앙 · '07.10 수급개시", x:358, y:162, color:chpC, metro:true},
+    {name:"위례열병합", mw:413, meta:"중앙 · '17.04 수급개시", x:454, y:149, color:chpC, metro:true, label:"위례", dx:6, dy:2},
+    {name:"송도열병합", mw:187, meta:"중앙 · '10.04 수급개시", x:344, y:169, color:chpC, metro:true, label:"송도", dx:5, dy:4},
+    {name:"논현열병합", mw:24, meta:"중앙 · '07.10 수급개시", x:358, y:160, color:chpC, metro:true},
     {name:"안양열병합", mw:963, meta:"중앙 · '18.05 / '21.12 수급개시", x:404, y:164, color:chpC, metro:true, label:"안양", dx:-5, dy:-5, anchor:"end"},
-    {name:"판교열병합", mw:146, meta:"중앙 · '10.10 수급개시", x:436, y:168, color:chpC, metro:true, label:"판교", dx:6, dy:2},
-    {name:"광교열병합", mw:145, meta:"중앙 · '12.11 수급개시", x:426, y:186, color:chpC, metro:true, label:"광교", dx:6, dy:2},
-    {name:"수원열병합", mw:39, meta:"중앙 · '97.12 수급개시", x:408, y:194, color:chpC, metro:true},
+    {name:"판교열병합", mw:146, meta:"중앙 · '10.10 수급개시", x:435, y:167, color:chpC, metro:true, label:"판교", dx:6, dy:2},
+    {name:"광교열병합", mw:145, meta:"중앙 · '12.11 수급개시", x:426, y:185, color:chpC, metro:true, label:"광교", dx:6, dy:2},
+    {name:"수원열병합", mw:39, meta:"중앙 · '97.12 수급개시", x:408, y:195, color:chpC, metro:true},
     {name:"안산도시개발열병합", mw:60, meta:"중앙 · '01.07 수급개시", x:372, y:190, color:chpC, metro:true, label:"안산", dx:-5, dy:-4, anchor:"end"},
-    {name:"반월열병합", mw:83, meta:"비중앙 · '90.08 수급개시", x:380, y:204, color:chpN, metro:true, label:"반월", dx:-5, dy:4, anchor:"end"},
+    {name:"반월열병합", mw:83, meta:"비중앙 · '90.08 수급개시", x:380, y:203, color:chpN, metro:true, label:"반월", dx:-5, dy:4, anchor:"end"},
     {name:"화성열병합", mw:512, meta:"중앙 · '07.11 수급개시", x:398, y:222, color:chpC, metro:true, label:"화성", dx:-5, dy:3, anchor:"end"},
     {name:"동탄열병합 #1", mw:378, meta:"중앙 · '17.11 수급개시", x:432, y:214, color:chpC, metro:true, label:"동탄1·2", dx:6, dy:2},
     {name:"동탄열병합 #2", mw:378, meta:"중앙 · '17.12 수급개시", x:438, y:224, color:chpC, metro:true},
@@ -7124,19 +7126,19 @@ dealSubBtns.forEach(btn => {
     {name:"세종열병합", mw:530, meta:"중앙 · 세종 · '13.11 수급개시", x:134, y:171, color:chpC, metro:false, label:"세종", dx:6, dy:1},
     {name:"신세종열병합", mw:597, meta:"중앙 · 세종 · '24.06 수급개시", x:136, y:190, color:chpC, metro:false, label:"신세종", dx:6, dy:4},
     {name:"대전열병합", mw:88, meta:"중앙 · 대전 · '97.07 수급개시", x:148, y:199, color:chpC, metro:false, label:"대전", dx:6, dy:2},
-    {name:"대전서남부", mw:48, meta:"중앙 · 대전 · '11.01 수급개시", x:131, y:205, color:chpC, metro:false},
-    {name:"SGC에너지", mw:114, meta:"비중앙 · 전북 군산 · '08.01~'17.04", x:98, y:214, color:chpN, metro:false, label:"군산SGC", dx:-5, dy:-3, anchor:"end"},
-    {name:"새만금열병합", mw:303, meta:"비중앙 · 전북 군산 · '15.10~11", x:94, y:228, color:chpN, metro:false, label:"새만금", dx:-5, dy:5, anchor:"end"},
-    {name:"전북집단에너지", mw:19, meta:"비중앙 · 전북 익산 · '92.04", x:114, y:222, color:chpN, metro:false},
+    {name:"대전서남부", mw:48, meta:"중앙 · 대전 · '11.01 수급개시", x:131, y:207, color:chpC, metro:false},
+    {name:"SGC에너지", mw:114, meta:"비중앙 · 전북 군산 · '08.01~'17.04", x:98, y:216, color:chpN, metro:false, label:"군산SGC", dx:-5, dy:-3, anchor:"end"},
+    {name:"새만금열병합", mw:303, meta:"비중앙 · 전북 군산 · '15.10~11", x:94, y:234, color:chpN, metro:false, label:"새만금", dx:-5, dy:5, anchor:"end"},
+    {name:"전북집단에너지", mw:19, meta:"비중앙 · 전북 익산 · '92.04", x:114, y:224, color:chpN, metro:false},
     {name:"수완에너지", mw:115, meta:"중앙 · 광주 광산 · '13.03", x:112, y:272, color:chpC, metro:false, label:"수완(광주)", dx:-5, dy:3, anchor:"end"},
     {name:"금호여수열병합", mw:264, meta:"비중앙 · 전남 여수 · '09.04 / '16.02", x:166, y:304, color:chpN, metro:false, label:"금호여수", dx:5, dy:6},
-    {name:"김천열병합", mw:59, meta:"비중앙 · 경북 김천 · '13.04", x:190, y:204, color:chpN, metro:false, label:"김천", dx:5, dy:-3},
-    {name:"구미열병합", mw:97, meta:"비중앙 · 경북 구미 · '91.11", x:204, y:210, color:chpN, metro:false, label:"구미", dx:6, dy:2},
-    {name:"대구염색열병합", mw:73, meta:"비중앙 · 대구 서구 · '04.02~07", x:206, y:223, color:chpN, metro:false},
-    {name:"대구열병합", mw:270, meta:"중앙 · 대구 · '24.09", x:224, y:232, color:chpC, metro:false, label:"대구", dx:6, dy:-1},
+    {name:"김천열병합", mw:59, meta:"비중앙 · 경북 김천 · '13.04", x:190, y:199, color:chpN, metro:false, label:"김천", dx:5, dy:-3},
+    {name:"구미열병합", mw:97, meta:"비중앙 · 경북 구미 · '91.11", x:205, y:211, color:chpN, metro:false, label:"구미", dx:6, dy:2},
+    {name:"대구염색열병합", mw:73, meta:"비중앙 · 대구 서구 · '04.02~07", x:206, y:219, color:chpN, metro:false},
+    {name:"대구열병합", mw:270, meta:"중앙 · 대구 · '24.09", x:224, y:227, color:chpC, metro:false, label:"대구", dx:6, dy:-1},
     {name:"대구그린파워", mw:371, meta:"중앙 · 대구 · '14.12", x:230, y:251, color:chpC, metro:false, label:"대구그린", dx:6, dy:4},
-    {name:"상공에너지열병합", mw:10, meta:"비중앙 · 대구 · '12.03", x:205, y:246, color:chpN, metro:false},
-    {name:"무림파워텍열병합", mw:26, meta:"중앙 · 경남 진주 · '99.04", x:186, y:278, color:chpC, metro:false, label:"무림(진주)", dx:-5, dy:4, anchor:"end"},
+    {name:"상공에너지열병합", mw:10, meta:"비중앙 · 대구 · '12.03", x:205, y:243, color:chpN, metro:false},
+    {name:"무림파워텍열병합", mw:26, meta:"중앙 · 경남 진주 · '99.04", x:186, y:284, color:chpC, metro:false, label:"무림(진주)", dx:-5, dy:4, anchor:"end"},
     {name:"데이원에너지", mw:48, meta:"비중앙 · 울산 · '13.03", x:250, y:236, color:chpN, metro:false},
     {name:"양산열병합", mw:119, meta:"중앙 · 경남 양산 · '23.02", x:240, y:260, color:chpC, metro:false, label:"양산", dx:6, dy:2},
     {name:"부산염색열병합", mw:19, meta:"비중앙 · 부산 · '93.02", x:242, y:276, color:chpN, metro:false, label:"부산염색", dx:6, dy:4}
@@ -7180,38 +7182,19 @@ dealSubBtns.forEach(btn => {
         if (name === "전북집단에너지") name = "전북집단";
         if (name === "상공에너지") name = "상공";
 
-        // 발전소명: 번호 주위에서 가장 가까운 빈 자리에 배치 (오른쪽 → 왼쪽 → 위/아래 순 선호)
-        const sizes = [9, 8.4, 7.8, 7.2, 6.6, 6.0];
-        const angles = [0, 180, -90, 90, -30, 30, -150, 150, -60, 60, -120, 120, -45, 45, -135, 135, -20, 20, -160, 160, -70, 70, -110, 110];
-        const anchorOf = (dx) => (dx > 0.25 ? "start" : dx < -0.25 ? "end" : "middle");
-        const boxGap = (b) => {
-          const nx = Math.min(Math.max(cx, b[0]), b[2]), ny = Math.min(Math.max(cy, b[1]), b[3]);
-          return Math.hypot(nx - cx, ny - cy);
-        };
+        // 발전소명: 번호 오른쪽 고정 (자리가 없으면 글자만 조금 줄임)
+        const sizes = [9, 8.4, 7.8];
         let pick = null;
         for (const fsTry of sizes) {
-          const w = measure(name, fsTry);
-          for (let ring = 0; ring <= 6; ring++) {
-            const d = R + 2.4 + ring * 3.4;
-            for (let ai = 0; ai < angles.length; ai++) {
-              const ang = angles[ai], a = ang * Math.PI / 180, dx = Math.cos(a), dy = Math.sin(a);
-              let px, py, anchor;
-              if (Math.abs(ang) === 90) {
-                anchor = "middle"; px = cx; py = cy + (d + fsTry * 0.55) * (ang > 0 ? 1 : -1);
-              } else {
-                anchor = anchorOf(dx); px = cx + dx * d; py = cy + dy * d + fsTry * 0.34;
-              }
-              const b = textBox(px, py, anchor, w, fsTry);
-              if (hits(b)) continue;
-              const cost = boxGap(b) + ai * 1.6 + (9 - fsTry) * 3.0 + Math.abs(ang) * 0.02;
-              if (!pick || cost < pick.cost) pick = { x: px, y: py, anchor, fs: fsTry, box: b, cost };
-            }
-          }
-          if (pick) break;
+          const x = cx + R + 2.6, y = cy + fsTry * 0.34;
+          const b = textBox(x, y, "start", measure(name, fsTry), fsTry);
+          if (hits(b)) continue;
+          pick = { x, y, anchor: "start", fs: fsTry, box: b };
+          break;
         }
         if (!pick) {
-          const fsTry = 6.0, y = cy + fsTry * 0.34;
-          pick = { x: cx + R + 2.2, y, anchor: "start", fs: fsTry, box: textBox(cx + R + 2.2, y, "start", measure(name, fsTry), fsTry) };
+          const fsTry = 7.8, x = cx + R + 2.6, y = cy + fsTry * 0.34;
+          pick = { x, y, anchor: "start", fs: fsTry, box: textBox(x, y, "start", measure(name, fsTry), fsTry) };
         }
         placed.push(pick.box);
 
@@ -7254,8 +7237,8 @@ dealSubBtns.forEach(btn => {
       });
     };
 
-    drawChpPins(chpNatG, chpSorted.filter(p => !p.metro), x => x, y => y, [54, 22, 350, 398]);
-    drawChpPins(chpMetG, chpSorted.filter(p => p.metro), x => (x - 406) * 1.5 + 406, y => (y - 157) * 1.5 + 157, [244, 4, 624, 302]);
+    drawChpPins(chpNatG, chpSorted.filter(p => !p.metro), x => x, y => (y - 22) * 1.8 + 22, [54, 22, 340, 690]);
+    drawChpPins(chpMetG, chpSorted.filter(p => p.metro), x => (x - 406) * 1.5 + 406, y => (y - 157) * 1.8 + 157, [244, 0, 624, 322]);
   }
 
   const chpBody = document.getElementById("chp-all-table-body");
