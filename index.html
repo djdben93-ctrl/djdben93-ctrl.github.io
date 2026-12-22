@@ -5499,9 +5499,7 @@ svg.svg-chart {
         <text x="24" y="452" fill="var(--ink-muted)" font-size="9.5">⑨ 반딧불이 · ⑱ 해울이 2 는 울산 부유식 · 지도 여백을 누르면 전체화면으로 확대됩니다</text>
       </svg>
 
-      <div id="offshore-project-map-info" class="policy-note" style="margin-top:8px; min-height:44px;">
-        <strong>프로젝트를 선택해 보세요</strong> — 지도 위 번호 핀(18개소)을 누르면 아래 해당 프로젝트 상세로 이동합니다.
-      </div>
+      <div id="offshore-project-map-info" class="policy-note" style="display:none; margin-top:8px;"></div>
     </div>
 
     <div class="sub-tabs" id="offshore-project-tabs" role="tablist" aria-label="해상풍력 발전소별 세부 목차" style="flex-wrap:wrap; gap:6px; margin-bottom:14px;"></div>
@@ -7997,6 +7995,7 @@ function selectOffshoreProject(projId, opts) {
   const detail = OFFSHORE_PROJECTS_DETAIL.find(p => p.id === projId);
   const infoBox = document.getElementById("offshore-project-map-info");
   if (item && infoBox && !o.keepInfo) {
+    infoBox.style.display = "";
     infoBox.innerHTML = `<strong>${item.no}. ${detail ? detail.name : item.label}</strong> — <span style="font-family:'JetBrains Mono',monospace;color:var(--accent);font-weight:700;">${item.mw.toLocaleString()} MW</span> · ${item.state}<div style="margin-top:3px;font-size:12px;color:var(--ink-muted);">${item.area}${detail ? " · " + detail.yearTag : ""}</div>`;
   }
   if (!o.noScroll) {
