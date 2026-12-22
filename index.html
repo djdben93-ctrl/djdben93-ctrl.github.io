@@ -3412,6 +3412,7 @@ svg.svg-chart {
 
     <div class="policy-subtabs" role="tablist" aria-label="산업 세부 탭">
       <button class="tab-btn ind-sub-btn active" role="tab" aria-selected="true" data-indview="lng">LNG터미널</button>
+      <button class="tab-btn ind-sub-btn" role="tab" aria-selected="false" data-indview="pipeline">LNG배관</button>
       <button class="tab-btn ind-sub-btn" role="tab" aria-selected="false" data-indview="powerstats">전력통계</button>
       <button class="tab-btn ind-sub-btn" role="tab" aria-selected="false" data-indview="powernow">전력현황(26.10월보)</button>
     </div>
@@ -3658,6 +3659,674 @@ svg.svg-chart {
           </div>
         </div>
       </div>
+    </div>
+
+    <!-- SUBTAB: LNG배관 -->
+    <div id="ind-pipeline" class="ind-sub-panel" style="display:none;">
+
+      <!-- 1. 공급 경로 구조 + 주배관망 현황 -->
+      <div class="grid-2">
+        <div class="panel-card">
+          <div class="chart-header">
+            <div>
+              <span class="sector-tag">2025년 말 기준 · 주배관망 vs 전용배관</span>
+              <h3 class="chart-title">천연가스 공급 경로 구조 — G/S 중심 구분</h3>
+            </div>
+            <span class="chart-unit">주배관 5,346km · G/S 445개소</span>
+          </div>
+
+          <svg class="svg-chart" viewBox="0 0 600 268" role="img" aria-label="천연가스 공급 경로 구조 — 가스공사 주배관망과 민간 전용배관 구분 도식">
+            <rect x="0" y="0" width="600" height="268" rx="10" fill="var(--surface-alt)"/>
+            <text x="16" y="20" fill="var(--ink-muted)" font-size="10.5" font-weight="700">① 가스공사 주배관망 경로 (TUA → PUA → G/S → 도시가스 · 직공급)</text>
+
+            <rect x="12" y="34" width="132" height="46" rx="5" fill="var(--surface)" stroke="var(--teal)" stroke-width="1.4"/>
+            <text x="78" y="53" text-anchor="middle" fill="var(--ink)" font-size="10.5" font-weight="700">LNG 터미널</text>
+            <text x="78" y="68" text-anchor="middle" fill="var(--ink-muted)" font-size="8.8">생산기지 · 민간 터미널</text>
+
+            <line x1="144" y1="57" x2="174" y2="57" stroke="var(--line-strong)" stroke-width="1.5"/>
+            <polygon points="180,57 169,52 169,62" fill="var(--line-strong)"/>
+            <text x="161" y="50" text-anchor="middle" fill="var(--teal)" font-size="9" font-weight="700">TUA</text>
+
+            <rect x="180" y="34" width="156" height="46" rx="5" fill="var(--surface)" stroke="var(--teal)" stroke-width="1.4"/>
+            <text x="258" y="53" text-anchor="middle" fill="var(--ink)" font-size="10.5" font-weight="700">한국가스공사 주배관망</text>
+            <text x="258" y="68" text-anchor="middle" fill="var(--ink-muted)" font-size="8.8">5,346km · 전국 환상망</text>
+
+            <line x1="336" y1="57" x2="362" y2="57" stroke="var(--line-strong)" stroke-width="1.5"/>
+            <polygon points="368,57 357,52 357,62" fill="var(--line-strong)"/>
+            <text x="351" y="50" text-anchor="middle" fill="var(--teal)" font-size="9" font-weight="700">PUA</text>
+
+            <rect x="368" y="34" width="120" height="46" rx="5" fill="var(--surface)" stroke="var(--teal)" stroke-width="1.4"/>
+            <text x="428" y="53" text-anchor="middle" fill="var(--ink)" font-size="10.5" font-weight="700">공급관리소 G/S</text>
+            <text x="428" y="68" text-anchor="middle" fill="var(--ink-muted)" font-size="8.8">445개소 · 6.87MPa</text>
+
+            <line x1="428" y1="80" x2="428" y2="96" stroke="var(--line-strong)" stroke-width="1.4"/>
+            <line x1="383" y1="96" x2="523" y2="96" stroke="var(--line-strong)" stroke-width="1.4"/>
+            <line x1="383" y1="96" x2="383" y2="108" stroke="var(--line-strong)" stroke-width="1.4"/>
+            <polygon points="383,114 378,105 388,105" fill="var(--line-strong)"/>
+            <line x1="523" y1="96" x2="523" y2="108" stroke="var(--line-strong)" stroke-width="1.4"/>
+            <polygon points="523,114 518,105 528,105" fill="var(--line-strong)"/>
+
+            <rect x="318" y="114" width="130" height="44" rx="5" fill="var(--surface)" stroke="var(--line-strong)" stroke-width="1.2"/>
+            <text x="383" y="132" text-anchor="middle" fill="var(--ink)" font-size="10" font-weight="700">발전소 · 산업체</text>
+            <text x="383" y="146" text-anchor="middle" fill="var(--ink-muted)" font-size="8.5">직공급 6.87→2.65MPa</text>
+
+            <rect x="458" y="114" width="130" height="44" rx="5" fill="var(--surface)" stroke="var(--line-strong)" stroke-width="1.2"/>
+            <text x="523" y="132" text-anchor="middle" fill="var(--ink)" font-size="10" font-weight="700">도시가스사 34개사</text>
+            <text x="523" y="146" text-anchor="middle" fill="var(--ink-muted)" font-size="8.5">가정·산업 6.87→0.83MPa</text>
+
+            <line x1="78" y1="80" x2="78" y2="192" stroke="var(--brass)" stroke-width="1.5" stroke-dasharray="4 3"/>
+            <polygon points="78,198 73,189 83,189" fill="var(--brass)"/>
+            <text x="84" y="126" fill="var(--brass)" font-size="8.8" font-weight="700">터미널에서 수요처까지 직접 연결</text>
+            <text x="90" y="181" fill="var(--ink-muted)" font-size="10.5" font-weight="700">② 민간 · 합작 전용배관 경로 (G/S 미경유)</text>
+
+            <rect x="12" y="198" width="256" height="48" rx="5" fill="var(--surface)" stroke="var(--brass)" stroke-width="1.4"/>
+            <text x="140" y="217" text-anchor="middle" fill="var(--ink)" font-size="10.5" font-weight="700">민간 · 합작 전용배관 (배관임대업)</text>
+            <text x="140" y="232" text-anchor="middle" fill="var(--ink-muted)" font-size="8.8">KD에코허브(경동도시가스·SK가스) · 수요자 직배관</text>
+
+            <line x1="268" y1="222" x2="300" y2="222" stroke="var(--line-strong)" stroke-width="1.5"/>
+            <polygon points="306,222 295,217 295,227" fill="var(--line-strong)"/>
+
+            <rect x="306" y="198" width="282" height="48" rx="5" fill="var(--surface)" stroke="var(--brass)" stroke-width="1.4"/>
+            <text x="447" y="217" text-anchor="middle" fill="var(--ink)" font-size="10.5" font-weight="700">직수입 대형 수요처</text>
+            <text x="447" y="232" text-anchor="middle" fill="var(--ink-muted)" font-size="8.8">울산GPS · SKMU · SK에너지 · 고려아연 · S-OIL 등</text>
+          </svg>
+
+          <div class="legend" style="margin-top:10px;">
+            <span class="legend-item"><span class="legend-swatch" style="background:var(--teal);"></span>가스공사 주배관망 (Regulated TPA)</span>
+            <span class="legend-item"><span class="legend-swatch" style="background:var(--brass);"></span>민간 · 합작 전용배관 (배관임대업)</span>
+          </div>
+
+          <div class="policy-note">
+            <strong>구분 기준 — 공급관리소(G/S) 이후가 전용배관</strong>
+            가스공사 주배관망(최고사용압력 6.87MPa)은 공급관리소(G/S)까지 이어지고, G/S에서 대량수요처 직공급(6.87→2.65MPa) 또는 도시가스사 공급(6.87→0.83MPa)으로 갈립니다. 민간 자가소비용 직수입자는 터미널이용계약(TUA)으로 터미널을, 주배관망이용계약(PUA)으로 주배관망을 이용해 G/S까지 운송한 뒤, G/S 이후 수요처까지는 수요자가 건설한 전용배관으로 공급합니다(에너지경제연구원).
+          </div>
+
+          <div style="margin-top:8px; font-size:11px; color:var(--ink-muted); line-height:1.7;">출처: <a href="https://www.kogas.or.kr/site/koGas/1030303020000" target="_blank" rel="noopener" style="color:var(--teal);">한국가스공사 공급현황 (2025.12.31 기준)</a> · <a href="https://www.kogas.or.kr/site/koGas/1060103010000" target="_blank" rel="noopener" style="color:var(--teal);">한국가스공사 공급설비 운영 현황</a> · <a href="https://kesis.keei.re.kr/boardDownload.es?bid=0028&amp;list_no=2543&amp;seq=1" target="_blank" rel="noopener" style="color:var(--teal);">제16차 장기 천연가스 수급계획 (2026.7)</a> · <a href="https://www.keei.re.kr/board.es?act=view&amp;bid=0001&amp;cg_code=C01&amp;list_no=127021&amp;mid=a10101020000" target="_blank" rel="noopener" style="color:var(--teal);">에너지경제연구원 기본연구보고서 2025-22</a></div>
+        </div>
+
+        <div class="panel-card">
+          <div class="chart-header">
+            <div>
+              <span class="sector-tag">제16차 장기 천연가스 수급계획 · 2025.12 기준</span>
+              <h3 class="chart-title">전국 천연가스 배관 · 공급관리소 현황</h3>
+            </div>
+            <span class="chart-unit">'38년 주배관 5,910km 목표</span>
+          </div>
+
+          <div class="data-table-wrap" style="margin-top:0;">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>구분</th>
+                  <th class="num">2025년 말</th>
+                  <th>비고</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>주배관</strong></td><td class="num">5,346km</td><td>전국 환상망 (제주 포함)</td></tr>
+                <tr><td><strong>공급관리소</strong></td><td class="num">445개소</td><td>정압 GS 169 · 차단 VS 141 · 블록밸브 BV 135</td></tr>
+                <tr><td><strong>소매사업자 배관</strong></td><td class="num">55,257km</td><td>도시가스사 34개사 · 216개 지자체</td></tr>
+                <tr><td><strong>LNG 저장용량</strong></td><td class="num">671만톤</td><td>가스공사 540 · 광양 41 · 보령 62 · 통영에코 9 · 울산 19</td></tr>
+                <tr class="total-row"><td>'38년 주배관 목표</td><td class="num">5,910km</td><td>+564km — 환상·압력보강 460.6 · 발전소 전용 72.7 · 직수입자 전용 30.4</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="policy-note">
+            <strong>2025년 LNG 직수입 — 전체의 26.6%</strong>
+            국내 LNG 총 수입 4,672만톤 중 가스공사 3,428만톤(74%), 민간 직수입 1,244만톤(26.6%)입니다. 직수입사는 25개사(발전 15 · 산업 10)이며, 용도별로 발전용 739만톤(59%) · 산업용 505만톤(41%)입니다. 2025년 말 조건부(예비) 등록 10개사가 추가로 대기 중입니다.
+          </div>
+
+          <div style="margin-top:8px; font-size:11px; color:var(--ink-muted); line-height:1.7;">출처: <a href="https://kesis.keei.re.kr/boardDownload.es?bid=0028&amp;list_no=2543&amp;seq=1" target="_blank" rel="noopener" style="color:var(--teal);">제16차 장기 천연가스 수급계획 (2026.7)</a> · <a href="https://www.kogas.or.kr/site/koGas/1030303020000" target="_blank" rel="noopener" style="color:var(--teal);">한국가스공사 공급현황</a> · <a href="https://www.energy-news.co.kr/news/articleView.html?idxno=222424" target="_blank" rel="noopener" style="color:var(--teal);">에너지신문 2026.01.29 (민간LNG산업협회 2025년 실적)</a> · <a href="https://www.energydaily.co.kr/news/articleView.html?idxno=205596" target="_blank" rel="noopener" style="color:var(--teal);">에너지데일리 2026.11.30</a></div>
+        </div>
+      </div>
+
+      <!-- 2. 규제적 TPA + 계약 구조 -->
+      <div class="panel-card">
+        <div class="chart-header">
+          <div>
+            <span class="sector-tag">도시가스사업법 제39조의6 ~ 제39조의8</span>
+            <h3 class="chart-title">한국가스공사 주배관망 — 규제적 제3자 접속(Regulated TPA)과 계약 구조</h3>
+          </div>
+          <span class="chart-unit">TUA → PUA → G/S → 전용배관</span>
+        </div>
+
+        <svg class="svg-chart" viewBox="0 0 600 196" role="img" aria-label="한국가스공사 주배관망 규제적 제3자 접속(TUA·PUA) 계약 구조 도식">
+          <rect x="0" y="0" width="600" height="196" rx="10" fill="var(--surface-alt)"/>
+          <text x="16" y="20" fill="var(--ink-muted)" font-size="10.5" font-weight="700">계약 · 물량 흐름 — ① TUA(터미널) → ② PUA(주배관망) → ③ G/S 이후 전용배관</text>
+
+          <rect x="10" y="34" width="84" height="48" rx="5" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.3"/>
+          <text x="52" y="55" text-anchor="middle" fill="var(--ink)" font-size="9.5" font-weight="700">자가소비용</text>
+          <text x="52" y="69" text-anchor="middle" fill="var(--ink)" font-size="9.5" font-weight="700">직수입자</text>
+
+          <line x1="94" y1="58" x2="110" y2="58" stroke="var(--line-strong)" stroke-width="1.5"/>
+          <polygon points="116,58 105,53 105,63" fill="var(--line-strong)"/>
+          <text x="105" y="49" text-anchor="middle" fill="var(--teal)" font-size="8.5" font-weight="700">TUA</text>
+
+          <rect x="116" y="34" width="94" height="48" rx="5" fill="var(--surface)" stroke="var(--brass)" stroke-width="1.4"/>
+          <text x="163" y="55" text-anchor="middle" fill="var(--ink)" font-size="9.8" font-weight="700">LNG 터미널</text>
+          <text x="163" y="69" text-anchor="middle" fill="var(--ink-muted)" font-size="8.5">하역·저장·기화</text>
+
+          <line x1="210" y1="58" x2="226" y2="58" stroke="var(--line-strong)" stroke-width="1.5"/>
+          <polygon points="232,58 221,53 221,63" fill="var(--line-strong)"/>
+          <text x="221" y="49" text-anchor="middle" fill="var(--teal)" font-size="8.5" font-weight="700">PUA</text>
+
+          <rect x="232" y="34" width="128" height="48" rx="5" fill="var(--surface)" stroke="var(--teal)" stroke-width="1.4"/>
+          <text x="296" y="55" text-anchor="middle" fill="var(--ink)" font-size="9.8" font-weight="700">가스공사 주배관망</text>
+          <text x="296" y="69" text-anchor="middle" fill="var(--ink-muted)" font-size="8.5">5,346km · 환상망</text>
+
+          <line x1="360" y1="58" x2="376" y2="58" stroke="var(--line-strong)" stroke-width="1.5"/>
+          <polygon points="382,58 371,53 371,63" fill="var(--line-strong)"/>
+          <text x="371" y="49" text-anchor="middle" fill="var(--teal)" font-size="8" font-weight="700">인출</text>
+
+          <rect x="382" y="34" width="70" height="48" rx="5" fill="var(--surface)" stroke="var(--teal)" stroke-width="1.4"/>
+          <text x="417" y="55" text-anchor="middle" fill="var(--ink)" font-size="9.3" font-weight="700">공급관리소</text>
+          <text x="417" y="69" text-anchor="middle" fill="var(--ink-muted)" font-size="8.5">G/S</text>
+
+          <line x1="452" y1="58" x2="468" y2="58" stroke="var(--line-strong)" stroke-width="1.5"/>
+          <polygon points="474,58 463,53 463,63" fill="var(--line-strong)"/>
+          <text x="463" y="49" text-anchor="middle" fill="var(--brass)" font-size="8" font-weight="700">전용</text>
+
+          <rect x="474" y="34" width="116" height="48" rx="5" fill="var(--surface)" stroke="var(--brass)" stroke-width="1.4"/>
+          <text x="532" y="55" text-anchor="middle" fill="var(--ink)" font-size="9.3" font-weight="700">전용배관 → 수요처</text>
+          <text x="532" y="69" text-anchor="middle" fill="var(--ink-muted)" font-size="8.5">G/S 이후 · 수요자 건설</text>
+
+          <rect x="10" y="106" width="184" height="68" rx="5" fill="var(--surface)" stroke="var(--line)" stroke-width="1"/>
+          <text x="20" y="124" fill="var(--ink)" font-size="9.5" font-weight="700">TUA — 터미널 이용계약</text>
+          <text x="20" y="139" fill="var(--ink-muted)" font-size="8.3">협의 이용 (제39조의6①)</text>
+          <text x="20" y="152" fill="var(--ink-muted)" font-size="8.3">LNG 하역·저장·기화·송출</text>
+          <text x="20" y="165" fill="var(--ink-muted)" font-size="8.3">용량·기간은 당사자 협의</text>
+
+          <rect x="206" y="106" width="196" height="68" rx="5" fill="var(--surface)" stroke="var(--teal)" stroke-width="1"/>
+          <text x="216" y="124" fill="var(--ink)" font-size="9.5" font-weight="700">PUA — 주배관망 이용계약</text>
+          <text x="216" y="139" fill="var(--ink-muted)" font-size="8.3">Regulated TPA (제39조의6②)</text>
+          <text x="216" y="152" fill="var(--ink-muted)" font-size="8.3">설비능력 범위 내 제공 의무</text>
+          <text x="216" y="165" fill="var(--teal)" font-size="8.3" font-weight="700">용량요금 90% + 종량요금 10%</text>
+
+          <rect x="414" y="106" width="176" height="68" rx="5" fill="var(--surface)" stroke="var(--brass)" stroke-width="1"/>
+          <text x="424" y="124" fill="var(--ink)" font-size="9.5" font-weight="700">G/S 이후 전용배관</text>
+          <text x="424" y="139" fill="var(--ink-muted)" font-size="8.3">수요자 단독 사용 · 자체 건설</text>
+          <text x="424" y="152" fill="var(--ink-muted)" font-size="8.3">KD에코허브 등 배관임대 활용</text>
+          <text x="424" y="165" fill="var(--ink-muted)" font-size="8.3">G/S 이전 구간은 PUA 대상</text>
+
+          <text x="16" y="188" fill="var(--ink-muted)" font-size="8">신청: 이용 개시 12개월 + 설비 신·증설 소요기간 이전 · 검토 2개월 이내 · 계약 최소 1년(예외 월 단위) · 초과사용 시 가산금</text>
+        </svg>
+
+        <div class="grid-2">
+          <div class="policy-note" style="margin-top:12px;">
+            <strong>의무적 공동이용 (Regulated TPA)</strong>
+            가스도매사업자(한국가스공사)는 설비능력의 범위에서 배관시설이용규정에 따라 자가소비용 직수입자 등에게 가스배관시설 이용을 제공해야 합니다(제39조의6②). 이용 제공 거부·지연은 금지됩니다(제39조의7). 반면 LNG 터미널(제조시설)은 협의에 의한 이용(제39조의6①)으로, 일반도시가스사 배관은 시·도지사에 신고한 배관시설이용요령(제39조의8③)으로 운영됩니다.
+          </div>
+          <div class="policy-note" style="margin-top:12px;">
+            <strong>요금 구조 — 2부 요금제</strong>
+            배관시설이용료는 고정비 성격 용량요금 90% + 변동비 성격 종량요금 10%의 2부 요금제입니다(천연가스 공급규정은 종량요금 100% 단일요금제). 가스공사 시설이용자는 2016년 2개사에서 2023년 18개사로 늘었고, 2023년 말 개정으로 배관시설이용심의위원회(7인)·인입가이드제가 신설됐습니다.
+          </div>
+        </div>
+
+        <div class="policy-note">
+          <strong>제도 변천 한 줄</strong>
+          2007년 제39조의6 신설(공동이용 법제화) → 2014년 제39조의6④ 신설('도시가스사업자 외의 가스공급시설설치자'가 자기 시설을 직접 사용하거나 다른 사업자에게 이용하게 할 수 있음) → 2024년 7월 가스공사 배관시설이용심의위원회 출범 → 2026년 11월 27일 산업통상부 소속 가스배관위원회 출범(제39조의9~13).
+        </div>
+
+        <div style="margin-top:8px; font-size:11px; color:var(--ink-muted); line-height:1.7;">출처: <a href="https://www.taxcanvas.kr/core/law/0018512026052621682/history/2026-11-27/articles/0039061" target="_blank" rel="noopener" style="color:var(--teal);">도시가스사업법 제39조의6~8 조문</a> · <a href="https://www.keei.re.kr/pdfOpen.es?bid=0001&amp;list_no=82126&amp;seq=1" target="_blank" rel="noopener" style="color:var(--teal);">에너지경제연구원 기본연구보고서 2021-13</a> · <a href="https://www.keei.re.kr/board.es?act=view&amp;bid=0001&amp;cg_code=C01&amp;list_no=127021&amp;mid=a10101020000" target="_blank" rel="noopener" style="color:var(--teal);">에너지경제연구원 기본연구보고서 2025-22</a> · <a href="https://www.energy-news.co.kr/news/articleView.html?idxno=92151" target="_blank" rel="noopener" style="color:var(--teal);">에너지신문 2024.01.05</a> · <a href="https://www.energydaily.co.kr/news/articleView.html?idxno=205596" target="_blank" rel="noopener" style="color:var(--teal);">에너지데일리 2026.11.30</a></div>
+      </div>
+
+      <!-- 3. 민간·합작 전용배관(배관임대업) 모델 -->
+      <div class="panel-card">
+        <div class="chart-header">
+          <div>
+            <span class="sector-tag">도시가스사 × 직수입사 합작 · 배관임대업</span>
+            <h3 class="chart-title">민간 · 합작 전용 LNG 배관(배관임대업) 사업 모델</h3>
+          </div>
+          <span class="chart-unit">중복투자 방지 JV + PF 조달</span>
+        </div>
+
+        <p style="font-size:13px; color:var(--ink); line-height:1.65; margin:0 0 12px;">
+          LNG 직수입 터미널에서 국가산업단지 등 대용량 수요처까지 G/S를 거치지 않고 직접 연결하는 전용 배관을 도시가스사와 직수입사가 합작법인(JV)으로 세워 시공·유지보수·안전관리·배관임대를 맡기는 구조입니다. 도시가스사는 수십 년간 고압·도시가스 배관을 운영해 온 안전관리 역량을, 직수입사는 LNG 물량과 수요처를 각각 가져오고, 수요처는 자체 배관 건설 없이 장기 이용계약으로 배관을 사용합니다.
+        </p>
+
+        <div class="grid-2">
+          <div class="policy-note" style="margin-top:0;">
+            <strong>중복투자 방지 — 합작법인(JV)</strong>
+            SK가스가 수요처를 발굴할 때마다 별도 배관을 건설하면 이미 도시가스를 공급 중인 경동도시가스와 중복투자가 발생할 수 있어, 2022년 5월 30일 경동도시가스 60%(6억 원) · SK가스 40%(4억 원) 출자로 KD에코허브를 설립했습니다. SK가스가 건설한 24인치 주배관(약 7.2km, 추가 약 20km 예정)과 경동도시가스 주배관(약 6km)을 KD에코허브가 인수해 통합 운영하는 것이 출발점이었습니다.
+          </div>
+          <div class="policy-note" style="margin-top:0;">
+            <strong>수익 구조 — 배관시설 이용계약(장기 임대료)</strong>
+            수요처와 체결하는 배관시설 이용계약이 매출의 근거입니다. KD에코허브는 시공·유지보수·안전관리를 수행하고 수요처로부터 이용료를 받습니다. 2026년 9월 SK가스 이사회는 신규 시설을 포함한 천연가스 배관시설 이용계약을 추가 체결했고, 기존 시설 이용기간은 2047년 12월 31일까지, 신규 시설은 2028년 1월 1일부터 2047년 12월 31일까지로 확대됐습니다(개별 단가는 비공개). 규제 배관요금(가스공사 PUA)은 용량요금 90% + 종량요금 10%의 2부 요금제가 기준입니다.
+          </div>
+        </div>
+
+        <div class="policy-note">
+          <strong>PF 조달 — 프로젝트금융 + 출자자 자금보충</strong>
+          KD에코허브는 LNG 배관망 건설·운영 사업을 위해 프로젝트금융 약정을 체결했습니다(2026년 9월 말 공시 기준 약정금액 900억 원, 대주단 국민은행 등). 공동주주인 SK가스와 경동도시가스는 PF 대주단과 출자자약정을 체결해 총사업비 초과분, 운영비 부족분, 배관시설 이용자의 이용료 지급불능에 대해 출자비율에 비례한 자금보충의무를 부담하며, 보유 주식 전부에 근질권을 설정하고 배관시설 이용계약상 권리·지위를 선순위 대출대주에게 1순위로 담보로 제공했습니다.
+        </div>
+
+        <div style="margin-top:8px; font-size:11px; color:var(--ink-muted); line-height:1.7;">출처: <a href="https://www.energy-news.co.kr/news/articleView.html?idxno=83577" target="_blank" rel="noopener" style="color:var(--teal);">에너지신문 2022.08.18</a> · <a href="https://www.gasnews.com/news/articleView.html?idxno=106387" target="_blank" rel="noopener" style="color:var(--teal);">가스신문 2022.08.19</a> · <a href="https://www.kdinvest.co.kr/ir/irDown/IR_BOOK2026.pdf" target="_blank" rel="noopener" style="color:var(--teal);">경동인베스트 IR BOOK 2026</a> · <a href="https://samara.kr/disclosure/20261113000745" target="_blank" rel="noopener" style="color:var(--teal);">SK가스 분기보고서 2026.09</a> · <a href="https://www.newsway.co.kr/news/view?ud=2026110913581785178" target="_blank" rel="noopener" style="color:var(--teal);">뉴스웨이 2026.11.09 (KET)</a></div>
+      </div>
+
+      <!-- 4. 대표 사례: KD에코허브 -->
+      <div class="panel-card">
+        <div class="chart-header" style="margin-bottom:10px;">
+          <div>
+            <span class="sector-tag">대표 사례 심층 분석 · 2026.09 공시까지 확인</span>
+            <h3 class="chart-title" style="font-size:19px;">① KD에코허브 (케이디에코허브) — 울산 KET 연계 배관임대</h3>
+          </div>
+          <span class="career-sector-badge">경동도시가스 60% : SK가스 40% · 2022.05.30 설립</span>
+        </div>
+
+        <p style="font-size:13px; color:var(--ink); line-height:1.65; margin:0 0 12px;">
+          경동도시가스와 SK가스가 2022년 5월 30일 설립한 합작법인(설립 시 출자 10억 원 — 경동도시가스 60% 6억 원 · SK가스 40% 4억 원)으로, 울산 북항 코리아에너지터미널(KET)에서 울산 국가산업단지 등 대용량 직수입 수요처까지 LNG 배관망을 시공·유지보수·안전관리하며 배관을 임대합니다. 초대 대표이사는 나윤호 경동도시가스 사장이었고, 현재 대표이사는 강원구입니다(2026년 기업정보 기준).
+        </p>
+
+        <div class="grid-2">
+          <div class="policy-note" style="margin-top:0;">
+            <strong>회사 개요</strong>
+            <div style="margin-top:6px; display:flex; flex-direction:column; gap:3px;">
+              <div>• <strong>설립</strong>: 2022년 5월 30일 (울산 남구)</div>
+              <div>• <strong>지분</strong>: 경동도시가스 60% · SK가스 40% (둘 다 공동기업으로 분류)</div>
+              <div>• <strong>사업</strong>: LNG 배관망 시공·유지보수·안전관리·배관임대 (파이프라인 운송업)</div>
+              <div>• <strong>감사</strong>: 태양회계법인, 2025년(제4기) 적정의견 · 직원 14명 (2025년 말)</div>
+              <div>• <strong>2025년 실적</strong>: 매출 58억 원 · 영업이익 29억 원 · 당기순이익 13억 원 (경동인베스트 IR 북)</div>
+            </div>
+          </div>
+          <div class="policy-note" style="margin-top:0;">
+            <strong>수요처 — 기존 4개사 + 신규 2개사</strong>
+            <div style="margin-top:6px; display:flex; flex-direction:column; gap:3px;">
+              <div>• <strong>기존 4개사</strong>: 울산GPS · SKMU(SK멀티유틸리티) · SK에너지 · 고려아연</div>
+              <div>• <strong>추가 2개사</strong>: S-OIL 등 2개사와 배관시설 이용계약 체결 (경동인베스트 IR 2026)</div>
+              <div>• <strong>KET 측 수요처</strong>: 울산GPS · SK에너지 · 고려아연 · SK멀티유틸리티 · S-OIL (KET LNG 저장용량 전량 20년 장기 이용계약)</div>
+              <div>• <strong>확장</strong>: 수소 · 액화수소 · 연료전지 · 냉동창고 등 신규 수요처 발굴 추진</div>
+            </div>
+          </div>
+        </div>
+
+        <div style="font-size:12px; font-weight:700; color:var(--ink); margin:18px 0 8px;">지분 · PF · 배관 임대 구조</div>
+        <svg class="svg-chart" viewBox="0 0 600 236" role="img" aria-label="KD에코허브 지분·PF·배관 임대 구조 도식">
+          <rect x="0" y="0" width="600" height="236" rx="10" fill="var(--surface-alt)"/>
+          <text x="16" y="20" fill="var(--ink-muted)" font-size="10.5" font-weight="700">KD에코허브 — 지분 · PF 대출 · 전용배관 임대</text>
+
+          <rect x="12" y="34" width="136" height="42" rx="5" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.3"/>
+          <text x="80" y="52" text-anchor="middle" fill="var(--ink)" font-size="10" font-weight="700">경동도시가스 60%</text>
+          <text x="80" y="67" text-anchor="middle" fill="var(--ink-muted)" font-size="8.5">출자 6억 원 · 배관·안전관리</text>
+
+          <rect x="12" y="92" width="136" height="42" rx="5" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.3"/>
+          <text x="80" y="110" text-anchor="middle" fill="var(--ink)" font-size="10" font-weight="700">SK가스 40%</text>
+          <text x="80" y="125" text-anchor="middle" fill="var(--ink-muted)" font-size="8.5">출자 4억 원 · LNG 직수입</text>
+
+          <line x1="148" y1="55" x2="184" y2="55" stroke="var(--line-strong)" stroke-width="1.4"/>
+          <line x1="148" y1="113" x2="184" y2="113" stroke="var(--line-strong)" stroke-width="1.4"/>
+          <line x1="184" y1="55" x2="184" y2="113" stroke="var(--line-strong)" stroke-width="1.4"/>
+          <line x1="184" y1="89" x2="196" y2="89" stroke="var(--line-strong)" stroke-width="1.4"/>
+          <polygon points="202,89 192,84 192,94" fill="var(--line-strong)"/>
+          <text x="166" y="49" text-anchor="middle" fill="var(--ink-muted)" font-size="8.5" font-weight="700">60%</text>
+          <text x="166" y="107" text-anchor="middle" fill="var(--ink-muted)" font-size="8.5" font-weight="700">40%</text>
+
+          <rect x="206" y="58" width="150" height="62" rx="5" fill="var(--surface)" stroke="var(--brass)" stroke-width="1.5"/>
+          <text x="281" y="78" text-anchor="middle" fill="var(--ink)" font-size="11" font-weight="700">KD에코허브 (JV)</text>
+          <text x="281" y="94" text-anchor="middle" fill="var(--ink-muted)" font-size="8.5">경동도시가스 60 : SK가스 40</text>
+          <text x="281" y="108" text-anchor="middle" fill="var(--ink-muted)" font-size="8.5">공동기업 분류 · 지분법</text>
+
+          <rect x="430" y="30" width="158" height="44" rx="5" fill="var(--surface)" stroke="var(--teal)" stroke-width="1.4"/>
+          <text x="509" y="48" text-anchor="middle" fill="var(--ink)" font-size="9.5" font-weight="700">PF 대주단 (국민은행 등)</text>
+          <text x="509" y="63" text-anchor="middle" fill="var(--teal)" font-size="8.8" font-weight="700">프로젝트금융 약정 900억 원</text>
+
+          <path d="M440 74 V84 H362" fill="none" stroke="var(--line-strong)" stroke-width="1.4"/>
+          <polygon points="356,84 367,79 367,89" fill="var(--line-strong)"/>
+          <text x="402" y="78" text-anchor="middle" fill="var(--teal)" font-size="8.5" font-weight="700">PF 대출</text>
+
+          <text x="430" y="102" fill="var(--ink-muted)" font-size="8.2">출자자약정: 총사업비 초과분·</text>
+          <text x="430" y="114" fill="var(--ink-muted)" font-size="8.2">운영비 부족분·이용료 지급불능 시</text>
+          <text x="430" y="126" fill="var(--ink-muted)" font-size="8.2">출자비율대로 자금보충</text>
+          <text x="430" y="138" fill="var(--ink-muted)" font-size="8.2">보유 주식 전부 근질권 설정</text>
+
+          <line x1="281" y1="120" x2="281" y2="150" stroke="var(--line-strong)" stroke-width="1.4"/>
+          <polygon points="281,156 276,147 286,147" fill="var(--line-strong)"/>
+          <text x="287" y="142" fill="var(--ink-muted)" font-size="8.8" font-weight="700">소유 · 임대</text>
+
+          <rect x="206" y="156" width="164" height="46" rx="5" fill="var(--surface)" stroke="var(--brass)" stroke-width="1.5"/>
+          <text x="288" y="175" text-anchor="middle" fill="var(--ink)" font-size="10.5" font-weight="700">전용 배관망</text>
+          <text x="288" y="191" text-anchor="middle" fill="var(--ink-muted)" font-size="8.8">KET ↔ 울산 국가산단</text>
+
+          <line x1="370" y1="181" x2="418" y2="181" stroke="var(--line-strong)" stroke-width="1.4"/>
+          <polygon points="424,181 413,176 413,186" fill="var(--line-strong)"/>
+          <text x="398" y="173" text-anchor="middle" fill="var(--brass)" font-size="8.3" font-weight="700">이용계약 20년+</text>
+
+          <rect x="430" y="148" width="158" height="72" rx="5" fill="var(--surface)" stroke="var(--line-strong)" stroke-width="1.3"/>
+          <text x="509" y="166" text-anchor="middle" fill="var(--ink)" font-size="9.5" font-weight="700">수요처 (기존 4 + 신규 2)</text>
+          <text x="509" y="182" text-anchor="middle" fill="var(--ink-muted)" font-size="8.8">울산GPS · SKMU</text>
+          <text x="509" y="196" text-anchor="middle" fill="var(--ink-muted)" font-size="8.8">SK에너지 · 고려아연</text>
+          <text x="509" y="210" text-anchor="middle" fill="var(--ink-muted)" font-size="8.8">S-OIL 등 2개사</text>
+        </svg>
+
+        <div style="font-size:12px; font-weight:700; color:var(--ink); margin:18px 0 8px;">실적 추이 — 매출 · 영업이익 · 당기순이익 (억 원)</div>
+        <div style="display:flex; gap:16px; align-items:center; margin:0 0 8px; font-size:11.5px; color:var(--ink); flex-wrap:wrap;">
+          <span style="display:inline-flex; align-items:center; gap:6px;"><span style="width:10px; height:10px; border-radius:2px; background:var(--teal); display:inline-block;"></span>매출액</span>
+          <span style="display:inline-flex; align-items:center; gap:6px;"><span style="width:10px; height:10px; border-radius:2px; background:var(--accent); display:inline-block;"></span>영업이익</span>
+          <span style="display:inline-flex; align-items:center; gap:6px;"><span style="width:10px; height:10px; border-radius:2px; background:var(--brass); display:inline-block;"></span>당기순이익</span>
+        </div>
+        <svg class="svg-chart" viewBox="0 0 460 225" role="img" aria-label="KD에코허브 FY23~FY25 매출·영업이익·당기순이익 막대그래프">
+          <rect x="0" y="0" width="460" height="225" rx="8" fill="var(--surface-alt)"/>
+          <text x="444" y="22" text-anchor="end" fill="var(--ink-muted)" font-size="8.5">단위: 억원</text>
+
+          <line x1="44" y1="45" x2="444" y2="45" stroke="var(--line)" stroke-dasharray="2 4" opacity="0.5"/>
+          <line x1="44" y1="85" x2="444" y2="85" stroke="var(--line)" stroke-dasharray="2 4" opacity="0.5"/>
+          <line x1="44" y1="125" x2="444" y2="125" stroke="var(--line)" stroke-dasharray="2 4" opacity="0.5"/>
+          <line x1="44" y1="165" x2="444" y2="165" stroke="var(--line-strong)" stroke-width="1.2"/>
+
+          <text x="38" y="48" text-anchor="end" fill="var(--ink-muted)" font-size="9">60</text>
+          <text x="38" y="88" text-anchor="end" fill="var(--ink-muted)" font-size="9">40</text>
+          <text x="38" y="128" text-anchor="end" fill="var(--ink-muted)" font-size="9">20</text>
+          <text x="38" y="168" text-anchor="end" fill="var(--ink-muted)" font-size="9">0</text>
+
+          <rect x="104" y="165" width="18" height="16" fill="var(--accent)"/>
+          <text x="113" y="193" text-anchor="middle" fill="var(--ink-muted)" font-size="8.5">-8</text>
+          <rect x="126" y="165" width="18" height="16" fill="var(--brass)"/>
+          <text x="135" y="193" text-anchor="middle" fill="var(--ink-muted)" font-size="8.5">-8</text>
+          <text x="94" y="158" text-anchor="middle" fill="var(--ink-muted)" font-size="9">0</text>
+          <text x="114" y="219" text-anchor="middle" fill="var(--ink-soft)" font-size="9.5">FY23</text>
+
+          <rect x="194" y="127" width="18" height="38" fill="var(--teal)"/>
+          <text x="203" y="121" text-anchor="middle" fill="var(--teal)" font-size="9.5" font-weight="700">19</text>
+          <rect x="216" y="165" width="18" height="4" fill="var(--accent)"/>
+          <text x="225" y="179" text-anchor="middle" fill="var(--ink-muted)" font-size="8.5">-2</text>
+          <rect x="238" y="165" width="18" height="26" fill="var(--brass)"/>
+          <text x="247" y="203" text-anchor="middle" fill="var(--ink-muted)" font-size="8.5">-13</text>
+          <text x="224" y="219" text-anchor="middle" fill="var(--ink-soft)" font-size="9.5">FY24</text>
+
+          <rect x="304" y="49" width="18" height="116" fill="var(--teal)"/>
+          <text x="313" y="43" text-anchor="middle" fill="var(--teal)" font-size="10" font-weight="700">58</text>
+          <rect x="326" y="107" width="18" height="58" fill="var(--accent)"/>
+          <text x="335" y="101" text-anchor="middle" fill="var(--accent)" font-size="9.5" font-weight="700">29</text>
+          <rect x="348" y="139" width="18" height="26" fill="var(--brass)"/>
+          <text x="357" y="134" text-anchor="middle" fill="var(--brass)" font-size="9" font-weight="700">13</text>
+          <text x="334" y="219" text-anchor="middle" fill="var(--ink-soft)" font-size="9.5">FY25</text>
+        </svg>
+
+        <div class="data-table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>구분 (억 원)</th>
+                <th class="num">FY23</th>
+                <th class="num">FY24</th>
+                <th class="num">FY25</th>
+                <th>기준</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>매출액</strong></td><td class="num">0</td><td class="num">19</td><td class="num">58</td><td>FY23~25 경동인베스트 IR BOOK 2026</td></tr>
+              <tr><td><strong>영업이익</strong></td><td class="num">-8</td><td class="num">-2</td><td class="num">29</td><td>경동도시가스 연결 주석: FY24 -1.5 · FY25 28.7</td></tr>
+              <tr><td><strong>당기순이익</strong></td><td class="num">-8</td><td class="num">-13</td><td class="num">13</td><td>경동도시가스 연결 주석: FY24 -13.0 · FY25 11.8</td></tr>
+              <tr><td><strong>자산총액</strong></td><td class="num">-</td><td class="num">465.0</td><td class="num">472.0</td><td>경동도시가스 2025 사업보고서 연결 주석</td></tr>
+              <tr><td><strong>부채총액</strong></td><td class="num">-</td><td class="num">404.1</td><td class="num">399.4</td><td>같은 자료 · 순자산 72.6 (FY25)</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p style="font-size:11px; color:var(--ink-muted); line-height:1.6; margin:8px 0 0;">
+          경동도시가스 2025 사업보고서 연결 주석(천원 단위를 억 원으로 환산): FY25 자산 472.0 · 부채 399.4 · 매출 58.0 · 영업이익 28.7 · 당기순이익 11.8. KD에코허브 자체 감사보고서(2025년, 태양회계법인) 요약: 자산 473억 원 · 매출 58억 원 · 직원 14명. 경동인베스트 IR 북은 반올림 수치(58 / 29 / 13)로 표기합니다. 사람인 기업정보(기업 직접입력)에 기재된 2026년(약 82억 원, S-OIL 샤힌 배관 준공) · 2027년 이후(120억 원 이상) 매출 전망은 미검증입니다.
+        </p>
+
+        <div style="font-size:12px; font-weight:700; color:var(--ink); margin:20px 0 10px;">1. 설립 · 배관 양수도 · PF 타임라인</div>
+        <div style="padding:6px 4px;">
+          <div style="position:relative; padding-left:22px; padding-bottom:12px; border-left:2px solid var(--line-strong); margin-left:6px;">
+            <span style="position:absolute; left:-6px; top:3px; width:10px; height:10px; border-radius:50%; background:var(--teal); border:2px solid var(--surface);"></span>
+            <div style="font-size:11.5px; font-weight:700; color:var(--teal); font-family:'JetBrains Mono', monospace;">2022.05.30</div>
+            <div style="font-size:13.5px; font-weight:700; color:var(--ink);">KD에코허브 설립</div>
+            <div style="font-size:12.5px; color:var(--ink-muted); line-height:1.55;">경동도시가스 60%(6억 원) · SK가스 40%(4억 원) 출자. 초대 대표이사 나윤호 경동도시가스 사장. 울산 북항 KET 터미널 ↔ 국가산단 직수입 수요처 배관임대 목적.</div>
+          </div>
+          <div style="position:relative; padding-left:22px; padding-bottom:12px; border-left:2px solid var(--line-strong); margin-left:6px;">
+            <span style="position:absolute; left:-6px; top:3px; width:10px; height:10px; border-radius:50%; background:var(--slate-gray); border:2px solid var(--surface);"></span>
+            <div style="font-size:11.5px; font-weight:700; color:var(--teal); font-family:'JetBrains Mono', monospace;">2022.11</div>
+            <div style="font-size:13.5px; font-weight:700; color:var(--ink);">울산GPS 배관시설 이용계약 체결</div>
+            <div style="font-size:12.5px; color:var(--ink-muted); line-height:1.55;">이용 기간은 배관이송서비스 이용 개시일인 2024년 8월 15일부터 20년. PF 약정과 관련해 계약상 권리·지위를 선순위 대출대주에게 1순위로 담보 제공.</div>
+          </div>
+          <div style="position:relative; padding-left:22px; padding-bottom:12px; border-left:2px solid var(--line-strong); margin-left:6px;">
+            <span style="position:absolute; left:-6px; top:3px; width:10px; height:10px; border-radius:50%; background:var(--brass); border:2px solid var(--surface);"></span>
+            <div style="font-size:11.5px; font-weight:700; color:var(--teal); font-family:'JetBrains Mono', monospace;">2023.10.26</div>
+            <div style="font-size:13.5px; font-weight:700; color:var(--ink);">SK가스 이사회 — 배관 양수도 · PF 출자자 약정 의결</div>
+            <div style="font-size:12.5px; color:var(--ink-muted); line-height:1.55;">'케이디에코허브 천연가스 배관 양수도 계약 체결' 및 '케이디에코허브 PF 관련 출자자 약정' 안건 가결.</div>
+          </div>
+          <div style="position:relative; padding-left:22px; padding-bottom:12px; border-left:2px solid var(--line-strong); margin-left:6px;">
+            <span style="position:absolute; left:-6px; top:3px; width:10px; height:10px; border-radius:50%; background:var(--slate-gray); border:2px solid var(--surface);"></span>
+            <div style="font-size:11.5px; font-weight:700; color:var(--teal); font-family:'JetBrains Mono', monospace;">2024.03.05</div>
+            <div style="font-size:13.5px; font-weight:700; color:var(--ink);">SK가스 → KD에코허브 천연가스 배관 양도 (206.05억 원)</div>
+            <div style="font-size:12.5px; color:var(--ink-muted); line-height:1.55;">SK가스가 보유 천연가스 배관을 206억 500만 원에 양도(배관망 통합 운영 목적), 처분이익 14억 1,600만 원.</div>
+          </div>
+          <div style="position:relative; padding-left:22px; padding-bottom:12px; border-left:2px solid var(--line-strong); margin-left:6px;">
+            <span style="position:absolute; left:-6px; top:3px; width:10px; height:10px; border-radius:50%; background:var(--teal); border:2px solid var(--surface);"></span>
+            <div style="font-size:11.5px; font-weight:700; color:var(--teal); font-family:'JetBrains Mono', monospace;">2024.08.15</div>
+            <div style="font-size:13.5px; font-weight:700; color:var(--ink);">배관이송서비스 이용 개시</div>
+            <div style="font-size:12.5px; color:var(--ink-muted); line-height:1.55;">울산GPS 배관 이용 개시일. 2024년 매출 19.3억 원 · 영업손실 1.5억 원 · 당기순손실 13.0억 원 기록(경동도시가스 연결 주석).</div>
+          </div>
+          <div style="position:relative; padding-left:22px; padding-bottom:12px; border-left:2px solid var(--line-strong); margin-left:6px;">
+            <span style="position:absolute; left:-6px; top:3px; width:10px; height:10px; border-radius:50%; background:var(--slate-gray); border:2px solid var(--surface);"></span>
+            <div style="font-size:11.5px; font-weight:700; color:var(--teal); font-family:'JetBrains Mono', monospace;">2025.03.31</div>
+            <div style="font-size:13.5px; font-weight:700; color:var(--ink);">제4기(2025) 감사보고서 제출</div>
+            <div style="font-size:12.5px; color:var(--ink-muted); line-height:1.55;">태양회계법인 적정의견. 자산 473억 원 · 매출 58억 원 · 직원 14명. 2025년 매출 58.0억 · 영업이익 28.7억 · 당기순이익 11.8억 원.</div>
+          </div>
+          <div style="position:relative; padding-left:22px; padding-bottom:12px; border-left:2px solid var(--line-strong); margin-left:6px;">
+            <span style="position:absolute; left:-6px; top:3px; width:10px; height:10px; border-radius:50%; background:var(--brass); border:2px solid var(--surface);"></span>
+            <div style="font-size:11.5px; font-weight:700; color:var(--teal); font-family:'JetBrains Mono', monospace;">2026.09.18</div>
+            <div style="font-size:13.5px; font-weight:700; color:var(--ink);">SK가스 이사회 — 추가 이용계약 · PF 출자자약정 · 주식근질권</div>
+            <div style="font-size:12.5px; color:var(--ink-muted); line-height:1.55;">'케이디에코허브와의 천연가스 배관시설 이용계약서 체결', '케이디에코허브 PF관련 출자자약정 및 주식근질권 설정' 의결. 기존 시설 이용기간 2047.12.31까지 연장, 신규 시설 2028.01.01~2047.12.31 추가.</div>
+          </div>
+          <div style="position:relative; padding-left:22px; padding-bottom:0; border-left:2px solid var(--line-strong); margin-left:6px;">
+            <span style="position:absolute; left:-6px; top:3px; width:10px; height:10px; border-radius:50%; background:var(--slate-gray); border:2px solid var(--surface);"></span>
+            <div style="font-size:11.5px; font-weight:700; color:var(--teal); font-family:'JetBrains Mono', monospace;">2026~2027 (전망)</div>
+            <div style="font-size:13.5px; font-weight:700; color:var(--ink);">S-OIL 샤힌 배관 준공 · 추가 수요처</div>
+            <div style="font-size:12.5px; color:var(--ink-muted); line-height:1.55;">기업 제시 전망(미검증): 2026년 약 82억 원(S-OIL 샤힌 배관 준공), 2027년 이후 120억 원 이상. 수소·액화수소·연료전지·냉동창고 등 신규 수요처 발굴 추진.</div>
+          </div>
+        </div>
+
+        <div style="margin-top:10px; font-size:11px; color:var(--ink-muted); line-height:1.7;">출처: <a href="https://www.energy-news.co.kr/news/articleView.html?idxno=83577" target="_blank" rel="noopener" style="color:var(--teal);">에너지신문 2022.08.18</a> · <a href="https://www.gasnews.com/news/articleView.html?idxno=106387" target="_blank" rel="noopener" style="color:var(--teal);">가스신문 2022.08.19</a> · <a href="https://esg.skgas.co.kr/kr/board-centered-management.html" target="_blank" rel="noopener" style="color:var(--teal);">SK가스 ESG 이사회 활동 (2023.10.26 · 2026.09.18)</a> · <a href="https://kind.krx.co.kr/external/2025/03/12/001584/20250312003967/11011.htm" target="_blank" rel="noopener" style="color:var(--teal);">SK가스 사업보고서 2024 (배관 양도)</a> · <a href="https://samara.kr/disclosure/20261113000745" target="_blank" rel="noopener" style="color:var(--teal);">SK가스 분기보고서 2026.09</a> · <a href="https://kind.krx.co.kr/external/2026/03/16/000417/20260316001589/11011.htm" target="_blank" rel="noopener" style="color:var(--teal);">경동도시가스 사업보고서 2025</a> · <a href="https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260331001447" target="_blank" rel="noopener" style="color:var(--teal);">KD에코허브 감사보고서 2025 (DART)</a> · <a href="https://gamsain.finance-fixer.net/corp/01895362" target="_blank" rel="noopener" style="color:var(--teal);">재무해결사 (감사보고서 요약)</a> · <a href="https://www.kdinvest.co.kr/ir/irDown/IR_BOOK2026.pdf" target="_blank" rel="noopener" style="color:var(--teal);">경동인베스트 IR BOOK 2026 p.15</a> · <a href="https://www.newsway.co.kr/news/view?ud=2026110913581785178" target="_blank" rel="noopener" style="color:var(--teal);">뉴스웨이 2026.11.09 (KET)</a> · <a href="https://www.saramin.co.kr/zf_user/company-info/view/csn/K1oybDFBajBCcUMrSmFHWCtmbWZ4Zz09/company_nm/(%EC%A3%BC)%EC%BC%80%EC%9D%B4%EB%94%94%EC%97%90%EC%BD%94%ED%97%88%EB%B8%8C" target="_blank" rel="noopener" style="color:var(--teal);">사람인 기업정보 (2026.07, NICE평가정보)</a></div>
+      </div>
+
+      <!-- 5. 국내 민간·직도입 전용배관 사례 비교 -->
+      <div class="panel-card">
+        <div class="chart-header">
+          <div>
+            <span class="sector-tag">공개 공시 · 보도로 확인된 사례</span>
+            <h3 class="chart-title">국내 민간 · 직도입 전용배관 사례 비교</h3>
+          </div>
+          <span class="chart-unit">울산 · 광양 · 통영 · 여수 · 보령</span>
+        </div>
+
+        <div class="data-table-wrap" style="margin-top:0;">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>구분</th>
+                <th>터미널 → 배관</th>
+                <th>방식</th>
+                <th>주요 수요처 · 계약</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>울산 KET ↔ 국가산단</strong><br><span style="font-size:11px; color:var(--ink-muted);">KD에코허브</span></td>
+                <td>KET(한국석유공사 52.4% · SK가스 47.6%) → KD에코허브(경동도시가스 60% · SK가스 40%)</td>
+                <td>합작 배관임대 JV — 시공·유지보수·안전관리·임대</td>
+                <td>울산GPS · SKMU · SK에너지 · 고려아연 + S-OIL 등 2개사. UGPS 2024.08.15~2047.12.31, 신규 시설 2028~2047. PF 약정 900억 원</td>
+              </tr>
+              <tr>
+                <td><strong>광양 (포스코인터내셔널)</strong></td>
+                <td>광양 LNG터미널(포스코인터내셔널 100%) → 자체 직배관</td>
+                <td>터미널 사업자가 직접 배관 건설·운영</td>
+                <td>터미널 인근 고객사 + 한국남부발전 하동 LNG 복합발전소. 2026.06.11 HOA 9,750억 원, 2029.07.10~2059.12.31 (직배관 건설 예정)</td>
+              </tr>
+              <tr>
+                <td><strong>통영 (통영에코파워)</strong></td>
+                <td>가스공사 통영기지 ↔ 통영에코파워 자체 저장탱크·배관</td>
+                <td>제조시설 공동이용 + 자체 배관 직결 (주배관 미사용)</td>
+                <td>자사 1,012MW 복합발전소. 2020.11 제조시설이용 합의, 자체 LNG 저장탱크 21.3만㎘ 1기</td>
+              </tr>
+              <tr>
+                <td><strong>여수 (동북아LNG허브터미널)</strong></td>
+                <td>묘도 터미널 → 자체 주배관 5.2km (해상 2.1km + 육상 3.1km)</td>
+                <td>상업용 터미널 사업자가 직접 배관 건설</td>
+                <td>여수산단 주요 수요처(GS칼텍스 등) · 묘도·여수산단 발전소 직배관. 총사업비 1.4조 원, 2026.04 PF 1조 1,490억 원, 2028년 공급 목표</td>
+              </tr>
+              <tr>
+                <td><strong>보령 (보령LNG터미널)</strong></td>
+                <td>보령 터미널 ~ 가스공사 대천 G/S 30인치 16km 주배관</td>
+                <td>가스공사 주배관망 연결 (2015.10 시설연결협약)</td>
+                <td>GS에너지·SK E&amp;S 등 직수입 수요. KOGAS 주배관 공동이용(PUA) 방식</td>
+              </tr>
+              <tr>
+                <td><strong>울산 도시가스사 자체 배관임대</strong><br><span style="font-size:11px; color:var(--ink-muted);">경동도시가스</span></td>
+                <td>도시가스사가 직수입 배관을 건설·임대</td>
+                <td>도시가스사 단독 배관임대 (2018.05 개시, 도시가스사 최초)</td>
+                <td>S-OIL(2018.05) · SK에너지(2020.05) 등 신규 플랜트 직도입 물량. 2025년 배관임대매출 29.8억 원(경동도시가스)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="policy-note">
+          <strong>확인 시점의 정리 — 합작 배관임대 JV는 KD에코허브가 대표 사례</strong>
+          이번 조사에서 확인된 사례 중 도시가스사와 직수입사가 합작법인을 세워 배관을 임대하는 구조는 KD에코허브이며, 나머지는 터미널 사업자(광양·여수)나 수요처(통영·보령)가 배관을 직접 건설·소유하거나 가스공사 주배관망에 연결하는 방식입니다. 경동도시가스는 2018년 도시가스사 최초로 자체 배관임대업을 시작했고, 2022년 SK가스와 별도 합작법인(KD에코허브)을 설립해 울산 직수입 배관을 분리 운영합니다.
+        </div>
+
+        <div style="margin-top:8px; font-size:11px; color:var(--ink-muted); line-height:1.7;">출처: <a href="https://www.poscointl.com/lngBusiness" target="_blank" rel="noopener" style="color:var(--teal);">포스코인터내셔널 LNG 사업</a> · <a href="https://samara.kr/disclosure/20260611800255" target="_blank" rel="noopener" style="color:var(--teal);">포스코인터내셔널 공시 2026.06.11</a> · <a href="https://m.blog.naver.com/kogasblog/220779233075" target="_blank" rel="noopener" style="color:var(--teal);">한국가스공사 블로그 2016.08 (포스코 공동이용·보령 연결)</a> · <a href="https://kie.keei.re.kr/cop/bbs/selectBoardArticle.do?authFlag=Y&amp;bbsAttrbCode=BBSA02&amp;bbsId=BBSMSTR_BBBBBBBBBBBB&amp;bbsTyCode=BBST01&amp;clsDate=&amp;nttId=2589&amp;pageIndex=1&amp;searchCnd=&amp;searchWrd=&amp;sortOrder=" target="_blank" rel="noopener" style="color:var(--teal);">집단에너지정보넷 2022.01.12</a> · <a href="https://www.tepower.kr/technology/facility" target="_blank" rel="noopener" style="color:var(--teal);">통영에코파워 설비</a> · <a href="https://www.energy-news.co.kr/news/articleView.html?idxno=206995" target="_blank" rel="noopener" style="color:var(--teal);">에너지신문 2024.10.30</a> · <a href="https://www.e2news.com/news/articleView.html?idxno=249256" target="_blank" rel="noopener" style="color:var(--teal);">이투뉴스 2023.01.01 (통영 직결 배관)</a> · <a href="https://www.nea-lng.com/site/main/content/facilities" target="_blank" rel="noopener" style="color:var(--teal);">동북아LNG허브터미널 주요설비</a> · <a href="https://www.energy-news.co.kr/news/articleView.html?idxno=221841" target="_blank" rel="noopener" style="color:var(--teal);">에너지신문 2026.01.09</a> · <a href="https://www.mk.co.kr/news/politics/12077355" target="_blank" rel="noopener" style="color:var(--teal);">매일경제 2026.06.18 (여수 PF)</a> · <a href="https://kind.krx.co.kr/external/2026/03/16/000417/20260316001589/11011.htm" target="_blank" rel="noopener" style="color:var(--teal);">경동도시가스 사업보고서 2025</a></div>
+      </div>
+
+      <!-- 6. 법·제도 타임라인과 2026년 최신 이슈 -->
+      <div class="panel-card">
+        <div class="chart-header">
+          <div>
+            <span class="sector-tag">도시가스사업법 · 국가자원안보 특별법</span>
+            <h3 class="chart-title">법 · 제도 타임라인과 2026년 최신 이슈</h3>
+          </div>
+          <span class="chart-unit">2026.11.27 가스배관위원회 출범</span>
+        </div>
+
+        <div style="padding:6px 4px;">
+          <div style="position:relative; padding-left:22px; padding-bottom:12px; border-left:2px solid var(--line-strong); margin-left:6px;">
+            <span style="position:absolute; left:-6px; top:3px; width:10px; height:10px; border-radius:50%; background:var(--slate-gray); border:2px solid var(--surface);"></span>
+            <div style="font-size:11.5px; font-weight:700; color:var(--teal); font-family:'JetBrains Mono', monospace;">2007.12.21</div>
+            <div style="font-size:13.5px; font-weight:700; color:var(--ink);">도시가스사업법 제39조의6 ~ 제39조의8 신설 — 공동이용 법제화</div>
+            <div style="font-size:12.5px; color:var(--ink-muted); line-height:1.55;">2005년 포스코가 국내 최초로 자가소비용 LNG 직수입을 개시한 뒤, 가스공급시설 공동이용을 법제화. 제39조의6(공동이용) · 제39조의7(금지행위) · 제39조의8(배관시설이용규정 등) 신설.</div>
+          </div>
+          <div style="position:relative; padding-left:22px; padding-bottom:12px; border-left:2px solid var(--line-strong); margin-left:6px;">
+            <span style="position:absolute; left:-6px; top:3px; width:10px; height:10px; border-radius:50%; background:var(--slate-gray); border:2px solid var(--surface);"></span>
+            <div style="font-size:11.5px; font-weight:700; color:var(--teal); font-family:'JetBrains Mono', monospace;">2014.01.21</div>
+            <div style="font-size:13.5px; font-weight:700; color:var(--ink);">제39조의6 제4항 신설 — '도시가스사업자 외의 가스공급시설설치자'</div>
+            <div style="font-size:12.5px; color:var(--ink-muted); line-height:1.55;">도시가스사업자 외의 가스공급시설설치자도 시설이용 효율을 높이기 위해 가스공급시설을 직접 사용하거나 다른 사업자에게 이용하게 할 수 있음(제3자 접속 허용 근거).</div>
+          </div>
+          <div style="position:relative; padding-left:22px; padding-bottom:12px; border-left:2px solid var(--line-strong); margin-left:6px;">
+            <span style="position:absolute; left:-6px; top:3px; width:10px; height:10px; border-radius:50%; background:var(--slate-gray); border:2px solid var(--surface);"></span>
+            <div style="font-size:11.5px; font-weight:700; color:var(--teal); font-family:'JetBrains Mono', monospace;">2018.03 ~ 2018.05</div>
+            <div style="font-size:13.5px; font-weight:700; color:var(--ink);">경동도시가스, 도시가스사 최초 배관임대업 개시</div>
+            <div style="font-size:12.5px; color:var(--ink-muted); line-height:1.55;">2018.03.23 사업목적에 '배관임대업' 추가, 2018.05 개시. 도시가스사업법 제10조의9(자가소비용직수입 천연가스 대상물량)에 따라 자가소비용 직수입 배관을 건설·임대하고 안전관리용역을 제공, 월 임대사용료 수령.</div>
+          </div>
+          <div style="position:relative; padding-left:22px; padding-bottom:12px; border-left:2px solid var(--line-strong); margin-left:6px;">
+            <span style="position:absolute; left:-6px; top:3px; width:10px; height:10px; border-radius:50%; background:var(--brass); border:2px solid var(--surface);"></span>
+            <div style="font-size:11.5px; font-weight:700; color:var(--teal); font-family:'JetBrains Mono', monospace;">2023.12.27</div>
+            <div style="font-size:13.5px; font-weight:700; color:var(--ink);">가스공사 배관시설이용규정 개정 의결 (2024년 시행)</div>
+            <div style="font-size:12.5px; color:var(--ink-muted); line-height:1.55;">배관시설이용심의위원회 신설(7인) · 인입가이드제 신설 · 시설이용 검토기간 2개월로 단축 · 인입지점 동일열량 적용. 공정위 '2023년 경쟁제한적 규제 개선방안'(2023.12.06) 후속.</div>
+          </div>
+          <div style="position:relative; padding-left:22px; padding-bottom:12px; border-left:2px solid var(--line-strong); margin-left:6px;">
+            <span style="position:absolute; left:-6px; top:3px; width:10px; height:10px; border-radius:50%; background:var(--slate-gray); border:2px solid var(--surface);"></span>
+            <div style="font-size:11.5px; font-weight:700; color:var(--teal); font-family:'JetBrains Mono', monospace;">2024.07</div>
+            <div style="font-size:13.5px; font-weight:700; color:var(--ink);">배관시설이용심의위원회 출범 (가스공사 내부)</div>
+            <div style="font-size:12.5px; color:var(--ink-muted); line-height:1.55;">정부·민간·가스공사 추천 전문가 7명으로 구성. 2026.11.26 임기 종료까지 총 13회 회의 개최.</div>
+          </div>
+          <div style="position:relative; padding-left:22px; padding-bottom:12px; border-left:2px solid var(--line-strong); margin-left:6px;">
+            <span style="position:absolute; left:-6px; top:3px; width:10px; height:10px; border-radius:50%; background:var(--brass); border:2px solid var(--surface);"></span>
+            <div style="font-size:11.5px; font-weight:700; color:var(--teal); font-family:'JetBrains Mono', monospace;">2025.02.07</div>
+            <div style="font-size:13.5px; font-weight:700; color:var(--ink);">국가자원안보 특별법 시행 (법률 제20196호)</div>
+            <div style="font-size:12.5px; color:var(--ink-muted); line-height:1.55;">자원안보위기 발생·우려 시 산업통상부장관이 공급기관에 한시적 비축·비축물량 확대를 명할 수 있는 근거 마련. 자가소비용 LNG 직수입자도 위기 시 한시적 비축의무를 부담(제15조, 제33조).</div>
+          </div>
+          <div style="position:relative; padding-left:22px; padding-bottom:12px; border-left:2px solid var(--line-strong); margin-left:6px;">
+            <span style="position:absolute; left:-6px; top:3px; width:10px; height:10px; border-radius:50%; background:var(--teal); border:2px solid var(--surface);"></span>
+            <div style="font-size:11.5px; font-weight:700; color:var(--teal); font-family:'JetBrains Mono', monospace;">2026.04.23 → 05.26</div>
+            <div style="font-size:13.5px; font-weight:700; color:var(--ink);">도시가스사업법 개정안 국회 의결 · 공포 (법률 제21682호)</div>
+            <div style="font-size:12.5px; color:var(--ink-muted); line-height:1.55;">제6장의3에 제39조의9~13 신설 — 가스배관위원회 설치·구성(위원장 포함 9명 이내, 상임위원 1명), 위원 자격, 기능(인입 가능성·적정 인입량, 배관시설이용규정 변경 등 심의), 재정, 의결정족수. 공포 후 6개월 경과일 시행.</div>
+          </div>
+          <div style="position:relative; padding-left:22px; padding-bottom:12px; border-left:2px solid var(--line-strong); margin-left:6px;">
+            <span style="position:absolute; left:-6px; top:3px; width:10px; height:10px; border-radius:50%; background:var(--slate-gray); border:2px solid var(--surface);"></span>
+            <div style="font-size:11.5px; font-weight:700; color:var(--teal); font-family:'JetBrains Mono', monospace;">2026.11.24</div>
+            <div style="font-size:13.5px; font-weight:700; color:var(--ink);">도시가스사업법 시행령 개정령 공포 · 고시</div>
+            <div style="font-size:12.5px; color:var(--ink-muted); line-height:1.55;">가스배관위원회 상임위원 1명(산업통상부 소속 공무원), 전문위원회 15명 이내(임기 2년), 위원 제척·기피·회피 기준, 재정 신청·처리 절차 구체화. '가스배관위원회 운영·재정 등의 관리에 관한 규정' 고시.</div>
+          </div>
+          <div style="position:relative; padding-left:22px; padding-bottom:12px; border-left:2px solid var(--line-strong); margin-left:6px;">
+            <span style="position:absolute; left:-6px; top:3px; width:10px; height:10px; border-radius:50%; background:var(--brass); border:2px solid var(--surface);"></span>
+            <div style="font-size:11.5px; font-weight:700; color:var(--teal); font-family:'JetBrains Mono', monospace;">2026.11.27</div>
+            <div style="font-size:13.5px; font-weight:700; color:var(--ink);">개정 도시가스사업법 시행 — 가스배관위원회 출범</div>
+            <div style="font-size:12.5px; color:var(--ink-muted); line-height:1.55;">가스공사 내부 배관시설이용심의위원회 기능을 승계해 산업통상부 소속 가스배관위원회로 이관. 심의(인입 가능성·적정 인입량, 배관시설이용규정 변경, 재적위원 과반수 요청 사항)와 분쟁 재정(이용료·이용조건 등, 재정서 송달 후 60일 내 소송이 없으면 합의 성립)을 담당. 시행 시점에 위원 인선은 완료되지 않아 12월 위촉 전망.</div>
+          </div>
+          <div style="position:relative; padding-left:22px; padding-bottom:0; border-left:2px solid var(--line-strong); margin-left:6px;">
+            <span style="position:absolute; left:-6px; top:3px; width:10px; height:10px; border-radius:50%; background:var(--teal); border:2px solid var(--surface);"></span>
+            <div style="font-size:11.5px; font-weight:700; color:var(--teal); font-family:'JetBrains Mono', monospace;">2026.11.30</div>
+            <div style="font-size:13.5px; font-weight:700; color:var(--ink);">국회토론회 — '천연가스 시설이용제도와 국가경쟁력 강화방안'</div>
+            <div style="font-size:12.5px; color:var(--ink-muted); line-height:1.55;">인입제한, 거리요금제 도입, 가스 혼입 방지·정보공개, 직수입자 공적책임·비축비용 분담 등이 주요 쟁점으로 제기. 2025년 민간 LNG 직수입 1,244만 톤(전체의 26.6%) · 직수입사 25곳.</div>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="policy-note">
+            <strong>토론회 핵심 제안 — 정혁 교수 (중앙대)</strong>
+            "혼입 방지와 정보공개, 거리요금, 공적책임 강화가 정책 개선의 4대 방향." 배관 인입제한은 설비 부족보다 LNG 터미널과 수요처 간 입지 불일치에서 오는 구조적 문제이므로, 장·단거리 구분 없이 적용되는 현행 이용요금을 실제 이용거리를 반영하는 거리요금제로 개선해 중복투자와 유휴설비를 줄여야 한다고 제안했습니다.
+          </div>
+          <div class="policy-note">
+            <strong>토론회 핵심 제안 — 김공회 교수 (경상국립대)</strong>
+            직수입 등록 단계에서 LNG 저장시설뿐 아니라 배관 이용용량이나 직배관 건설계획까지 확보하도록 제도를 개선하고, 계획 밖 배관은 사업자 부담으로, 경감요금 부담은 직배관 이용자를 포함한 전체 가스사용량에 비례해 분담하도록 제안. 에너지 수급위기 시 발전용 직수입 물량의 해외 처분에 사전 승인제를 도입할 필요도 제기했습니다.
+          </div>
+        </div>
+
+        <div class="policy-note">
+          <strong>공기업 · 연구기관 입장</strong>
+          김무현 한국가스공사 시설이용협력실장은 특정 사업자의 시설이용 확대를 위한 추가 운영비·배관 증설비용이 다른 이용자와 일반 소비자에게 전가되지 않도록 원인자 부담 원칙을 확립해야 한다고 밝혔습니다. 노남진 에너지경제연구원 가스정책연구실장은 확정 인입가능량과 중단가능 인입가능량을 구분하고 월간·주간·일간 단기 이용계약을 확대해 배관망 활용률을 높일 것을 제안했습니다.
+        </div>
+
+        <div style="margin-top:8px; font-size:11px; color:var(--ink-muted); line-height:1.7;">출처: <a href="https://law.go.kr/LSW/lsRvsDocListP.do?chrClsCd=010202&amp;lsId=001851&amp;lsRvsGubun=all" target="_blank" rel="noopener" style="color:var(--teal);">도시가스사업법 개정문 (법률 제21682호)</a> · <a href="https://www.taxcanvas.kr/core/law/0018512026052621682/history/2026-11-27/articles/0039061" target="_blank" rel="noopener" style="color:var(--teal);">도시가스사업법 제39조의6~12</a> · <a href="https://www.law.go.kr/lsInfoP.do?lsiSeq=259657" target="_blank" rel="noopener" style="color:var(--teal);">국가자원안보 특별법</a> · <a href="https://www.energy-news.co.kr/news/articleView.html?idxno=92151" target="_blank" rel="noopener" style="color:var(--teal);">에너지신문 2024.01.05 (배관시설이용규정 개정)</a> · <a href="https://www.e-platform.net/news/articleView.html?idxno=107210" target="_blank" rel="noopener" style="color:var(--teal);">에너지플랫폼뉴스 2026.11.23</a> · <a href="https://www.e2news.com/news/articleView.html?idxno=336453" target="_blank" rel="noopener" style="color:var(--teal);">이투뉴스 2026.11.24 (시행령)</a> · <a href="https://www.energy-news.co.kr/news/articleView.html?idxno=230041" target="_blank" rel="noopener" style="color:var(--teal);">에너지신문 2026.11.24 (가스배관위 출범)</a> · <a href="https://www.electimes.com/news/articleView.html?idxno=375491" target="_blank" rel="noopener" style="color:var(--teal);">전기신문 2026.11.30 (국회토론회)</a> · <a href="https://www.energydaily.co.kr/news/articleView.html?idxno=205596" target="_blank" rel="noopener" style="color:var(--teal);">에너지데일리 2026.11.30</a> · <a href="https://www.asiatoday.co.kr/kn/view.php?key=20261130010011732" target="_blank" rel="noopener" style="color:var(--teal);">아시아투데이 2026.11.30</a> · <a href="https://www.gasnews.com/news/articleView.html?idxno=119984" target="_blank" rel="noopener" style="color:var(--teal);">가스신문 2025.05.02</a> · <a href="https://www.kogas.or.kr/site/koGas/bbs/View.do?Key=1060102020000&amp;boardIdx=45519&amp;cbIdx=25&amp;pageIndex=&amp;pageOffset=&amp;searchKey=&amp;searchValue=" target="_blank" rel="noopener" style="color:var(--teal);">한국가스공사 사규 개정예고 2023.11.29</a></div>
+      </div>
+
+      <!-- 7. 재무·회계 / PF 관점 체크포인트 -->
+      <div class="panel-card">
+        <div class="chart-header">
+          <div>
+            <span class="sector-tag">발전 · 인프라 전문 회계사 관점</span>
+            <h3 class="chart-title">재무 · 회계 / PF 관점 체크포인트</h3>
+          </div>
+          <span class="chart-unit">KD에코허브 공시 · 사업보고서 기준</span>
+        </div>
+
+        <div class="grid-2">
+          <div class="policy-note" style="margin-top:0;">
+            <strong>1. 수익 구조 — 20년+ 장기 이용계약</strong>
+            UGPS 배관시설 이용계약은 2024.08.15부터 20년이었고, 2026년 9월 추가 계약으로 기존 시설은 2047.12.31까지, 신규 시설은 2028.01.01부터 2047.12.31까지 확대됐습니다. 거래상대방과 기간은 확보됐지만, 기존 4개사에 매출이 집중돼 있어 수요처 산업 가동률과 직수입 물량 변동에 대한 민감도 확인이 필요합니다.
+          </div>
+          <div class="policy-note" style="margin-top:0;">
+            <strong>2. PF 조달 — 출자자 자금보충 · 근질권</strong>
+            프로젝트금융 약정금액은 2026년 9월 말 기준 900억 원(대주단 국민은행 등). 공동주주 SK가스·경동도시가스는 총사업비 초과분, 운영비 부족분, 배관시설 이용자의 이용료 지급불능에 대해 출자비율(40:60)대로 자금보충의무를 부담하고, 보유 주식 전부에 근질권을 설정했습니다. 우발부채(출자자약정)의 공시 모니터링이 필요합니다.
+          </div>
+          <div class="policy-note" style="margin-top:0;">
+            <strong>3. 회계 분류 — 두 회사 모두 '공동기업'</strong>
+            경동도시가스는 지분율 60%에도 공동지배력을 이유로 KD에코허브를 공동기업(지분법)으로 분류하고, SK가스도 공동기업으로 분류합니다. 2025년 말 경동도시가스의 지분 장부금액은 43.6억 원(순자산 72.6억 × 60%), 2026년 9월 말 SK가스의 공동기업투자주식 장부금액은 23.9억 원(담보 제공)입니다.
+          </div>
+          <div class="policy-note" style="margin-top:0;">
+            <strong>4. 자본구조 — 감가상각 · 레버리지</strong>
+            2025년 말 자산 472.0억 원, 부채 399.4억 원, 순자산 72.6억 원으로 부채비율은 약 550%(계산). 2024년까지는 매출이 배관 준공 전이라 영업손실이었으나 2025년 영업이익 28.7억 원으로 흑자 전환했습니다. PF 원리금 상환 개시 시점의 이자율(고정/변동)과 배관 감가상각·정비 CAPEX를 함께 봐야 합니다.
+          </div>
+          <div class="policy-note" style="margin-top:0;">
+            <strong>5. 규제 리스크 — 가스공사 PUA 요금제 개편</strong>
+            가스배관위원회 출범과 함께 거리요금제 도입, 인입제한, 혼입 방지·정보공개, 비축비용 분담이 논의 중입니다. 가스공사 주배관 이용요금이 거리 기반으로 개편되면 전용배관(배관임대) 대비 직수입 수요처의 경제성이 달라질 수 있어, 신규 수요처 계약의 전제가 흔들릴 수 있습니다(가능성, 미확정).
+          </div>
+          <div class="policy-note" style="margin-top:0;">
+            <strong>6. 직수입 제도의 경계 — 신규 수요 한정</strong>
+            자가소비용 직수입자는 수입 천연가스를 국내 제3자에게 처분할 수 없고(제10조의6①), 설비 신설·증설·연료 대체 등 신규 수요가 발생하는 경우에만 추가 수입할 수 있으며 도시가스사와 공급계약이 체결된 물량은 별도 수입이 금지됩니다(제10조의9①③). 전용배관 수요는 구조적으로 '신규 수요'에 연동됩니다.
+          </div>
+        </div>
+
+        <div class="policy-note">
+          <strong>요금 구조에 대해 확인된 것 · 확인되지 않은 것</strong>
+          KD에코허브의 배관시설 이용료 세부 단가(고정·변동 구성)는 공시에 공개되지 않았습니다. 규제 대상인 가스공사 배관시설이용료는 용량요금 90% + 종량요금 10%의 2부 요금제(에너지경제연구원, 가스공사 자료)이며, KET의 터미널 이용료는 총괄원가 방식으로 산정됩니다(뉴스웨이). KD에코허브 수익성은 매출 58억·영업이익 28.7억(2025)에서 확인되지만, 개별 수요처 이용료 수준은 비공개입니다.
+        </div>
+
+        <div style="margin-top:8px; font-size:11px; color:var(--ink-muted); line-height:1.7;">출처: <a href="https://kind.krx.co.kr/external/2026/03/16/000417/20260316001589/11011.htm" target="_blank" rel="noopener" style="color:var(--teal);">경동도시가스 사업보고서 2025 (연결 주석)</a> · <a href="https://samara.kr/disclosure/20261113000745" target="_blank" rel="noopener" style="color:var(--teal);">SK가스 분기보고서 2026.09 (담보·약정)</a> · <a href="https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260331001447" target="_blank" rel="noopener" style="color:var(--teal);">KD에코허브 감사보고서 2025</a> · <a href="https://www.taxcanvas.kr/core/law/0018512026052621682/history/2026-11-27/articles/0039061" target="_blank" rel="noopener" style="color:var(--teal);">도시가스사업법 제10조의6 · 제10조의9</a> · <a href="https://www.keei.re.kr/pdfOpen.es?bid=0001&amp;list_no=82126&amp;seq=1" target="_blank" rel="noopener" style="color:var(--teal);">에너지경제연구원 기본연구보고서 2021-13 (2부 요금제)</a> · <a href="https://www.newsway.co.kr/news/view?ud=2026110913581785178" target="_blank" rel="noopener" style="color:var(--teal);">뉴스웨이 2026.11.09</a> · <a href="https://www.energydaily.co.kr/news/articleView.html?idxno=205596" target="_blank" rel="noopener" style="color:var(--teal);">에너지데일리 2026.11.30</a></div>
+      </div>
+
     </div>
 
     <!-- SUBTAB: 전력통계 -->
