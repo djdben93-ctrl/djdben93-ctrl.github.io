@@ -5118,15 +5118,6 @@ svg.svg-chart {
         <span class="section-num">2022 ~ 2026</span>
       </div>
 
-      <div class="sub-tabs" role="tablist" aria-label="태양광 입찰 연도별 선택">
-        <button class="tab-btn solar-year-btn active" type="button" data-solaryear="all">전체</button>
-        <button class="tab-btn solar-year-btn" type="button" data-solaryear="2022">2022년</button>
-        <button class="tab-btn solar-year-btn" type="button" data-solaryear="2023">2023년</button>
-        <button class="tab-btn solar-year-btn" type="button" data-solaryear="2024">2024년</button>
-        <button class="tab-btn solar-year-btn" type="button" data-solaryear="2025">2025년</button>
-        <button class="tab-btn solar-year-btn" type="button" data-solaryear="2026">2026년</button>
-      </div>
-
       <div class="career-list">
         <article class="career-card solar-year-card" data-solar-year="2026">
           <div class="career-card-head">
@@ -8848,18 +8839,6 @@ document.querySelectorAll(".auc-year-btn").forEach(btn => {
       card.style.display = (yr === "all" || card.dataset.aucYear === yr) ? "block" : "none";
     });
     renderOffshoreMap(yr);
-  });
-});
-
-// 태양광 입찰 연도별 세부탭 필터
-document.querySelectorAll(".solar-year-btn").forEach(btn => {
-  btn.addEventListener("click", () => {
-    const yr = btn.dataset.solaryear;
-    document.querySelectorAll(".solar-year-btn").forEach(b => b.classList.remove("active"));
-    btn.classList.add("active");
-    document.querySelectorAll(".solar-year-card").forEach(card => {
-      card.style.display = (yr === "all" || card.dataset.solarYear === yr) ? "block" : "none";
-    });
   });
 });
 
