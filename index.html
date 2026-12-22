@@ -5556,7 +5556,7 @@ svg.svg-chart {
         </div>
         <span class="chart-unit">중앙 36개소 · 비중앙 11개소</span>
       </div>
-      <svg id="svg-chp-map-national" class="svg-chart" viewBox="54 22 254 376" role="img" aria-label="대한민국 집단에너지 23개소 위치 지도(수도권 제외)">
+      <svg id="svg-chp-map-national" class="svg-chart" viewBox="54 22 302 376" role="img" aria-label="대한민국 집단에너지 23개소 위치 지도(수도권 제외)">
         <path d="M106,42 L158,32 L202,40 L228,72 L240,115 L254,162 L266,208 L270,245 L260,282 L242,306 L214,318 L186,324 L154,332 L122,336 L98,326 L90,302 L102,274 L94,244 L88,216 L96,188 L90,158 L84,128 L94,92 Z"
               fill="#EFEAE0" stroke="#BDB4A4" stroke-width="1.2" stroke-linejoin="round"/>
         <path d="M90,362 Q116,352 142,360 Q138,376 114,378 Q92,376 90,362 Z"
@@ -5571,8 +5571,8 @@ svg.svg-chart {
         </div>
         <span class="chart-unit">서울·인천·경기</span>
       </div>
-      <svg id="svg-chp-map-metro" class="svg-chart" viewBox="244 4 324 298" role="img" aria-label="수도권 벨트 집단에너지 24개소 위치 지도">
-        <rect x="244" y="4" width="324" height="298" rx="10" fill="var(--surface-alt)"/>
+      <svg id="svg-chp-map-metro" class="svg-chart" viewBox="244 4 386 298" role="img" aria-label="수도권 벨트 집단에너지 24개소 위치 지도">
+        <rect x="244" y="4" width="386" height="298" rx="10" fill="var(--surface-alt)"/>
         <g id="chp-pins-metro"></g>
       </svg>
       <div id="chp-pin-info" class="policy-note" style="display:none; margin-top:8px;"></div>
@@ -7176,33 +7176,32 @@ dealSubBtns.forEach(btn => {
 
       pins.forEach(({ it, cx, cy }) => {
         const num = chpSorted.indexOf(it) + 1;
-        const fs = 8.4;
-        const name = it.label || it.name.replace(/열병합$/, "");
-        const w = measure(name, fs);
-        const cands = [];
-        [R + 2.2, R + 10, R + 18].forEach(d => {
-          cands.push(
-            [cx + d, cy + fs * 0.34, "start"],
-            [cx - d, cy + fs * 0.34, "end"],
-            [cx + d, cy - R * 0.55, "start"],
-            [cx + d, cy + R * 0.85 + fs * 0.75, "start"],
-            [cx - d, cy - R * 0.55, "end"],
-            [cx - d, cy + R * 0.85 + fs * 0.75, "end"]
-          );
-        });
-        cands.push(
-          [cx, cy - R - 2.5, "middle"],
-          [cx, cy + R + fs * 0.95, "middle"],
-          [cx, cy - R - 11, "middle"],
-          [cx, cy + R + fs * 0.95 + 9, "middle"]
-        );
-        let pick = null, pb = null;
-        for (const c of cands) {
-          const b = textBox(c[0], c[1], c[2], w, fs);
-          if (!hits(b)) { pick = c; pb = b; break; }
+        let name = it.label || it.name.replace(/열병합$/, "");
+        if (name === "전북집단에너지") name = "전북집단";
+        if (name === "상공에너지") name = "상공";
+
+        // 발전소명: 번호 오른쪽 고정, 겹치면 글자 크기를 줄이고 약간 위아래로 비킴
+        const sizes = [9, 8.4, 7.8, 7.2, 6.6, 6.0, 5.6];
+        let pick = null;
+        for (const fsTry of sizes) {
+          for (let sh = 0; sh <= 8 && !pick; sh++) {
+            for (const sign of (sh === 0 ? [1] : [-1, 1])) {
+              const y = cy + fsTry * 0.34 + sign * sh * fsTry * 0.7;
+              const w = measure(name, fsTry);
+              const b = [cx + R + 2.2 - 1, y - fsTry * 0.85 - 1, cx + R + 2.2 + w + 1, y + fsTry * 0.25 + 1];
+              if (hits(b)) continue;
+              pick = { x: cx + R + 2.2, y, fs: fsTry, box: b };
+              break;
+            }
+          }
+          if (pick) break;
         }
-        if (!pick) { pick = cands[0]; pb = textBox(pick[0], pick[1], pick[2], w, fs); }
-        placed.push(pb);
+        if (!pick) {
+          const fsTry = 5.6;
+          const y = cy + fsTry * 0.34;
+          pick = { x: cx + R + 2.2, y, fs: fsTry, box: textBox(cx + R + 2.2, y, "start", measure(name, fsTry), fsTry) };
+        }
+        placed.push(pick.box);
 
         const g = document.createElementNS(ns, "g");
         g.style.cursor = "pointer";
@@ -7224,11 +7223,14 @@ dealSubBtns.forEach(btn => {
         tn.textContent = String(num);
         g.appendChild(tn);
         const tl = document.createElementNS(ns, "text");
-        tl.setAttribute("x", pick[0]);
-        tl.setAttribute("y", pick[1]);
-        tl.setAttribute("text-anchor", pick[2]);
+        tl.setAttribute("x", pick.x);
+        tl.setAttribute("y", pick.y);
+        tl.setAttribute("text-anchor", "start");
         tl.setAttribute("fill", "var(--ink)");
-        tl.setAttribute("font-size", String(fs));
+        tl.setAttribute("stroke", "var(--surface-alt)");
+        tl.setAttribute("stroke-width", "2");
+        tl.setAttribute("paint-order", "stroke");
+        tl.setAttribute("font-size", String(pick.fs));
         tl.setAttribute("font-weight", "600");
         tl.textContent = name;
         g.appendChild(tl);
@@ -7240,8 +7242,8 @@ dealSubBtns.forEach(btn => {
       });
     };
 
-    drawChpPins(chpNatG, chpSorted.filter(p => !p.metro), x => x, y => y, [54, 22, 308, 398]);
-    drawChpPins(chpMetG, chpSorted.filter(p => p.metro), x => (x - 406) * 1.5 + 406, y => (y - 157) * 1.5 + 157, [244, 4, 568, 302]);
+    drawChpPins(chpNatG, chpSorted.filter(p => !p.metro), x => x, y => y, [54, 22, 350, 398]);
+    drawChpPins(chpMetG, chpSorted.filter(p => p.metro), x => (x - 406) * 1.5 + 406, y => (y - 157) * 1.5 + 157, [244, 4, 624, 302]);
   }
 
   const chpBody = document.getElementById("chp-all-table-body");
