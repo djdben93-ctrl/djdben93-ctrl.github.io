@@ -4650,7 +4650,8 @@ svg.svg-chart {
           <line x1="158" y1="236" x2="322" y2="20" stroke="var(--brass)" stroke-width="1" stroke-dasharray="3,2" opacity="0.6"/>
           <line x1="158" y1="342" x2="322" y2="306" stroke="var(--brass)" stroke-width="1" stroke-dasharray="3,2" opacity="0.6"/>
 
-          <!-- 서남해 확대 인셋 박스 (x: 322..546, y: 20..306) -->
+          <g transform="translate(54,0)">
+        <!-- 서남해 확대 인셋 박스 (x: 322..546, y: 20..306) -->
           <rect x="322" y="20" width="224" height="286" rx="8" fill="#FAF8F3" stroke="var(--line-strong)" stroke-width="1.4"/>
           <text x="334" y="38" fill="var(--ink)" font-size="11" font-weight="700">전북·전남 서남해 확대 (14개소)</text>
           <line x1="322" y1="46" x2="546" y2="46" stroke="var(--line)" stroke-width="1"/>
@@ -5449,8 +5450,8 @@ svg.svg-chart {
         </div>
       </div>
 
-      <svg id="svg-offshore-project-map" class="svg-chart" viewBox="0 0 560 476" role="img" aria-label="대한민국 해상풍력 프로젝트 18개소 위치 지도">
-        <rect x="0" y="0" width="560" height="476" rx="10" fill="var(--surface-alt)"/>
+      <svg id="svg-offshore-project-map" class="svg-chart" viewBox="0 0 620 476" role="img" aria-label="대한민국 해상풍력 프로젝트 18개소 위치 지도">
+        <rect x="0" y="0" width="620" height="476" rx="10" fill="var(--surface-alt)"/>
         <!-- 전국 지도 영역 (x: 10..310) -->
         <path class="offshore-land" d="M106,42 L158,32 L202,40 L228,72 L240,115 L254,162 L266,208 L270,245 L260,282 L242,306 L214,318 L186,324 L154,332 L122,336 L98,326 L90,302 L102,274 L94,244 L88,216 L96,188 L90,158 L84,128 L94,92 Z"
               fill="#EFEAE0" stroke="#BDB4A4" stroke-width="1.6" stroke-linejoin="round"/>
@@ -5461,8 +5462,8 @@ svg.svg-chart {
         <!-- 서남해 밀집지역 확대 연결 박스 -->
         <rect x="74" y="236" width="84" height="106" rx="4" fill="none" stroke="var(--brass)" stroke-width="1.2" stroke-dasharray="3,2"/>
         <text x="78" y="231" fill="var(--brass)" font-size="8.6" font-weight="700">서남해 12개소</text>
-        <line x1="158" y1="236" x2="322" y2="24" stroke="var(--brass)" stroke-width="1" stroke-dasharray="3,2" opacity="0.6"/>
-        <line x1="158" y1="342" x2="322" y2="346" stroke="var(--brass)" stroke-width="1" stroke-dasharray="3,2" opacity="0.6"/>
+        <line x1="158" y1="236" x2="376" y2="24" stroke="var(--brass)" stroke-width="1" stroke-dasharray="3,2" opacity="0.6"/>
+        <line x1="158" y1="342" x2="376" y2="346" stroke="var(--brass)" stroke-width="1" stroke-dasharray="3,2" opacity="0.6"/>
 
         <!-- 서남해 확대 인셋 박스 (x: 322..546, y: 20..356) -->
         <rect x="322" y="20" width="224" height="326" rx="8" fill="var(--surface)" stroke="var(--line-strong)" stroke-width="1.4"/>
@@ -5476,13 +5477,14 @@ svg.svg-chart {
         <text x="482" y="200" text-anchor="middle" fill="var(--ink-muted)" font-size="9" opacity="0.85">신안·목포</text>
         <text x="498" y="252" text-anchor="middle" fill="var(--ink-muted)" font-size="9" opacity="0.85">완도</text>
         <text x="532" y="230" text-anchor="end" fill="var(--ink-muted)" font-size="9" opacity="0.85">여수</text>
+        </g>
 
         <!-- JS로 18개소 핀 렌더링 -->
         <g id="offshore-project-pins-national"></g>
-        <g id="offshore-project-pins-inset"></g>
+        <g id="offshore-project-pins-inset" transform="translate(54,0)"></g>
 
         <!-- 범례 -->
-        <rect x="16" y="390" width="528" height="76" rx="8" fill="var(--surface)" stroke="var(--line)" stroke-width="0.9"/>
+        <rect x="16" y="390" width="588" height="76" rx="8" fill="var(--surface)" stroke="var(--line)" stroke-width="0.9"/>
         <circle cx="28" cy="404" r="5.5" fill="var(--teal)"/>
         <text x="38" y="408" fill="var(--ink)" font-size="10" font-weight="700">상업운전 2개소</text>
         <circle cx="118" cy="404" r="5.5" fill="var(--amber)"/>
@@ -5494,7 +5496,7 @@ svg.svg-chart {
         <circle cx="33" cy="426" r="5.5" fill="var(--accent)"/>
         <text x="33" y="428.4" text-anchor="middle" fill="#fff" font-size="6.8" font-weight="700">1</text>
         <text x="43" y="430" fill="var(--ink-muted)" font-size="9.8">핀 번호 = 아래 프로젝트 세부탭 순서 · 핀을 누르면 해당 프로젝트 상세로 이동합니다</text>
-        <text x="24" y="452" fill="var(--ink-muted)" font-size="9.5">원 크기 = 설비용량 · ⑨ 반딧불이 · ⑱ 해울이 2 는 울산 부유식 · 지도 여백을 누르면 전체화면으로 확대됩니다</text>
+        <text x="24" y="452" fill="var(--ink-muted)" font-size="9.5">⑨ 반딧불이 · ⑱ 해울이 2 는 울산 부유식 · 지도 여백을 누르면 전체화면으로 확대됩니다</text>
       </svg>
 
       <div id="offshore-project-map-info" class="policy-note" style="margin-top:8px; min-height:44px;">
@@ -7954,7 +7956,7 @@ const OFFSHORE_PROJECT_MAP = [
   { no: 14, id: "haesong3", label: "해송 3 504", mw: 504, status: "pf", state: "'26 1H 선정 · 케이블 PSA·터빈 LOI 완료", area: "전남 신안 흑산·우이 해역", map: "inset", x: 334, y: 220, lx: 343, ly: 223, anchor: "start" },
   { no: 15, id: "hanbit", label: "한빛 340", mw: 340, status: "pf", state: "20년 REC 계약 체결 (2026.11) · 유니슨 13.6MW 25기", area: "전남 영광 낙월면 석만도·안마도 인근", map: "inset", x: 382, y: 120, lx: 391, ly: 123, anchor: "start" },
   { no: 16, id: "guleopdo", label: "굴업도 250", mw: 250, status: "pf", state: "'26 1H 선정 · 국산 10MW · 공급망 87%", area: "인천 옹진군 굴업도 인근 해상", map: "nat", x: 66, y: 96, lx: 58, ly: 92, anchor: "end" },
-  { no: 17, id: "geumodo", label: "금오도 160", mw: 160, status: "pf", state: "'26 1H 공공주도형 단독 선정 · EPC 발주·PF 협의 착수", area: "전남 여수 남면 금오도 해상", map: "inset", x: 522, y: 288, lx: 514, ly: 285, anchor: "end" },
+  { no: 17, id: "geumodo", label: "금오도 160", mw: 160, status: "pf", state: "'26 1H 공공주도형 단독 선정 · EPC 발주·PF 협의 착수", area: "전남 여수 남면 금오도 해상", map: "inset", x: 486, y: 282, lx: 514, ly: 285, anchor: "end" },
   { no: 18, id: "haeuli2", label: "해울이 2 532", mw: 532, status: "pf", state: "'26 1H 부유식 단독 선정 · 준공 목표 2036.08 (5년 연기)", area: "울산 동쪽 해상 (부유식)", map: "nat", x: 288, y: 254, lx: 282, ly: 272, anchor: "middle" }
 ];
 
@@ -7968,11 +7970,7 @@ function getOffshoreMapColor(status) {
 }
 
 function getOffshoreMapRadius(mw) {
-  if (mw >= 700) return 7.4;
-  if (mw >= 500) return 6.8;
-  if (mw >= 300) return 6.0;
-  if (mw >= 100) return 5.2;
-  return 4.6;
+  return 6.2;
 }
 
 function highlightOffshoreMapPin(projId) {
@@ -8050,18 +8048,18 @@ function renderOffshoreProjectMap() {
 
     const num = document.createElementNS(svgNS, "text");
     num.setAttribute("x", p.x);
-    num.setAttribute("y", p.y + (r >= 6.8 ? 2.7 : r >= 5.8 ? 2.4 : 2.0));
+    num.setAttribute("y", p.y + 2.4);
     num.setAttribute("text-anchor", "middle");
     num.setAttribute("fill", "#fff");
-    num.setAttribute("font-size", r >= 6.8 ? "7.4" : r >= 5.8 ? "6.8" : "5.8");
+    num.setAttribute("font-size", "6.8");
     num.setAttribute("font-weight", "700");
     num.textContent = String(p.no);
     g.appendChild(num);
 
     const label = document.createElementNS(svgNS, "text");
-    label.setAttribute("x", p.lx);
-    label.setAttribute("y", p.ly);
-    label.setAttribute("text-anchor", p.anchor);
+    label.setAttribute("x", p.x + r + 3.6);
+    label.setAttribute("y", p.y + 3.3);
+    label.setAttribute("text-anchor", "start");
     label.setAttribute("fill", "var(--ink)");
     label.setAttribute("font-size", "9.4");
     label.setAttribute("font-weight", "700");
