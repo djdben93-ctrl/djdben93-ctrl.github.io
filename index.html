@@ -692,6 +692,11 @@ html, body {
   border-top: 1.5px solid var(--brass);
 }
 
+.auc-summary-table th,
+.auc-summary-table td {
+  border-bottom: none;
+}
+
 /* Contact */
 .contact-box {
   background: var(--surface);
@@ -4665,10 +4670,10 @@ svg.svg-chart {
       <div class="panel-card">
         <div class="chart-header">
           <h3 class="chart-title">연도별 입찰 요약 (모집 · 신청 · 선정)</h3>
-          <span class="chart-unit">단위: MW (정수 반올림 기준)</span>
+          <span class="chart-unit">단위: MW</span>
         </div>
         <div class="data-table-wrap">
-          <table class="data-table">
+          <table class="data-table auc-summary-table">
             <thead>
               <tr>
                 <th>회차</th>
