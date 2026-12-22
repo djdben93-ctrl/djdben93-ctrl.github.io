@@ -4727,7 +4727,7 @@ svg.svg-chart {
       <div class="panel-card">
         <div class="chart-header">
           <h3 class="chart-title">해상풍력 연도별 입찰 요약</h3>
-          <span class="chart-unit">단위: MW</span>
+          <span class="chart-unit">단위: MW · 상한가 원/kWh</span>
         </div>
         <div class="data-table-wrap">
           <table class="data-table auc-summary-table">
@@ -4738,17 +4738,15 @@ svg.svg-chart {
                 <th class="num">모집</th>
                 <th class="num">신청</th>
                 <th class="num">선정</th>
-                <th>주요 특징</th>
+                <th class="num">상한가(원/kWh)</th>
               </tr>
-            </thead>
-            <tbody>
               <tr>
                 <td><strong>2022년</strong></td>
                 <td>고정식</td>
                 <td class="num">육·해상 통합</td>
                 <td class="num">99</td>
                 <td class="num">99</td>
-                <td></td>
+                <td class="num">169.5</td>
               </tr>
               <tr>
                 <td><strong>2023년</strong></td>
@@ -4756,7 +4754,7 @@ svg.svg-chart {
                 <td class="num">1,500</td>
                 <td class="num">2,067</td>
                 <td class="num">1,431</td>
-                <td></td>
+                <td class="num">비공개</td>
               </tr>
               <tr>
                 <td><strong>2024년</strong></td>
@@ -4764,7 +4762,7 @@ svg.svg-chart {
                 <td class="num">1,000</td>
                 <td class="num">1,664</td>
                 <td class="num">1,136</td>
-                <td></td>
+                <td class="num">176.565</td>
               </tr>
               <tr>
                 <td><strong>2024년</strong></td>
@@ -4772,7 +4770,7 @@ svg.svg-chart {
                 <td class="num">500</td>
                 <td class="num">750</td>
                 <td class="num">750</td>
-                <td></td>
+                <td class="num">176.565</td>
               </tr>
               <tr>
                 <td><strong>2025년 1H</strong></td>
@@ -4780,7 +4778,7 @@ svg.svg-chart {
                 <td class="num">500</td>
                 <td class="num">689</td>
                 <td class="num">689</td>
-                <td>공공주도형 최초 신설 · 전원 선정</td>
+                <td class="num">176.565 + 우대 3.66·27.84</td>
               </tr>
               <tr>
                 <td><strong>2025년 1H</strong></td>
@@ -4788,7 +4786,7 @@ svg.svg-chart {
                 <td class="num">750</td>
                 <td class="num">844</td>
                 <td class="num">0</td>
-                <td>전원 탈락 · 2H 해상 미시행</td>
+                <td class="num">176.565</td>
               </tr>
               <tr>
                 <td><strong>2026년 1H</strong></td>
@@ -4796,64 +4794,63 @@ svg.svg-chart {
                 <td class="num">1,000</td>
                 <td class="num">-</td>
                 <td class="num">1,094</td>
-                <td></td>
+                <td class="num">171.229</td>
               </tr>
-<tr>
+              <tr>
                 <td><strong>2026년 1H</strong></td>
                 <td>고정식 공공주도형</td>
                 <td class="num">400</td>
                 <td class="num">-</td>
                 <td class="num">160</td>
-                <td></td>
+                <td class="num">171.229 + 우대 3.66·27.84</td>
               </tr>
-<tr>
+              <tr>
                 <td><strong>2026년 1H</strong></td>
                 <td>부유식</td>
                 <td class="num">400</td>
                 <td class="num">-</td>
                 <td class="num">532</td>
-                <td></td>
+                <td class="num">175.100</td>
               </tr>
-<tr>
+              <tr>
                 <td><strong>2026년 1H 합계</strong></td>
                 <td>고정식·부유식</td>
                 <td class="num">1,800</td>
                 <td class="num">3,656</td>
                 <td class="num">1,786</td>
-                <td>역대 최초 경쟁률 2:1 돌파(2.05:1) · 상한가 ~3% 인하 · 국산 공급망/기술이전</td>
+                <td class="num">고정식 171.229 · 부유식 175.100</td>
               </tr>
-
               <tr>
                 <td><strong>2026년 2H</strong></td>
                 <td>고정식 일반형</td>
                 <td class="num">1,400</td>
                 <td class="num">-</td>
                 <td class="num">대기</td>
-                <td></td>
+                <td class="num">168.937</td>
               </tr>
-<tr>
+              <tr>
                 <td><strong>2026년 2H</strong></td>
                 <td>고정식 공공주도형</td>
                 <td class="num">300</td>
                 <td class="num">-</td>
                 <td class="num">대기</td>
-                <td></td>
+                <td class="num">168.937 + 우대 3.66·27.84</td>
               </tr>
-<tr>
+              <tr>
                 <td><strong>2026년 2H</strong></td>
                 <td>부유식</td>
                 <td class="num">500</td>
                 <td class="num">-</td>
                 <td class="num">대기</td>
-                <td></td>
+                <td class="num">174.003</td>
               </tr>
-<tr>
+              <tr>
                 <td><strong>2026년 2H 합계</strong></td>
                 <td>고정식·부유식</td>
                 <td class="num">2,200</td>
                 <td class="num">-</td>
                 <td class="num">대기</td>
-                <td>'26.10.30 공고 · 12.10 접수 마감 · REC 가중치 제도 마지막 입찰 전망</td>
+                <td class="num">고정식 168.937 · 부유식 174.003</td>
               </tr>
             </tbody>
           </table>
