@@ -4920,13 +4920,12 @@ svg.svg-chart {
           <span class="chart-unit">47개소 중 LNG 73대 · 9,548 MW</span>
         </div>
 
-        <div class="legend legend-center">
-          <span class="legend-item"><span class="legend-swatch swatch-circle" style="background:var(--amber);"></span>중앙</span>
-          <span class="legend-item"><span class="legend-swatch swatch-circle" style="background:var(--teal);"></span>비중앙</span>
-        </div>
-
         <div class="grid-2" style="align-items:start;">
           <div>
+            <div class="legend legend-center">
+              <span class="legend-item"><span class="legend-swatch swatch-circle" style="background:var(--amber);"></span>중앙</span>
+              <span class="legend-item"><span class="legend-swatch swatch-circle" style="background:var(--teal);"></span>비중앙</span>
+            </div>
             <svg id="svg-lngchp-map" class="svg-chart" viewBox="20 20 310 380" role="img" aria-label="대한민국 집단에너지 23개소 위치 지도(수도권 제외)">
               <!-- 전국 지도 영역 -->
               <path d="M106,42 L158,32 L202,40 L228,72 L240,115 L254,162 L266,208 L270,245 L260,282 L242,306 L214,318 L186,324 L154,332 L122,336 L98,326 L90,302 L102,274 L94,244 L88,216 L96,188 L90,158 L84,128 L94,92 Z"
@@ -4947,6 +4946,10 @@ svg.svg-chart {
                 <h3 class="chart-title" style="font-size:14px;">수도권 벨트 확대 (24개소 · 6,541 MW)</h3>
               </div>
             </div>
+            <div class="legend legend-center">
+              <span class="legend-item"><span class="legend-swatch swatch-circle" style="background:var(--amber);"></span>중앙</span>
+              <span class="legend-item"><span class="legend-swatch swatch-circle" style="background:var(--teal);"></span>비중앙</span>
+            </div>
             <svg id="svg-lngchp-metro-map" class="svg-chart" viewBox="300 56 230 214" role="img" aria-label="수도권 벨트 집단에너지 24개소 확대 지도">
               <rect x="300" y="56" width="230" height="214" rx="10" fill="var(--surface-alt)"/>
               <!-- 경기도 경계 -->
@@ -4954,7 +4957,7 @@ svg.svg-chart {
               <!-- 인천광역시 경계 -->
               <path d="M318,130 C326,124 338,122 346,128 C351,134 352,142 351,150 C350,160 348,168 348,178 C346,184 338,186 332,184 C324,182 318,176 316,168 C314,158 314,146 315,138 Z" fill="none" stroke="var(--amber)" stroke-width="1.3" stroke-dasharray="3 2" opacity="0.8"/>
               <!-- 서울특별시 경계 -->
-              <path d="M370,106 L388,100 L412,97 L432,98 L444,104 L448,114 L446,126 L441,138 L432,148 L418,156 L402,161 L386,164 L370,165 L357,163 L351,156 L350,148 L360,141 L374,136 L385,133 L388,126 L384,118 L376,112 Z" fill="rgba(27,54,93,0.05)" stroke="var(--accent)" stroke-width="1.5" opacity="0.85"/>
+              <path d="M378,104 L392,99 L412,97 L432,98 L444,104 L448,114 L446,126 L441,138 L432,148 L418,156 L402,161 L386,164 L370,165 L357,163 L351,156 L350,148 L362,142 L376,139 L386,135 L392,130 L392,124 L388,116 L382,110 Z" fill="rgba(27,54,93,0.05)" stroke="var(--accent)" stroke-width="1.5" opacity="0.85"/>
               <!-- 한강 -->
               <path d="M447,123 C438,116 428,113 418,112 C408,111 400,112 392,113 C384,114 378,118 372,122" fill="none" stroke="#5B8DB8" stroke-width="1.8" stroke-linecap="round" opacity="0.8"/>
               <text x="420" y="142" text-anchor="middle" fill="var(--accent)" font-size="7.2" font-weight="700" opacity="0.9">서울특별시</text>
@@ -6921,7 +6924,7 @@ svg.svg-chart {
           <!-- 인천광역시 경계 -->
           <path d="M318,130 C326,124 338,122 346,128 C351,134 352,142 351,150 C350,160 348,168 348,178 C346,184 338,186 332,184 C324,182 318,176 316,168 C314,158 314,146 315,138 Z" fill="none" stroke="var(--amber)" stroke-width="1.3" stroke-dasharray="3 2" opacity="0.8" vector-effect="non-scaling-stroke"/>
           <!-- 서울특별시 경계 -->
-          <path d="M370,106 L388,100 L412,97 L432,98 L444,104 L448,114 L446,126 L441,138 L432,148 L418,156 L402,161 L386,164 L370,165 L357,163 L351,156 L350,148 L360,141 L374,136 L385,133 L388,126 L384,118 L376,112 Z" fill="rgba(27,54,93,0.05)" stroke="var(--accent)" stroke-width="1.5" opacity="0.85" vector-effect="non-scaling-stroke"/>
+          <path d="M378,104 L392,99 L412,97 L432,98 L444,104 L448,114 L446,126 L441,138 L432,148 L418,156 L402,161 L386,164 L370,165 L357,163 L351,156 L350,148 L362,142 L376,139 L386,135 L392,130 L392,124 L388,116 L382,110 Z" fill="rgba(27,54,93,0.05)" stroke="var(--accent)" stroke-width="1.5" opacity="0.85" vector-effect="non-scaling-stroke"/>
           <!-- 한강 -->
           <path d="M447,123 C438,116 428,113 418,112 C408,111 400,112 392,113 C384,114 378,118 372,122" fill="none" stroke="#5B8DB8" stroke-width="1.8" stroke-linecap="round" opacity="0.8" vector-effect="non-scaling-stroke"/>
         </g>
