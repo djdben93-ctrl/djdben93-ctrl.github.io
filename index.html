@@ -697,6 +697,25 @@ html, body {
   border-bottom: none;
 }
 
+.auc-summary-table tr.auc-grp1h td,
+.auc-summary-table tr.auc-grp2h td {
+  border-bottom: none;
+}
+.auc-summary-table tr.auc-grp-top td {
+  border-top: 1.5px solid var(--brass);
+}
+.auc-summary-table tr.auc-grp-bot td {
+  border-bottom: 1.5px solid var(--brass);
+}
+.auc-summary-table tr.auc-grp1h td:first-child,
+.auc-summary-table tr.auc-grp2h td:first-child {
+  border-left: 1.5px solid var(--brass);
+}
+.auc-summary-table tr.auc-grp1h td:last-child,
+.auc-summary-table tr.auc-grp2h td:last-child {
+  border-right: 1.5px solid var(--brass);
+}
+
 /* Contact */
 .contact-box {
   background: var(--surface);
@@ -4589,7 +4608,7 @@ svg.svg-chart {
             <h3 class="chart-title">2025년 연간 에너지원별 발전량</h3>
             <span class="chart-unit">계 595,649 GWh (595.6 TWh)</span>
           </div>
-          <svg class="svg-chart" viewBox="0 0 420 215" role="img" aria-label="2025년 연간 에너지원별 발전량 비중">
+          <svg class="svg-chart" viewBox="0 0 420 255" role="img" aria-label="2025년 연간 에너지원별 발전량 비중">
             <text x="8" y="30" fill="var(--ink)" font-size="11.5" font-weight="600">원자력</text>
             <rect x="86" y="17" width="180" height="16" rx="3" fill="var(--accent)"/>
             <text x="273" y="29" fill="var(--ink)" font-size="11" font-weight="700" font-family="JetBrains Mono">184,693 GWh (31.0%)</text>
@@ -4598,46 +4617,25 @@ svg.svg-chart {
             <rect x="86" y="57" width="166" height="16" rx="3" fill="var(--slate-gray)"/>
             <text x="259" y="69" fill="var(--ink)" font-size="11" font-weight="700" font-family="JetBrains Mono">170,828 GWh (28.7%)</text>
 
-            <text x="8" y="110" fill="var(--ink)" font-size="11.5" font-weight="600">가스(LNG)*</text>
-            <rect x="86" y="97" width="159" height="16" rx="3" fill="var(--brass)"/>
-            <text x="252" y="109" fill="var(--ink)" font-size="11" font-weight="700" font-family="JetBrains Mono">163,111 GWh (27.4%)</text>
+            <text x="8" y="110" fill="var(--ink)" font-size="11.5" font-weight="600">LNG 복합</text>
+            <rect x="86" y="97" width="115" height="16" rx="3" fill="var(--brass)"/>
+            <text x="208" y="109" fill="var(--ink)" font-size="11" font-weight="700" font-family="JetBrains Mono">117,612 GWh (19.7%)</text>
 
             <text x="8" y="150" fill="var(--ink)" font-size="11.5" font-weight="600">신재생</text>
             <rect x="86" y="137" width="66" height="16" rx="3" fill="var(--teal)"/>
             <text x="159" y="149" fill="var(--ink)" font-size="11" font-weight="700" font-family="JetBrains Mono">68,118 GWh (11.4%)</text>
 
-            <text x="8" y="190" fill="var(--ink)" font-size="11.5" font-weight="600">양수·기타</text>
-            <rect x="86" y="177" width="10" height="16" rx="3" fill="var(--ink-muted)" opacity="0.6"/>
-            <text x="103" y="189" fill="var(--ink)" font-size="11" font-weight="700" font-family="JetBrains Mono">8,899 GWh (1.5%)</text>
+            <text x="8" y="190" fill="var(--ink)" font-size="11.5" font-weight="600">LNG 집단</text>
+            <rect x="86" y="177" width="43" height="16" rx="3" fill="var(--amber)"/>
+            <text x="136" y="189" fill="var(--ink)" font-size="11" font-weight="700" font-family="JetBrains Mono">44,443 GWh (7.5%)</text>
+
+            <text x="8" y="230" fill="var(--ink)" font-size="11.5" font-weight="600">양수·기타</text>
+            <rect x="86" y="217" width="9" height="16" rx="3" fill="var(--ink-muted)" opacity="0.6"/>
+            <text x="102" y="229" fill="var(--ink)" font-size="11" font-weight="700" font-family="JetBrains Mono">8,899 GWh (1.5%)</text>
           </svg>
-          <div style="font-size:11px; color:var(--ink-muted); margin-top:4px;">* 2025년 연간 발전량은 한전·전력거래소 공식 통계상 복합화력·집단에너지 합산 공표</div>
+          <div style="font-size:11px; color:var(--ink-muted); margin-top:4px; line-height:1.6;">* LNG는 한국전력통계 설비별 기준으로 구분: 복합화력 117,612 · 집단에너지 44,443 GWh. 나머지 1,056 GWh는 상용자가발전 중 한전구입분(LNG 합계 163,111 = 117,612 + 44,443 + 1,056). 출처: <a href="https://epsis.kpx.or.kr/epsisnew/selectEkgeGepGesGrid.do?menuId=060102" target="_blank" rel="noopener" style="color:var(--teal);">전력거래소 EPSIS 발전량 에너지원별</a></div>
         </div>
       </div>
-
-        <div class="panel-card">
-          <div class="chart-header">
-            <h3 class="chart-title">2025년 전력수급 및 시장지표 요약</h3>
-          </div>
-          <div class="data-table-wrap" style="margin-top:0;">
-            <table class="data-table">
-              <thead>
-                <tr><th>구분</th><th class="num">2025년 확정 실적</th></tr>
-              </thead>
-              <tbody>
-                <tr><td>총 발전량 (자가용 포함 / 사업자)</td><td class="num">634,470 / 595,649 GWh</td></tr>
-                <tr><td>한전 구입전력량 / 구입금액</td><td class="num">572,581 GWh / 763,829억원</td></tr>
-                <tr><td>연평균 SMP / 정산단가</td><td class="num">112.72 / 125.03 원/kWh</td></tr>
-                <tr><td>최대전력 발생일시 / 실적</td><td class="num">2025.08.25 18시 · 95,951 MW</td></tr>
-                <tr><td>피크 시 공급능력 / 예비력</td><td class="num">105,011 MW / 9,060 MW (9.4%)</td></tr>
-                <tr><td>연말 총 고객호수</td><td class="num">25,434 천호 (고압 812천호)</td></tr>
-              </tbody>
-            </table>
-          </div>
-          <div class="policy-note">
-            <strong>2025년 시장 특징 (탈동조화)</strong>
-            자가소비·직접 PPA 확대로 총 발전량(+2,428GWh)은 늘었지만 한전 판매량(-404GWh)은 소폭 감소했습니다.
-          </div>
-        </div>
 
       <div class="panel-card">
         <div class="chart-header">
@@ -4655,7 +4653,8 @@ svg.svg-chart {
             <tbody>
               <tr><td><strong>원자력</strong></td><td class="num">26,050</td><td class="num">184,693</td><td class="num"><strong>80.9%</strong></td><td class="num"><strong>19.4시간</strong></td></tr>
               <tr><td><strong>석탄</strong></td><td class="num">40,767</td><td class="num">170,828</td><td class="num"><strong>47.8%</strong></td><td class="num"><strong>11.5시간</strong></td></tr>
-              <tr><td><strong>가스(LNG)</strong> <span style="font-size:11px; color:var(--ink-muted);">(복합 35,656 · 집단 9,548)</span></td><td class="num">45,204</td><td class="num">163,111</td><td class="num"><strong>41.2%</strong></td><td class="num"><strong>9.9시간</strong></td></tr>
+              <tr><td><strong>LNG 복합</strong></td><td class="num">35,656</td><td class="num">117,612</td><td class="num"><strong>37.7%</strong></td><td class="num"><strong>9.0시간</strong></td></tr>
+              <tr><td><strong>LNG 집단</strong></td><td class="num">9,548</td><td class="num">44,443</td><td class="num"><strong>53.1%</strong></td><td class="num"><strong>12.8시간</strong></td></tr>
               <tr><td><strong>신재생</strong></td><td class="num">38,747</td><td class="num">68,118</td><td class="num"><strong>20.1%</strong></td><td class="num"><strong>4.8시간</strong></td></tr>
               <tr class="total-row"><td>전체 평균 (양수·기타 포함)</td><td class="num">156,563</td><td class="num">595,649</td><td class="num">43.4%</td><td class="num">10.4시간</td></tr>
             </tbody>
@@ -4663,7 +4662,7 @@ svg.svg-chart {
         </div>
         <div class="policy-note">
           <strong>구분 참고</strong>
-          설비용량은 LNG 복합화력(35,656 MW)과 LNG 집단에너지(9,548 MW)로 구분되며, 2025년 연간 발전량은 한전 통계상 합산(163,111 GWh)으로만 공표됩니다.
+          설비용량·발전량을 LNG 복합화력(35,656 MW · 117,612 GWh)과 LNG 집단에너지(9,548 MW · 44,443 GWh)로 구분했습니다. 상용자가발전 중 한전구입분 LNG 1,056 GWh를 포함한 LNG 합계는 45,204 MW · 163,111 GWh(이용률 41.2% · 9.9시간)입니다.
         </div>
       </div>
     </div>
@@ -4746,106 +4745,10 @@ svg.svg-chart {
         </div>
       </div>
 
-      <!-- 원전 단지별 개별 카드 -->
-      <div class="panel-card">
-        <div class="chart-header">
-          <div>
-            <span class="sector-tag">한수원 원전 단지별 상세</span>
-            <h3 class="chart-title">국내 원전 8개 단지 현황 ('25년 말 · '26.10월 동일)</h3>
-          </div>
-          <span class="chart-unit">영구정지 고리1·월성1 제외</span>
-        </div>
+      <!-- 원전 단지별 세부 (해상풍력 발전소별 세부와 동일 구성) -->
+      <div class="sub-tabs" id="nuclear-plant-tabs" role="tablist" aria-label="원전 단지별 세부 목차" style="flex-wrap:wrap; gap:6px; margin-bottom:14px;"></div>
 
-        <div class="grid-2">
-          <div class="policy-note" style="margin-top:0;">
-            <strong>고리 원전 (부산 기장군)</strong>
-            <div style="margin-top:6px; display:flex; flex-direction:column; gap:3px;">
-              <div>• <strong>운영</strong>: 한국수력원자력 100%<div style="margin-top:2px; padding-left:0; font-size:11px; color:var(--ink-muted); line-height:1.5;">'26.10 기준</div></div>
-              <div>• <strong>용량</strong>: 2,550 MW (3기: 650MW×1, 950MW×2)</div>
-              <div>• <strong>가동개시</strong>: 2호기 '83 · 3호기 '85 · 4호기 '86 (1호기 '17 영구정지)</div>
-              <div>• <strong>중단예정</strong>: 2호기 <strong>'33.04.08</strong> · 3호기 <strong>'34.09.28</strong> · 4호기 <strong>'35.08.06</strong> (계속운전 연장)</div>
-              <div>• <strong>증설여부</strong>: 2호기 '26.04 재가동 · 3·4호기 '26.10 허가('27 상반기 재가동)</div>
-            </div>
-          </div>
-
-          <div class="policy-note" style="margin-top:0;">
-            <strong>신고리 원전 (부산 기장군)</strong>
-            <div style="margin-top:6px; display:flex; flex-direction:column; gap:3px;">
-              <div>• <strong>운영</strong>: 한국수력원자력 100%<div style="margin-top:2px; padding-left:0; font-size:11px; color:var(--ink-muted); line-height:1.5;">'26.10 기준</div></div>
-              <div>• <strong>용량</strong>: 2,000 MW (2기: OPR1000 1,000MW×2)</div>
-              <div>• <strong>가동개시</strong>: 1호기 2011년 2월 · 2호기 2012년 7월</div>
-              <div>• <strong>중단예정</strong>: 1호기 <strong>2050년</strong> · 2호기 <strong>2051년</strong> (설계수명 40년 기준)</div>
-              <div>• <strong>증설여부</strong>: 정상 운전 중 (고리원자력본부 소속)</div>
-            </div>
-          </div>
-
-          <div class="policy-note" style="margin-top:0;">
-            <strong>새울 원전 (울산 울주군 · 구 신고리 3~6)</strong>
-            <div style="margin-top:6px; display:flex; flex-direction:column; gap:3px;">
-              <div>• <strong>운영</strong>: 한국수력원자력 100%<div style="margin-top:2px; padding-left:0; font-size:11px; color:var(--ink-muted); line-height:1.5;">'26.12 기준</div></div>
-              <div>• <strong>용량</strong>: 2,800 MW (2기: APR1400 1,400MW×2)</div>
-              <div>• <strong>가동개시</strong>: 1호기 2016년 12월 · 2호기 2019년 8월</div>
-              <div>• <strong>중단예정</strong>: 1호기 <strong>2056년</strong> · 2호기 <strong>2059년</strong> (설계수명 40년 기준)</div>
-              <div>• <strong>증설여부</strong>: 3·4호기(2,800MW) 건설 중 (공정 99.1%, '27~'28 준공 목표)</div>
-            </div>
-          </div>
-
-          <div class="policy-note" style="margin-top:0;">
-            <strong>월성 원전 (경북 경주시)</strong>
-            <div style="margin-top:6px; display:flex; flex-direction:column; gap:3px;">
-              <div>• <strong>운영</strong>: 한국수력원자력 100%<div style="margin-top:2px; padding-left:0; font-size:11px; color:var(--ink-muted); line-height:1.5;">'26.10 기준</div></div>
-              <div>• <strong>용량</strong>: 2,100 MW (3기: 중수로 PHWR 700MW×3)</div>
-              <div>• <strong>가동개시</strong>: 2호기 '97 · 3호기 '98 · 4호기 '99 (1호기 '19 영구정지)</div>
-              <div>• <strong>중단예정</strong>: 2호기 <strong>'26.11.01 만료(정지)</strong> · 3호기 <strong>'27.12.29</strong> · 4호기 <strong>'29.02.07</strong></div>
-              <div>• <strong>증설여부</strong>: 2·3·4호기 계속운전 안전성 심사 진행 중</div>
-            </div>
-          </div>
-
-          <div class="policy-note" style="margin-top:0;">
-            <strong>신월성 원전 (경북 경주시)</strong>
-            <div style="margin-top:6px; display:flex; flex-direction:column; gap:3px;">
-              <div>• <strong>운영</strong>: 한국수력원자력 100%<div style="margin-top:2px; padding-left:0; font-size:11px; color:var(--ink-muted); line-height:1.5;">'26.10 기준</div></div>
-              <div>• <strong>용량</strong>: 2,000 MW (2기: OPR1000 1,000MW×2)</div>
-              <div>• <strong>가동개시</strong>: 1호기 2012년 7월 · 2호기 2015년 7월</div>
-              <div>• <strong>중단예정</strong>: 1호기 <strong>2052년</strong> · 2호기 <strong>2055년</strong> (설계수명 40년 기준)</div>
-              <div>• <strong>증설여부</strong>: 정상 운전 중 (월성원자력본부 소속)</div>
-            </div>
-          </div>
-
-          <div class="policy-note" style="margin-top:0;">
-            <strong>한빛 원전 (전남 영광군)</strong>
-            <div style="margin-top:6px; display:flex; flex-direction:column; gap:3px;">
-              <div>• <strong>운영</strong>: 한국수력원자력 100%<div style="margin-top:2px; padding-left:0; font-size:11px; color:var(--ink-muted); line-height:1.5;">'26.12 기준</div></div>
-              <div>• <strong>용량</strong>: 5,900 MW (6기: 950MW×2, 1,000MW×4)</div>
-              <div>• <strong>가동개시</strong>: 1~2호기 '86~'87 · 3~6호기 '95~'02</div>
-              <div>• <strong>중단예정</strong>: 1호기 <strong>'25.12.22(정지)</strong> · 2호기 <strong>'26.09.11(정지)</strong> · 3~4호기 <strong>'34~'35</strong> · 5~6호기 <strong>'41~'42</strong></div>
-              <div>• <strong>증설여부</strong>: 1·2호기 계속운전 심사('27 상정) · 건식저장시설 인허가 신청</div>
-            </div>
-          </div>
-
-          <div class="policy-note" style="margin-top:0;">
-            <strong>한울 원전 (경북 울진군)</strong>
-            <div style="margin-top:6px; display:flex; flex-direction:column; gap:3px;">
-              <div>• <strong>운영</strong>: 한국수력원자력 100%<div style="margin-top:2px; padding-left:0; font-size:11px; color:var(--ink-muted); line-height:1.5;">'26.12 기준</div></div>
-              <div>• <strong>용량</strong>: 5,900 MW (6기: 950MW×2, 1,000MW×4)</div>
-              <div>• <strong>가동개시</strong>: 1~2호기 '88~'89 · 3~6호기 '98~'05</div>
-              <div>• <strong>중단예정</strong>: 1호기 <strong>'27.12.22</strong> · 2호기 <strong>'28.12.28</strong> · 3~4호기 <strong>'37~'38</strong> · 5~6호기 <strong>'43~'44</strong></div>
-              <div>• <strong>증설여부</strong>: 1·2호기 계속운전 안전성 심사 진행 중</div>
-            </div>
-          </div>
-
-          <div class="policy-note" style="margin-top:0;">
-            <strong>신한울 원전 (경북 울진군)</strong>
-            <div style="margin-top:6px; display:flex; flex-direction:column; gap:3px;">
-              <div>• <strong>운영</strong>: 한국수력원자력 100%<div style="margin-top:2px; padding-left:0; font-size:11px; color:var(--ink-muted); line-height:1.5;">'26.12 기준</div></div>
-              <div>• <strong>용량</strong>: 2,800 MW (2기: APR1400 1,400MW×2)</div>
-              <div>• <strong>가동개시</strong>: 1호기 2022년 12월 · 2호기 2024년 4월</div>
-              <div>• <strong>중단예정</strong>: 1호기 <strong>2062년</strong> · 2호기 <strong>2064년</strong> (설계수명 40년 기준)</div>
-              <div>• <strong>증설여부</strong>: 3·4호기(2,800MW) 건설 중 (공정 34.0%, '32~'33 준공 목표)</div>
-            </div>
-          </div>
-        </div>
-      </div>
+      <div id="nuclear-plant-detail" style="scroll-margin-top:132px;"></div>
     </div>
 
     <!-- SUBTAB: LNG 복합화력 (2025년 발전설비현황 기준) -->
@@ -5718,10 +5621,10 @@ svg.svg-chart {
                 <td>고정식 일반형</td>
                 <td class="num">750</td>
                 <td class="num">844</td>
-                <td class="num">0</td>
+                <td class="num">-</td>
                 <td class="num">176.6</td>
               </tr>
-              <tr>
+              <tr class="auc-grp1h auc-grp-top">
                 <td><strong>2026년 1H</strong></td>
                 <td>고정식 일반형</td>
                 <td class="num">1,000</td>
@@ -5729,7 +5632,7 @@ svg.svg-chart {
                 <td class="num">1,094</td>
                 <td class="num">171.2</td>
               </tr>
-              <tr>
+              <tr class="auc-grp1h">
                 <td><strong>2026년 1H</strong></td>
                 <td>고정식 공공주도형</td>
                 <td class="num">400</td>
@@ -5737,7 +5640,7 @@ svg.svg-chart {
                 <td class="num">160</td>
                 <td class="num">171.2<br>+기본 3.7<br>+추가 27.8</td>
               </tr>
-              <tr>
+              <tr class="auc-grp1h">
                 <td><strong>2026년 1H</strong></td>
                 <td>부유식</td>
                 <td class="num">400</td>
@@ -5745,15 +5648,15 @@ svg.svg-chart {
                 <td class="num">532</td>
                 <td class="num">175.1</td>
               </tr>
-              <tr>
+              <tr class="auc-grp1h auc-grp-bot">
                 <td><strong>2026년 1H 합계</strong></td>
                 <td>고정식·부유식</td>
                 <td class="num">1,800</td>
                 <td class="num">3,656</td>
                 <td class="num">1,786</td>
-                <td class="num">고정식 171.2 · 부유식 175.1</td>
+                <td class="num">-</td>
               </tr>
-              <tr>
+              <tr class="auc-grp2h auc-grp-top">
                 <td><strong>2026년 2H</strong></td>
                 <td>고정식 일반형</td>
                 <td class="num">1,400</td>
@@ -5761,7 +5664,7 @@ svg.svg-chart {
                 <td class="num">대기</td>
                 <td class="num">168.9</td>
               </tr>
-              <tr>
+              <tr class="auc-grp2h">
                 <td><strong>2026년 2H</strong></td>
                 <td>고정식 공공주도형</td>
                 <td class="num">300</td>
@@ -5769,7 +5672,7 @@ svg.svg-chart {
                 <td class="num">대기</td>
                 <td class="num">168.9<br>+기본 3.7<br>+추가 27.8</td>
               </tr>
-              <tr>
+              <tr class="auc-grp2h">
                 <td><strong>2026년 2H</strong></td>
                 <td>부유식</td>
                 <td class="num">500</td>
@@ -5777,13 +5680,13 @@ svg.svg-chart {
                 <td class="num">대기</td>
                 <td class="num">174.0</td>
               </tr>
-              <tr>
+              <tr class="auc-grp2h auc-grp-bot">
                 <td><strong>2026년 2H 합계</strong></td>
                 <td>고정식·부유식</td>
                 <td class="num">2,200</td>
                 <td class="num">3,161<br><span style="font-size:10.5px; color:var(--ink-muted);">8개 사업 · 1.44:1</span></td>
                 <td class="num">대기</td>
-                <td class="num">고정식 168.9 · 부유식 174.0</td>
+                <td class="num">-</td>
               </tr>
             </tbody>
           </table>
@@ -5870,9 +5773,27 @@ svg.svg-chart {
             <text x="14" y="72" fill="var(--ink-muted)" font-size="10.5" font-weight="600">선정</text>
             <text x="52" y="72" fill="var(--brass)" font-size="10" font-weight="600">발표 대기</text>
           </svg>
-          <div style="font-size:11.5px; color:var(--ink-muted); line-height:1.6; margin-top:6px;">
-            고정식 일반 5개 사업 2,057MW(1.47:1 — 광평·장보고·전남해상 2단지(SK이노 E&amp;S·CIP)·욕지좌사리·천사어의) · 부유식 2개 사업 784MW(1.57:1 — 문무바람 1·3) · 공공주도형 1개 사업 320MW(케이윈드파워 단독) — CIP 해송1·해울이1·해울이3(1,456MW) 미제출 (12.10 마감, 업계 집계)
+          <div class="data-table-wrap" style="margin-top:10px;">
+            <table class="data-table">
+              <thead>
+                <tr><th>구분</th><th>사업명</th><th class="num">용량(MW)</th><th>비고</th></tr>
+              </thead>
+              <tbody>
+                <tr><td rowspan="6">고정식 일반</td><td>광평</td><td class="num">802.4</td><td></td></tr>
+                <tr><td>장보고</td><td class="num">400</td><td></td></tr>
+                <tr><td>전남해상 2단지</td><td class="num">399</td><td>SK이노 E&amp;S·CIP</td></tr>
+                <tr><td>욕지좌사리</td><td class="num">360</td><td></td></tr>
+                <tr><td>천사어의</td><td class="num">95.2</td><td></td></tr>
+                <tr><td><strong>소계 (5개 사업)</strong></td><td class="num"><strong>2,057</strong></td><td>경쟁률 1.47:1</td></tr>
+                <tr><td rowspan="3">부유식</td><td>문무바람 1</td><td class="num">392</td><td></td></tr>
+                <tr><td>문무바람 3</td><td class="num">392</td><td></td></tr>
+                <tr><td><strong>소계 (2개 사업)</strong></td><td class="num"><strong>784</strong></td><td>경쟁률 1.57:1</td></tr>
+                <tr><td>공공주도형</td><td>케이윈드파워</td><td class="num">320</td><td>1개 사업 단독</td></tr>
+                <tr class="total-row"><td colspan="2">합계 (8개 사업)</td><td class="num">3,161</td><td>경쟁률 1.44:1</td></tr>
+              </tbody>
+            </table>
           </div>
+          <div style="margin-top:6px; font-size:11px; color:var(--ink-muted);">CIP 해송 1·해울이 1·해울이 3(1,456MW) 미제출 (12.10 마감, 업계 집계)</div>
         
           <div style="margin-top:10px; padding-top:8px; border-top:1px solid var(--line); font-size:11px; color:var(--ink-muted);">출처: <a href="https://www.knrec.or.kr/biz/pds/notice/view.do?no=7243" target="_blank" rel="noopener" style="color:var(--teal);">한국에너지공단</a> · <a href="https://www.electimes.com/news/articleView.html?idxno=376035" target="_blank" rel="noopener" style="color:var(--teal);">전기신문 2026.12.14</a> · <a href="https://www.pointdaily.co.kr/news/articleView.html?idxno=330807" target="_blank" rel="noopener" style="color:var(--teal);">포인트데일리 2026.12.21</a></div>
         </article>
@@ -5909,7 +5830,21 @@ svg.svg-chart {
               </tbody>
             </table>
           </div>
-          <div style="margin-top:8px; font-size:11.5px; color:var(--ink-muted);">탈락 — 장보고(400) · 해울이 3(560) · 이스트블루파워(406) · 해송 1(504) / 4개소 1,870 MW</div>
+          <div style="margin-top:12px; font-size:12px; font-weight:700; color:var(--ink);">탈락 사업</div>
+          <div class="data-table-wrap" style="margin-top:6px;">
+            <table class="data-table">
+              <thead>
+                <tr><th>사업명</th><th class="num">용량(MW)</th><th>트랙</th><th>비고</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>장보고</td><td class="num">400</td><td>고정식 공공주도형</td><td>금오도 선정</td></tr>
+                <tr><td>해울이 3</td><td class="num">560</td><td>부유식</td><td>해울이 2 선정</td></tr>
+                <tr><td>이스트블루파워</td><td class="num">406</td><td>부유식</td><td></td></tr>
+                <tr><td>해송 1</td><td class="num">504</td><td>고정식 일반</td><td></td></tr>
+                <tr class="total-row"><td>합계 (4개소)</td><td class="num">1,870</td><td colspan="2">응찰 9개소 3,656 MW 중 미선정</td></tr>
+              </tbody>
+            </table>
+          </div>
         
           <div style="margin-top:10px; padding-top:8px; border-top:1px solid var(--line); font-size:11px; color:var(--ink-muted);">출처: <a href="https://www.knrec.or.kr/biz/pds/notice/view.do?no=6705" target="_blank" rel="noopener" style="color:var(--teal);">한국에너지공단</a> · 탈락 명단: <a href="https://www.electimes.com/news/articleView.html?idxno=369720" target="_blank" rel="noopener" style="color:var(--teal);">전기신문</a> · <a href="https://www.usjournal.kr/news/newsview.php?ncode=1065614656546677" target="_blank" rel="noopener" style="color:var(--teal);">울산저널</a>
         </article>
@@ -5945,7 +5880,19 @@ svg.svg-chart {
               </tbody>
             </table>
           </div>
-          <div style="margin-top:8px; font-size:11.5px; color:var(--ink-muted);">탈락 — 해송 3(504) · 한빛(340) / 일반형 2개소 844 MW 전량 미선정 · 하반기 해상 입찰 미시행</div>
+          <div style="margin-top:12px; font-size:12px; font-weight:700; color:var(--ink);">탈락 사업</div>
+          <div class="data-table-wrap" style="margin-top:6px;">
+            <table class="data-table">
+              <thead>
+                <tr><th>사업명</th><th class="num">용량(MW)</th><th>트랙</th><th>비고</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>해송 3</td><td class="num">504</td><td>고정식 일반형</td><td></td></tr>
+                <tr><td>한빛</td><td class="num">340</td><td>고정식 일반형</td><td></td></tr>
+                <tr class="total-row"><td>합계 (2개소)</td><td class="num">844</td><td colspan="2">일반형 전량 미선정 · 하반기 해상 입찰 미시행</td></tr>
+              </tbody>
+            </table>
+          </div>
         
           <div style="margin-top:10px; padding-top:8px; border-top:1px solid var(--line); font-size:11px; color:var(--ink-muted);">출처: <a href="https://www.knrec.or.kr/biz/pds/notice/view.do?no=6203" target="_blank" rel="noopener" style="color:var(--teal);">한국에너지공단</a> · 탈락 명단: <a href="https://www.electimes.com/news/articleView.html?idxno=359332" target="_blank" rel="noopener" style="color:var(--teal);">전기신문</a>
         </article>
@@ -5982,7 +5929,21 @@ svg.svg-chart {
               </tbody>
             </table>
           </div>
-          <div style="margin-top:8px; font-size:11.5px; color:var(--ink-muted);">탈락 — 한빛(340) · 한동·평대(105) · 압해(83.85) / 반딧불이 REC 계약 불발로 '26.01 계약 제한 (계약유지 1,136 MW)</div>
+          <div style="margin-top:12px; font-size:12px; font-weight:700; color:var(--ink);">탈락 사업</div>
+          <div class="data-table-wrap" style="margin-top:6px;">
+            <table class="data-table">
+              <thead>
+                <tr><th>사업명</th><th class="num">용량(MW)</th><th>트랙</th><th>비고</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>한빛</td><td class="num">340</td><td>고정식</td><td></td></tr>
+                <tr><td>한동·평대</td><td class="num">105</td><td>고정식</td><td></td></tr>
+                <tr><td>압해</td><td class="num">83.85</td><td>고정식</td><td></td></tr>
+                <tr class="total-row"><td>합계 (3개소)</td><td class="num">528.85</td><td colspan="2">미선정 3개 사업</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div style="margin-top:6px; font-size:11px; color:var(--ink-muted);">* 울산 반딧불이(750MW)는 선정 후 REC 계약 불발로 '26.01 계약 제한 (계약유지 1,136 MW)</div>
         
           <div style="margin-top:10px; padding-top:8px; border-top:1px solid var(--line); font-size:11px; color:var(--ink-muted);">출처: <a href="https://www.knrec.or.kr/biz/pds/notice/view.do?no=5003" target="_blank" rel="noopener" style="color:var(--teal);">한국에너지공단</a></div>
         </article>
@@ -6019,7 +5980,19 @@ svg.svg-chart {
               </tbody>
             </table>
           </div>
-          <div style="margin-top:8px; font-size:11.5px; color:var(--ink-muted);">탈락 — 안마 1·2(532) · 한동·평대(105)</div>
+          <div style="margin-top:12px; font-size:12px; font-weight:700; color:var(--ink);">탈락 사업</div>
+          <div class="data-table-wrap" style="margin-top:6px;">
+            <table class="data-table">
+              <thead>
+                <tr><th>사업명</th><th class="num">용량(MW)</th><th>트랙</th><th>비고</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>안마 1·2</td><td class="num">532</td><td>고정식</td><td>안마 1 224 · 안마 2 308</td></tr>
+                <tr><td>한동·평대</td><td class="num">105</td><td>고정식</td><td></td></tr>
+                <tr class="total-row"><td>합계 (2개소)</td><td class="num">637</td><td colspan="2">미선정 2개 사업</td></tr>
+              </tbody>
+            </table>
+          </div>
         
           <div style="margin-top:10px; padding-top:8px; border-top:1px solid var(--line); font-size:11px; color:var(--ink-muted);">출처: <a href="https://www.knrec.or.kr/biz/pds/notice/view.do?no=4021" target="_blank" rel="noopener" style="color:var(--teal);">한국에너지공단</a> · 탈락 명단: <a href="https://www.epj.co.kr/news/articleView.html?idxno=33585" target="_blank" rel="noopener" style="color:var(--teal);">일렉트릭파워</a>
         </article>
@@ -6378,30 +6351,32 @@ svg.svg-chart {
         <div style="position:relative; padding-left:22px; padding-bottom:13px; border-left:2px solid var(--line-strong); margin-left:6px;">
           <span style="position:absolute; left:-6px; top:3px; width:10px; height:10px; border-radius:50%; background:var(--brass); border:2px solid var(--surface);"></span>
           <div style="font-family:'JetBrains Mono',monospace; font-size:11.5px; color:var(--teal); font-weight:700;">2023년</div>
-          <div style="font-size:12px; color:var(--ink-muted); margin:2px 0;">국내 최초 제주 장주기 BESS 중앙계약시장 시범 도입 (제주 3곳 · 68MW)</div>
+          <div style="font-size:13px; font-weight:700; margin:2px 0;">국내 최초 제주 장주기 BESS 중앙계약시장 시범 도입</div>
+          <div style="font-size:12px; color:var(--ink-muted); margin:2px 0;">제주 3곳 · 68MW</div>
         </div>
         <div style="position:relative; padding-left:22px; padding-bottom:13px; border-left:2px solid var(--line-strong); margin-left:6px;">
           <span style="position:absolute; left:-6px; top:3px; width:10px; height:10px; border-radius:50%; background:var(--brass); border:2px solid var(--surface);"></span>
           <div style="font-family:'JetBrains Mono',monospace; font-size:11.5px; color:var(--teal); font-weight:700;">2025년 1차</div>
-          <div style="font-size:12px; color:var(--ink-muted); margin:2px 0;">전국 단위 중앙계약시장 첫 개설 · 공고 540MW → 선정 563MW</div>
+          <div style="font-size:13px; font-weight:700; margin:2px 0;">전국 단위 중앙계약시장 첫 개설 · 공고 540MW → 선정 563MW</div>
           <div style="font-size:12px; color:var(--ink-muted); margin:2px 0;">평가: 가격지표 60점 · 비가격지표 40점</div>
         </div>
         <div style="position:relative; padding-left:22px; padding-bottom:13px; border-left:2px solid var(--line-strong); margin-left:6px;">
           <span style="position:absolute; left:-6px; top:3px; width:10px; height:10px; border-radius:50%; background:var(--brass); border:2px solid var(--surface);"></span>
           <div style="font-family:'JetBrains Mono',monospace; font-size:11.5px; color:var(--teal); font-weight:700;">2025년 2차</div>
-          <div style="font-size:12px; color:var(--ink-muted); margin:2px 0;">공고 540MW → 선정 565MW · SK온 50.3% 수주</div>
+          <div style="font-size:13px; font-weight:700; margin:2px 0;">공고 540MW → 선정 565MW · SK온 50.3% 수주</div>
           <div style="font-size:12px; color:var(--ink-muted); margin:2px 0;">평가: 가격지표 50점 · 비가격지표 50점</div>
         </div>
         <div style="position:relative; padding-left:22px; padding-bottom:13px; border-left:2px solid var(--line-strong); margin-left:6px;">
           <span style="position:absolute; left:-6px; top:3px; width:10px; height:10px; border-radius:50%; background:var(--brass); border:2px solid var(--surface);"></span>
           <div style="font-family:'JetBrains Mono',monospace; font-size:11.5px; color:var(--teal); font-weight:700;">2026년 3차</div>
-          <div style="font-size:12px; color:var(--ink-muted); margin:2px 0;">공고 1,180MW → 우선협상 1,194MW (14곳 · 역대 최대) · 전남 6·전북 5·충남 1·제주 2곳</div>
+          <div style="font-size:13px; font-weight:700; margin:2px 0;">공고 1,180MW → 우선협상 1,194MW (14곳 · 역대 최대)</div>
+          <div style="font-size:12px; color:var(--ink-muted); margin:2px 0;">전남 6·전북 5·충남 1·제주 2곳</div>
           <div style="font-size:12px; color:var(--ink-muted); margin:2px 0;">'26.11.26 우선협상 발표 → '26.12.4 최종 낙찰 물량 확정 · '27.8까지 발전사업허가 · '29.2까지 구축</div>
         </div>
         <div style="position:relative; padding-left:22px; padding-bottom:0; border-left:2px solid var(--line-strong); margin-left:6px;">
           <span style="position:absolute; left:-6px; top:3px; width:10px; height:10px; border-radius:50%; background:var(--teal); border:2px solid var(--surface);"></span>
           <div style="font-family:'JetBrains Mono',monospace; font-size:11.5px; color:var(--teal); font-weight:700;">2027년</div>
-          <div style="font-size:12px; color:var(--ink-muted); margin:2px 0;">11차 전기본 '29년까지 2.22GW 목표 · '27년 상반기 4차 입찰 예정</div>
+          <div style="font-size:13px; font-weight:700; margin:2px 0;">11차 전기본 '29년까지 2.22GW 목표 · '27년 상반기 4차 입찰 예정</div>
           <div style="font-size:12px; color:var(--ink-muted); margin:2px 0;">4차부터는 12차 전기본이 기준 · 물량·개설 횟수 확대 예고 ('26.12.17 세미나)</div>
         </div>
         </div>
@@ -9673,6 +9648,108 @@ function renderOffshoreProjectDetail(projId) {
 }
 
 renderOffshoreProjectDetail("jeonnam1");
+
+// ==================== 25년 전력현황 원전 8개 단지 세부 (해상풍력 발전소별 개요와 동일 구성) ====================
+const NUCLEAR_PLANTS_DETAIL = [
+  { id: "gori", tab: "고리", name: "고리 원전", loc: "부산 기장군", asOf: "'26.10",
+    badge: "설비용량 2,550 MW",
+    capacity: "2,550 MW (3기: 650MW×1, 950MW×2)",
+    start: "2호기 '83 · 3호기 '85 · 4호기 '86 (1호기 '17 영구정지)",
+    stop: "2호기 '33.04.08 · 3호기 '34.09.28 · 4호기 '35.08.06 (계속운전 연장)",
+    expansion: "2호기 '26.04 재가동 · 3·4호기 '26.10 허가('27 상반기 재가동)" },
+  { id: "singori", tab: "신고리", name: "신고리 원전", loc: "부산 기장군", asOf: "'26.10",
+    badge: "설비용량 2,000 MW",
+    capacity: "2,000 MW (2기: OPR1000 1,000MW×2)",
+    start: "1호기 2011년 2월 · 2호기 2012년 7월",
+    stop: "1호기 2050년 · 2호기 2051년 (설계수명 40년 기준)",
+    expansion: "정상 운전 중 (고리원자력본부 소속)" },
+  { id: "saeul", tab: "새울", name: "새울 원전", loc: "울산 울주군 · 구 신고리 3~6", asOf: "'26.12",
+    badge: "설비용량 2,800 MW",
+    capacity: "2,800 MW (2기: APR1400 1,400MW×2)",
+    start: "1호기 2016년 12월 · 2호기 2019년 8월",
+    stop: "1호기 2056년 · 2호기 2059년 (설계수명 40년 기준)",
+    expansion: "3·4호기(2,800MW) 건설 중 (공정 99.1%, '27~'28 준공 목표)" },
+  { id: "wolseong", tab: "월성", name: "월성 원전", loc: "경북 경주시", asOf: "'26.10",
+    badge: "설비용량 2,100 MW",
+    capacity: "2,100 MW (3기: 중수로 PHWR 700MW×3)",
+    start: "2호기 '97 · 3호기 '98 · 4호기 '99 (1호기 '19 영구정지)",
+    stop: "2호기 '26.11.01 만료(정지) · 3호기 '27.12.29 · 4호기 '29.02.07",
+    expansion: "2·3·4호기 계속운전 안전성 심사 진행 중" },
+  { id: "sinwolseong", tab: "신월성", name: "신월성 원전", loc: "경북 경주시", asOf: "'26.10",
+    badge: "설비용량 2,000 MW",
+    capacity: "2,000 MW (2기: OPR1000 1,000MW×2)",
+    start: "1호기 2012년 7월 · 2호기 2015년 7월",
+    stop: "1호기 2052년 · 2호기 2055년 (설계수명 40년 기준)",
+    expansion: "정상 운전 중 (월성원자력본부 소속)" },
+  { id: "hanbit", tab: "한빛", name: "한빛 원전", loc: "전남 영광군", asOf: "'26.12",
+    badge: "설비용량 5,900 MW",
+    capacity: "5,900 MW (6기: 950MW×2, 1,000MW×4)",
+    start: "1~2호기 '86~'87 · 3~6호기 '95~'02",
+    stop: "1호기 '25.12.22(정지) · 2호기 '26.09.11(정지) · 3~4호기 '34~'35 · 5~6호기 '41~'42",
+    expansion: "1·2호기 계속운전 심사('27 상정) · 건식저장시설 인허가 신청" },
+  { id: "hanul", tab: "한울", name: "한울 원전", loc: "경북 울진군", asOf: "'26.12",
+    badge: "설비용량 5,900 MW",
+    capacity: "5,900 MW (6기: 950MW×2, 1,000MW×4)",
+    start: "1~2호기 '88~'89 · 3~6호기 '98~'05",
+    stop: "1호기 '27.12.22 · 2호기 '28.12.28 · 3~4호기 '37~'38 · 5~6호기 '43~'44",
+    expansion: "1·2호기 계속운전 안전성 심사 진행 중" },
+  { id: "sinhanul", tab: "신한울", name: "신한울 원전", loc: "경북 울진군", asOf: "'26.12",
+    badge: "설비용량 2,800 MW",
+    capacity: "2,800 MW (2기: APR1400 1,400MW×2)",
+    start: "1호기 2022년 12월 · 2호기 2024년 4월",
+    stop: "1호기 2062년 · 2호기 2064년 (설계수명 40년 기준)",
+    expansion: "3·4호기(2,800MW) 건설 중 (공정 34.0%, '32~'33 준공 목표)" }
+];
+
+function renderNuclearPlantDetail(plantId) {
+  const plant = NUCLEAR_PLANTS_DETAIL.find(p => p.id === plantId) || NUCLEAR_PLANTS_DETAIL[0];
+  const tabsWrap = document.getElementById("nuclear-plant-tabs");
+  const panel = document.getElementById("nuclear-plant-detail");
+  if (!tabsWrap || !panel) return;
+
+  if (!tabsWrap.dataset.rendered) {
+    tabsWrap.innerHTML = NUCLEAR_PLANTS_DETAIL.map((p, i) =>
+      `<button class="tab-btn nuclear-plant-btn${p.id === plant.id ? " active" : ""}" type="button" data-plant="${p.id}" style="padding:7px 12px; font-size:12.5px;">${i + 1}. ${p.tab}</button>`
+    ).join("");
+    tabsWrap.dataset.rendered = "1";
+    tabsWrap.querySelectorAll(".nuclear-plant-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        tabsWrap.querySelectorAll(".nuclear-plant-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        renderNuclearPlantDetail(btn.dataset.plant);
+      });
+    });
+  }
+
+  const idx = NUCLEAR_PLANTS_DETAIL.indexOf(plant) + 1;
+  panel.innerHTML = `
+    <div class="panel-card">
+      <div class="chart-header" style="margin-bottom:12px;">
+        <div>
+          <span class="sector-tag">한수원 원전 단지별 상세 · 영구정지 고리1·월성1 제외 · ${plant.asOf} 기준</span>
+          <h3 class="chart-title" style="font-size:18px;">${idx}. ${plant.name} (${plant.loc})</h3>
+        </div>
+        <span class="career-sector-badge">${plant.badge}</span>
+      </div>
+
+      <div style="font-size:12px; font-weight:700; color:var(--ink); margin:10px 0 8px;">1. 발전소 개요</div>
+      <div class="data-table-wrap" style="margin-bottom:0;">
+        <table class="data-table">
+          <tbody>
+            <tr><th style="width:110px;">설비용량</th><td><strong>${plant.capacity}</strong></td></tr>
+            <tr><th>위치</th><td>${plant.loc}</td></tr>
+            <tr><th>운영</th><td>한국수력원자력 100% <span style="color:var(--ink-muted); font-size:11.5px;">(${plant.asOf} 기준)</span></td></tr>
+            <tr><th>가동개시</th><td>${plant.start}</td></tr>
+            <tr><th>중단예정</th><td>${plant.stop}</td></tr>
+            <tr><th>증설여부</th><td>${plant.expansion}</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  `;
+}
+
+renderNuclearPlantDetail("gori");
 
 // ==================== 해상풍력 18개소 한반도 위치 지도 (#view-offshore) ====================
 const OFFSHORE_PROJECT_MAP = [
