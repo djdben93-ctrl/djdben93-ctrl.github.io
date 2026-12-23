@@ -707,6 +707,14 @@ html, body {
 .auc-summary-table tr.auc-grp-bot td {
   border-bottom: 1.5px solid var(--brass);
 }
+.auc-summary-table tr.auc-grp-gap td {
+  height: 10px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  font-size: 0;
+  line-height: 10px;
+}
 .auc-summary-table tr.auc-grp1h td:first-child,
 .auc-summary-table tr.auc-grp2h td:first-child {
   border-left: 1.5px solid var(--brass);
@@ -5656,6 +5664,7 @@ svg.svg-chart {
                 <td class="num">1,786</td>
                 <td class="num">-</td>
               </tr>
+              <tr class="auc-grp-gap"><td colspan="6">&nbsp;</td></tr>
               <tr class="auc-grp2h auc-grp-top">
                 <td><strong>2026년 2H</strong></td>
                 <td>고정식 일반형</td>
