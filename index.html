@@ -7588,10 +7588,11 @@ svg.svg-chart {
       <span class="section-num">RCPS 3조 1,350억 원 · KKR</span>
     </div>
 
-    <div class="sub-tabs" role="tablist" aria-label="RCPS 발행 구분">
+    <div class="sub-tabs" role="tablist" aria-label="RCPS 세부 탭">
       <button class="tab-btn rcps-sub-btn active" role="tab" aria-selected="true" data-rcpsview="first">최초발행 1차</button>
       <button class="tab-btn rcps-sub-btn" role="tab" aria-selected="false" data-rcpsview="second">최초발행 2차</button>
-      <button class="tab-btn rcps-sub-btn" role="tab" aria-selected="false" data-rcpsview="after">이후</button>
+      <button class="tab-btn rcps-sub-btn" role="tab" aria-selected="false" data-rcpsview="after-pre">합병 전</button>
+      <button class="tab-btn rcps-sub-btn" role="tab" aria-selected="false" data-rcpsview="after-post">합병 후</button>
     </div>
 
     <div id="rcps-first" class="rcps-sub-panel">
@@ -7751,13 +7752,7 @@ svg.svg-chart {
       </div>
     </div>
 
-    <div id="rcps-after" class="rcps-sub-panel" style="display:none;">
-      <div class="sub-tabs" role="tablist" aria-label="RCPS 합병 전후 구분" style="margin-bottom:12px;">
-        <button class="tab-btn rcps-after-sub-btn active" role="tab" aria-selected="true" data-rcpsafterview="pre">합병 전</button>
-        <button class="tab-btn rcps-after-sub-btn" role="tab" aria-selected="false" data-rcpsafterview="post">합병 후</button>
-      </div>
-
-      <div id="rcps-after-pre" class="rcps-after-panel">
+    <div id="rcps-after-pre" class="rcps-sub-panel" style="display:none;">
         <div class="panel-card">
         <div class="chart-header" style="margin-bottom:12px;">
           <div>
@@ -7855,7 +7850,7 @@ svg.svg-chart {
         </div>
       </div>
 
-      <div id="rcps-after-post" class="rcps-after-panel" style="display:none;">
+      <div id="rcps-after-post" class="rcps-sub-panel" style="display:none;">
         <div class="panel-card">
         <div class="chart-header" style="margin-bottom:12px;">
           <div>
@@ -8062,7 +8057,6 @@ svg.svg-chart {
         </div>
         </div>
       </div>
-    </div>
   </section>
 
   <!-- ==================== 9. SK그룹 ==================== -->
@@ -8639,7 +8633,7 @@ dealSubBtns.forEach(btn => {
   });
 });
 
-// 3c. RCPS Sub-tabs (최초발행 1차 / 최초발행 2차 / 이후)
+// 3c. RCPS Sub-tabs (최초발행 1차 / 최초발행 2차 / 합병 전 / 합병 후)
 const rcpsSubBtns = document.querySelectorAll(".rcps-sub-btn");
 const rcpsSubPanels = document.querySelectorAll(".rcps-sub-panel");
 rcpsSubBtns.forEach(btn => {
@@ -8656,23 +8650,6 @@ rcpsSubBtns.forEach(btn => {
   });
 });
 
-
-// 3d. RCPS 이후 Sub-tabs (합병 전 / 합병 후)
-const rcpsAfterBtns = document.querySelectorAll(".rcps-after-sub-btn");
-const rcpsAfterPanels = document.querySelectorAll(".rcps-after-panel");
-rcpsAfterBtns.forEach(btn => {
-  btn.addEventListener("click", () => {
-    const target = btn.dataset.rcpsafterview;
-    rcpsAfterBtns.forEach(b => {
-      const active = b.dataset.rcpsafterview === target;
-      b.classList.toggle("active", active);
-      b.setAttribute("aria-selected", active ? "true" : "false");
-    });
-    rcpsAfterPanels.forEach(panel => {
-      panel.style.display = panel.id === "rcps-after-" + target ? "block" : "none";
-    });
-  });
-});
 
 // 4. Render 11차 전기본 연도별 전력수요(2024~2038) SVG 그래프
 (function renderP11DemandChart() {
