@@ -5801,16 +5801,23 @@ svg.svg-chart {
             <span class="sector-tag">연도별 선정 사업 위치 지도</span>
             <h3 class="chart-title">한반도 풍력 입찰 선정 발전소 위치</h3>
           </div>
-        </div>
-
-        <div style="display:flex; flex-wrap:wrap; gap:14px; align-items:center; margin:2px 0 8px; font-size:12px; color:var(--ink-muted);">
-          <span style="display:inline-flex; align-items:center; gap:6px;"><span style="width:10px; height:10px; border-radius:50%; background:var(--teal); display:inline-block;"></span>고정식 일반</span>
-          <span style="display:inline-flex; align-items:center; gap:6px;"><span style="width:10px; height:10px; border-radius:50%; background:var(--brass); display:inline-block;"></span>공공주도형</span>
-          <span style="display:inline-flex; align-items:center; gap:6px;"><span style="width:10px; height:10px; border-radius:50%; background:#6B5B95; display:inline-block;"></span>부유식 (점선: 계약불발)</span>
+          <span class="chart-unit">고정식 일반 13 · 공공주도형 5 · 부유식 2 (계약불발 1)</span>
         </div>
 
         <svg id="svg-offshore-map" class="svg-chart" viewBox="0 0 680 500" role="img" aria-label="대한민국 풍력 입찰 연도별 선정 발전소 위치 지도">
           <rect x="0" y="0" width="680" height="500" rx="12" fill="var(--surface-alt)"/>
+
+          <!-- 범례 -->
+          <g font-size="10.5" fill="var(--ink-muted)">
+            <circle cx="20" cy="19" r="5" fill="var(--teal)"/>
+            <text x="29" y="22.8">고정식 일반</text>
+            <circle cx="112" cy="19" r="5" fill="var(--brass)"/>
+            <text x="121" y="22.8">공공주도형</text>
+            <circle cx="204" cy="19" r="5" fill="#6B5B95"/>
+            <text x="213" y="22.8">부유식</text>
+            <circle cx="266" cy="19" r="5" fill="#6B5B95" fill-opacity="0.7" stroke="#fff" stroke-width="1.4" stroke-dasharray="2 1.5"/>
+            <text x="275" y="22.8">계약불발</text>
+          </g>
 
           <!-- ===== 전국 지도 (확대 1.10배) ===== -->
           <g transform="translate(-8,-3) scale(1.10)">
@@ -5898,10 +5905,11 @@ svg.svg-chart {
                 <tr><td><strong>굴업도</strong></td><td class="num">250</td><td>SK이터닉스</td><td>고정식 일반</td></tr>
                 <tr><td><strong>금오도</strong></td><td class="num">160</td><td>한국중부발전</td><td>고정식 공공주도</td></tr>
                 <tr><td><strong>해울이 2</strong></td><td class="num">532</td><td>CIP (울산)</td><td>부유식 일반</td></tr>
-                <tr class="total-row"><td>합계 (5개소)</td><td class="num">1,786</td><td colspan="2">탈락:<br>장보고(400 MW)<br>해울이 3(560 MW)<br>이스트블루파워(375 MW) 등</td></tr>
+                <tr class="total-row"><td>합계 (5개소)</td><td class="num">1,786</td><td colspan="2">응찰 9개소 3,656 → 경쟁률 2.05:1</td></tr>
               </tbody>
             </table>
           </div>
+          <div style="margin-top:8px; font-size:11.5px; color:var(--ink-muted);">탈락 — 장보고(400) · 해울이 3(560) · 이스트블루파워(406) · 해송 1(504) / 4개소 1,870 MW</div>
         
           <div style="margin-top:10px; padding-top:8px; border-top:1px solid var(--line); font-size:11px; color:var(--ink-muted);">출처: <a href="https://www.knrec.or.kr/biz/pds/notice/view.do?no=6705" target="_blank" rel="noopener" style="color:var(--teal);">한국에너지공단</a> · 탈락 명단: <a href="https://www.electimes.com/news/articleView.html?idxno=369720" target="_blank" rel="noopener" style="color:var(--teal);">전기신문</a> · <a href="https://www.usjournal.kr/news/newsview.php?ncode=1065614656546677" target="_blank" rel="noopener" style="color:var(--teal);">울산저널</a>
         </article>
@@ -5933,10 +5941,11 @@ svg.svg-chart {
                 <tr><td><strong>한동·평대</strong></td><td class="num">110</td><td>한국동서발전 · 제주에너지공사</td><td>공공주도형</td></tr>
                 <tr><td><strong>다대포</strong></td><td class="num">99</td><td>한국남부발전 · 코리오</td><td>공공주도형</td></tr>
                 <tr><td><strong>압해</strong></td><td class="num">80</td><td>한전기술 · CGO · 현대건설</td><td>공공주도형</td></tr>
-                <tr class="total-row"><td>합계 (4개소)</td><td class="num">689</td><td colspan="2">탈락:<br>일반형 해송 3(504 MW)<br>한빛(340 MW)<br>2H 해풍 미시행</td></tr>
+                <tr class="total-row"><td>합계 (4개소)</td><td class="num">689</td><td colspan="2">공공주도형 4개소 전량 선정</td></tr>
               </tbody>
             </table>
           </div>
+          <div style="margin-top:8px; font-size:11.5px; color:var(--ink-muted);">탈락 — 해송 3(504) · 한빛(340) / 일반형 2개소 844 MW 전량 미선정 · 하반기 해상 입찰 미시행</div>
         
           <div style="margin-top:10px; padding-top:8px; border-top:1px solid var(--line); font-size:11px; color:var(--ink-muted);">출처: <a href="https://www.knrec.or.kr/biz/pds/notice/view.do?no=6203" target="_blank" rel="noopener" style="color:var(--teal);">한국에너지공단</a> · 탈락 명단: <a href="https://www.electimes.com/news/articleView.html?idxno=359332" target="_blank" rel="noopener" style="color:var(--teal);">전기신문</a>
         </article>
@@ -5969,10 +5978,11 @@ svg.svg-chart {
                 <tr><td><strong>안마 1</strong></td><td class="num">224</td><td>안마해상풍력(주) (Equis 등)</td><td>고정식</td></tr>
                 <tr><td><strong>영광 야월</strong></td><td class="num">104</td><td>영광야월해상풍력(주)</td><td>고정식</td></tr>
                 <tr><td><strong>울산 반딧불이</strong></td><td class="num">750</td><td>에퀴노르 (Equinor)</td><td>부유식 (계약불발)</td></tr>
-                <tr class="total-row"><td>합계 (5개소)</td><td class="num">1,886</td><td colspan="2">계약유지 1,136 MW (반딧불이 REC 계약 불발로 '26.01 제한)</td></tr>
+                <tr class="total-row"><td>합계 (5개소)</td><td class="num">1,886</td><td colspan="2">고정식 1,136 + 부유식 750</td></tr>
               </tbody>
             </table>
           </div>
+          <div style="margin-top:8px; font-size:11.5px; color:var(--ink-muted);">탈락 — 한빛(340) · 한동·평대(105) · 압해(83.85) / 반딧불이 REC 계약 불발로 '26.01 계약 제한 (계약유지 1,136 MW)</div>
         
           <div style="margin-top:10px; padding-top:8px; border-top:1px solid var(--line); font-size:11px; color:var(--ink-muted);">출처: <a href="https://www.knrec.or.kr/biz/pds/notice/view.do?no=5003" target="_blank" rel="noopener" style="color:var(--teal);">한국에너지공단</a></div>
         </article>
@@ -6005,10 +6015,11 @@ svg.svg-chart {
                 <tr><td><strong>신안우이</strong></td><td class="num">390</td><td>한화 등 컨소시엄</td><td>고정식</td></tr>
                 <tr><td><strong>영광낙월</strong></td><td class="num">365</td><td>명운산업개발 등</td><td>고정식</td></tr>
                 <tr><td><strong>고창</strong></td><td class="num">76</td><td>동촌풍력발전(주)</td><td>고정식</td></tr>
-                <tr class="total-row"><td>합계 (5개소)</td><td class="num">1,431</td><td colspan="2">탈락:<br>안마 1, 2(532 MW)<br>한동·평대(105 MW)</td></tr>
+                <tr class="total-row"><td>합계 (5개소)</td><td class="num">1,431</td><td colspan="2">응찰 2,067 → 경쟁률 1.38:1</td></tr>
               </tbody>
             </table>
           </div>
+          <div style="margin-top:8px; font-size:11.5px; color:var(--ink-muted);">탈락 — 안마 1·2(532) · 한동·평대(105)</div>
         
           <div style="margin-top:10px; padding-top:8px; border-top:1px solid var(--line); font-size:11px; color:var(--ink-muted);">출처: <a href="https://www.knrec.or.kr/biz/pds/notice/view.do?no=4021" target="_blank" rel="noopener" style="color:var(--teal);">한국에너지공단</a> · 탈락 명단: <a href="https://www.epj.co.kr/news/articleView.html?idxno=33585" target="_blank" rel="noopener" style="color:var(--teal);">일렉트릭파워</a>
         </article>
@@ -10260,11 +10271,11 @@ const OFFSHORE_AUCTION_PLANTS = [
   { name: "완도금일 1", year: "2023", mw: 210, dev: "한국남동발전", track: "고정식 일반", type: "fixed", area: "전남 완도 금일읍 해상", map: "sw", x: 438, y: 278, lx: 468, ly: 290, dy: 9, anchor: "middle" },
   { name: "완도금일 2", year: "2023", mw: 390, dev: "한국남동발전", track: "고정식 일반", type: "fixed", area: "전남 완도 금일읍 해상", map: "sw", x: 440, y: 264, lx: 500, ly: 287, dy: -6, anchor: "start" },
   { name: "신안우이", year: "2023", mw: 390, dev: "한화 등 컨소시엄", track: "고정식 일반", type: "fixed", area: "전남 신안 우이도 남동측", map: "sw", x: 348, y: 230, lx: 348, ly: 245, dy: 6, anchor: "middle" },
-  { name: "영광낙월", year: "2023", mw: 365, dev: "명운산업개발 등", track: "고정식 일반", type: "fixed", area: "전남 영광 낙월면 안마도 인근", map: "sw", x: 340, y: 126, lx: 366, ly: 121, dy: -9, anchor: "middle" },
+  { name: "영광낙월", year: "2023", mw: 365, dev: "명운산업개발 등", track: "고정식 일반", type: "fixed", area: "전남 영광 낙월면 안마도 인근", map: "sw", x: 340, y: 126, lx: 366, ly: 121, dy: -9, anchor: "end" },
   { name: "고창", year: "2023", mw: 76, dev: "동촌풍력발전(주)", track: "고정식 일반", type: "fixed", area: "전북 고창 구시포 서쪽 해상", map: "sw", x: 386, y: 98, lx: 386, ly: 87, anchor: "middle" },
   // 2024년 (5개소 · 1,886MW)
   { name: "태안", year: "2024", mw: 500, dev: "Vena · CIP · 서부발전", track: "고정식 일반", type: "fixed", area: "충남 태안 근흥면 서쪽 해상", map: "nat", x: 70, y: 146, lx: 60, ly: 149, anchor: "end" },
-  { name: "안마 1", year: "2024", mw: 224, dev: "안마해상풍력(주)", track: "고정식 일반", type: "fixed", area: "전남 영광 안마군도 해상", map: "sw", x: 338, y: 152, lx: 332, ly: 144, dy: -8, anchor: "start" },
+  { name: "안마 1", year: "2024", mw: 224, dev: "안마해상풍력(주)", track: "고정식 일반", type: "fixed", area: "전남 영광 안마군도 해상", map: "sw", x: 338, y: 152, lx: 332, ly: 144, dy: -12, anchor: "start" },
   { name: "안마 2", year: "2024", mw: 308, dev: "안마해상풍력(주)", track: "고정식 일반", type: "fixed", area: "전남 영광 안마군도 해상", map: "sw", x: 358, y: 156, lx: 366, ly: 160, dy: 5, anchor: "start" },
   { name: "영광 야월", year: "2024", mw: 104, dev: "영광야월해상풍력(주)", track: "고정식 일반", type: "fixed", area: "전남 영광 낙월면·야월리 해상", map: "sw", x: 394, y: 138, lx: 403, ly: 141, dy: 6, anchor: "start" },
   { name: "울산 반딧불이", year: "2024", mw: 750, dev: "에퀴노르 (계약불발)", track: "부유식 (계약불발)", type: "floating_cancel", area: "울산 동쪽 EEZ 해역", map: "nat", x: 286, y: 242, lx: 286, ly: 230, anchor: "middle" },
@@ -10320,7 +10331,7 @@ function renderOffshoreMap(selectedYear) {
     g.style.cursor = "pointer";
     g.style.opacity = isMatch ? "1" : "0.14";
 
-    const r = p.mw >= 400 ? 6.2 : p.mw >= 200 ? 5.2 : 4.3;
+    const r = 6.0;
     const circle = document.createElementNS(svgNS, "circle");
     circle.setAttribute("cx", p.x);
     circle.setAttribute("cy", p.y);
@@ -10336,9 +10347,10 @@ function renderOffshoreMap(selectedYear) {
 
     if (isMatch) {
       const label = document.createElementNS(svgNS, "text");
-      label.setAttribute("x", p.x + r + 3.2);
+      const labelEnd = p.anchor === "end";
+      label.setAttribute("x", labelEnd ? p.x - r - 3.2 : p.x + r + 3.2);
       label.setAttribute("y", p.y + (p.dy || 0) + 3.1);
-      label.setAttribute("text-anchor", "start");
+      label.setAttribute("text-anchor", labelEnd ? "end" : "start");
       label.setAttribute("fill", "var(--ink)");
       label.setAttribute("font-size", "8.4");
       label.setAttribute("font-weight", "700");
