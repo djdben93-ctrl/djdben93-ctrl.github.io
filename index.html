@@ -9317,26 +9317,40 @@ rcpsSubBtns.forEach(btn => {
         if (name === "전북집단에너지") name = "전북집단";
         if (name === "상공에너지") name = "상공";
 
-        // 발전소명: 번호 오른쪽 → 왼쪽 → 위 → 아래 순으로 자리를 찾고, 없으면 글자를 조금 줄임
+        // 발전소명: (수도권 지도) 고정 배치 좌표, 그 외에는 번호 오른쪽 → 왼쪽 → 위 → 아래 순으로 자리를 찾고, 없으면 글자를 조금 줄임
         let pick = null;
-        for (const fsTry of sizes) {
-          for (const [anchor, hx, hy] of dirs) {
+        if (opt && opt.itemLabels) {
+          if (it.label) {
+            const fsTry = opt.fs || 13;
+            const anchor = it.anchor || "start";
+            const hx = anchor === "end" ? -(R + 2.6) : (anchor === "middle" ? 0 : (R + 2.6));
+            const dy0 = it.dy || 0;
             let x, y;
-            if (hy === 0) { x = cx + hx * (R + 2.6); y = cy + fsTry * 0.34; }
-            else if (hy < 0) { x = cx; y = cy - R - 2.0; }
-            else { x = cx; y = cy + R + fsTry * 0.9; }
-            const b = textBox(x, y, anchor, measure(name, fsTry), fsTry);
-            if (hits(b)) continue;
-            pick = { x, y, anchor: anchor, fs: fsTry, box: b };
-            break;
+            if (dy0 < 0) { x = cx + hx; y = cy - (R + 2.6 + fsTry * 0.25); }
+            else if (dy0 > fsTry * 0.5) { x = cx + hx; y = cy + (R + 2.6 + fsTry * 0.85); }
+            else { x = cx + hx; y = cy + fsTry * 0.36; }
+            pick = { x, y, anchor: anchor, fs: fsTry, box: textBox(x, y, anchor, measure(name, fsTry), fsTry) };
           }
-          if (pick) break;
+        } else {
+          for (const fsTry of sizes) {
+            for (const [anchor, hx, hy] of dirs) {
+              let x, y;
+              if (hy === 0) { x = cx + hx * (R + 2.6); y = cy + fsTry * 0.36; }
+              else if (hy < 0) { x = cx; y = cy - (R + fsTry * 0.25 + 2.0); }
+              else { x = cx; y = cy + R + fsTry * 0.9; }
+              const b = textBox(x, y, anchor, measure(name, fsTry), fsTry);
+              if (hits(b)) continue;
+              pick = { x, y, anchor: anchor, fs: fsTry, box: b };
+              break;
+            }
+            if (pick) break;
+          }
+          if (!pick) {
+            const fsTry = sizes[sizes.length - 1], x = cx + R + 2.6, y = cy + fsTry * 0.36;
+            pick = { x, y, anchor: "start", fs: fsTry, box: textBox(x, y, "start", measure(name, fsTry), fsTry) };
+          }
         }
-        if (!pick) {
-          const fsTry = sizes[sizes.length - 1], x = cx + R + 2.6, y = cy + fsTry * 0.34;
-          pick = { x, y, anchor: "start", fs: fsTry, box: textBox(x, y, "start", measure(name, fsTry), fsTry) };
-        }
-        placed.push(pick.box);
+        if (pick) placed.push(pick.box);
 
         const g = document.createElementNS(ns, "g");
         g.style.cursor = "pointer";
@@ -9357,18 +9371,20 @@ rcpsSubBtns.forEach(btn => {
         tn.setAttribute("font-weight", "700");
         tn.textContent = String(num);
         g.appendChild(tn);
-        const tl = document.createElementNS(ns, "text");
-        tl.setAttribute("x", pick.x);
-        tl.setAttribute("y", pick.y);
-        tl.setAttribute("text-anchor", pick.anchor);
-        tl.setAttribute("fill", "var(--ink)");
-        tl.setAttribute("stroke", "var(--surface-alt)");
-        tl.setAttribute("stroke-width", String(Math.max(2, R * 0.3)));
-        tl.setAttribute("paint-order", "stroke");
-        tl.setAttribute("font-size", String(pick.fs));
-        tl.setAttribute("font-weight", "600");
-        tl.textContent = name;
-        g.appendChild(tl);
+        if (pick) {
+          const tl = document.createElementNS(ns, "text");
+          tl.setAttribute("x", pick.x);
+          tl.setAttribute("y", pick.y);
+          tl.setAttribute("text-anchor", pick.anchor);
+          tl.setAttribute("fill", "var(--ink)");
+          tl.setAttribute("stroke", "var(--surface-alt)");
+          tl.setAttribute("stroke-width", String(Math.max(2, R * 0.3)));
+          tl.setAttribute("paint-order", "stroke");
+          tl.setAttribute("font-size", String(pick.fs));
+          tl.setAttribute("font-weight", "600");
+          tl.textContent = name;
+          g.appendChild(tl);
+        }
         g.addEventListener("click", () => {
           chpInfo.style.display = "block";
           chpInfo.innerHTML = `<strong>${circled(num)} ${it.name}</strong> · <span style="font-family:'JetBrains Mono',monospace;color:var(--accent);font-weight:700;">${it.mw.toLocaleString()} MW</span><div style="margin-top:2px; color:var(--ink-muted); font-size:12px;">${it.meta}</div>`;
@@ -9378,7 +9394,7 @@ rcpsSubBtns.forEach(btn => {
     };
 
     drawChpPins(chpNatG, chpSorted.filter(p => !p.metro), x => x, y => (y - 22) * 1.8 + 22, [54, 22, 340, 690]);
-    drawChpPins(chpMetG, chpSorted.filter(p => p.metro), x => x, y => y, [0, 0, 600, 660], { R: 9.5, sizes: [13, 12, 11], numFs: 9.6, dirs: [["start", 1, 0], ["end", -1, 0], ["middle", 0, -1], ["middle", 0, 1]] });
+    drawChpPins(chpMetG, chpSorted.filter(p => p.metro), x => x, y => y, [0, 0, 600, 660], { R: 9.5, itemLabels: true, fs: 13, numFs: 9.6 });
   }
 
   const chpBody = document.getElementById("chp-all-table-body");
