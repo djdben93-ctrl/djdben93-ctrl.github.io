@@ -417,6 +417,28 @@ html, body {
   border-color: var(--accent);
 }
 
+/* 2단 세부 탭 (Deal Case › RCPS) */
+.sub-tabs.rcps-sub-tabs {
+  margin-bottom: 16px;
+  padding: 2px 0 6px 12px;
+  border-left: 2px solid var(--line-strong);
+  gap: 6px;
+}
+
+.sub-tabs.rcps-sub-tabs .tab-btn {
+  padding: 0 13px;
+  font-size: 13px;
+  background: var(--surface-alt);
+  border-color: transparent;
+  color: var(--ink-muted);
+}
+
+.sub-tabs.rcps-sub-tabs .tab-btn.active {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
 @media (prefers-color-scheme: dark) {
   .tab-btn.active {
     color: #0D131A;
@@ -1485,8 +1507,7 @@ svg.svg-chart {
       <button class="main-tab-btn" role="tab" aria-selected="false" data-view="power2025">전력현황</button>
       <button class="main-tab-btn" role="tab" aria-selected="false" data-view="offshore">해상풍력</button>
       <button class="main-tab-btn" role="tab" aria-selected="false" data-view="chp">집단에너지</button>
-      <button class="main-tab-btn" role="tab" aria-selected="false" data-view="deals">딜 · 구조화</button>
-      <button class="main-tab-btn" role="tab" aria-selected="false" data-view="rcps">RCPS</button>
+      <button class="main-tab-btn" role="tab" aria-selected="false" data-view="deals">Deal Case</button>
       <button class="main-tab-btn" role="tab" aria-selected="false" data-view="skgroup">SK그룹</button>
       <button class="main-tab-btn" role="tab" aria-selected="false" data-view="system">제도</button>
     </nav>
@@ -4927,7 +4948,6 @@ svg.svg-chart {
           </div>
         </div>
         <div id="lngcc-pin-info" class="policy-note" style="display:none; margin-top:8px;"></div>
-        <div class="chart-unit" style="margin-top:6px;">* 각 점을 누르면 발전소명·용량이 표시됩니다</div>
         <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:10px; margin-top:14px;">
           <div class="metric-box" style="background:var(--surface-alt);">
             <div class="metric-label">LNG 복합화력 전체</div>
@@ -5068,7 +5088,6 @@ svg.svg-chart {
 <text x="128.8" y="63.8" text-anchor="start" fill="var(--brass)" font-size="7.8" font-weight="700" paint-order="stroke" stroke="var(--surface-alt)" stroke-width="2.4">수도권 확대</text>
 <g id="lngchp-pins-national"></g>
 </svg>
-            <div class="chart-unit" style="margin-top:6px;">* 각 점을 누르면 발전소명·용량이 표시됩니다</div>
           </div>
 
           <div>
@@ -7332,6 +7351,7 @@ svg.svg-chart {
       <button class="tab-btn deals-sub-btn active" role="tab" aria-selected="true" data-dealview="sk">SK이노 PRS · CPS</button>
       <button class="tab-btn deals-sub-btn" role="tab" aria-selected="false" data-dealview="boryeong">보령LNG터미널</button>
       <button class="tab-btn deals-sub-btn" role="tab" aria-selected="false" data-dealview="ulsangps">울산GPS</button>
+      <button class="tab-btn deals-sub-btn" role="tab" aria-selected="false" data-dealview="rcps">RCPS</button>
     </div>
 
     <div id="deal-sk" class="deal-sub-panel">
@@ -7923,20 +7943,18 @@ svg.svg-chart {
       </div>
     </div><!-- /deal-ulsangps -->
 
-  </section>
-
-  <!-- ==================== 8-1. RCPS ==================== -->
-  <section id="view-rcps" class="view-panel">
-    <div class="section-head">
-      <h2 class="section-title">SK E&amp;S 도시가스 RCPS 유동화</h2>
-      <span class="section-num">RCPS 3조 1,350억 원 · KKR</span>
-    </div>
-
-    <div class="sub-tabs" role="tablist" aria-label="RCPS 세부 탭">
+  <!-- ==================== 8-1. RCPS (Deal Case 하위 탭) ==================== -->
+  <div id="deal-rcps" class="deal-sub-panel" style="display:none;">
+    <div class="sub-tabs rcps-sub-tabs" role="tablist" aria-label="RCPS 세부 탭">
       <button class="tab-btn rcps-sub-btn active" role="tab" aria-selected="true" data-rcpsview="first">최초발행 1차</button>
       <button class="tab-btn rcps-sub-btn" role="tab" aria-selected="false" data-rcpsview="second">최초발행 2차</button>
       <button class="tab-btn rcps-sub-btn" role="tab" aria-selected="false" data-rcpsview="after-pre">승계</button>
       <button class="tab-btn rcps-sub-btn" role="tab" aria-selected="false" data-rcpsview="after-post">합병 후</button>
+    </div>
+
+    <div class="section-head">
+      <h2 class="section-title">SK E&amp;S 도시가스 RCPS 유동화</h2>
+      <span class="section-num">RCPS 3조 1,350억 원 · KKR</span>
     </div>
 
     <div id="rcps-first" class="rcps-sub-panel">
@@ -8449,8 +8467,10 @@ svg.svg-chart {
         </div>
         </div>
       </div>
-  </section>
+  
+  </div><!-- /deal-rcps -->
 
+  </section>
   <!-- ==================== 9. SK그룹 ==================== -->
   <section id="view-skgroup" class="view-panel">
     <div class="section-head">
