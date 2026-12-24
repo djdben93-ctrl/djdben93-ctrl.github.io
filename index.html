@@ -4544,7 +4544,7 @@ svg.svg-chart {
       <button class="tab-btn p25-sub-btn" role="tab" aria-selected="false" data-p25view="chpetc">집단에너지(기타)</button>
     </div>
 
-    <!-- SUBTAB: 총괄 현황 (2025년 한국전력통계 제95호 기준) -->
+    <!-- SUBTAB: 총괄 현황 (한국전력통계 제95호 · 전력통계월보 제566호 원본 분류) -->
     <div id="p25-overview" class="p25-sub-panel">
       <div class="panel-card">
         <div class="chart-header">
@@ -4572,67 +4572,84 @@ svg.svg-chart {
       <div class="grid-2">
         <div class="panel-card">
           <div class="chart-header">
-            <h3 class="chart-title">2025년 말 에너지원별 설비용량</h3>
+            <h3 class="chart-title">2025년 말 발전원별 설비용량</h3>
             <span class="chart-unit">계 156,563 MW (156.6 GW)</span>
           </div>
-          <svg class="svg-chart" viewBox="0 0 420 245" role="img" aria-label="2025년 말 에너지원별 발전설비용량 비중">
+          <svg class="svg-chart" viewBox="0 0 420 272" role="img" aria-label="2025년 말 발전원별 발전설비용량 비중">
             <text x="8" y="28" fill="var(--ink)" font-size="11.5" font-weight="600">석탄</text>
             <rect x="86" y="15" width="170" height="16" rx="3" fill="var(--slate-gray)"/>
-            <text x="263" y="27" fill="var(--ink)" font-size="11" font-weight="700" font-family="JetBrains Mono">40,767 MW (26.0%)</text>
+            <text x="263" y="27" fill="var(--ink)" font-size="11" font-weight="700" font-family="JetBrains Mono">39,509 MW (25.2%)</text>
 
-            <text x="8" y="65" fill="var(--ink)" font-size="11.5" font-weight="600">신재생</text>
-            <rect x="86" y="52" width="161" height="16" rx="3" fill="var(--teal)"/>
-            <text x="254" y="64" fill="var(--ink)" font-size="11" font-weight="700" font-family="JetBrains Mono">38,747 MW (24.7%)</text>
+            <text x="8" y="60" fill="var(--ink)" font-size="11.5" font-weight="600">신재생</text>
+            <rect x="86" y="47" width="167" height="16" rx="3" fill="var(--teal)"/>
+            <text x="260" y="59" fill="var(--ink)" font-size="11" font-weight="700" font-family="JetBrains Mono">38,747 MW (24.7%)</text>
 
-            <text x="8" y="102" fill="var(--ink)" font-size="11.5" font-weight="600">LNG 복합</text>
-            <rect x="86" y="89" width="149" height="16" rx="3" fill="var(--brass)"/>
-            <text x="242" y="101" fill="var(--ink)" font-size="11" font-weight="700" font-family="JetBrains Mono">35,656 MW (22.8%)</text>
+            <text x="8" y="92" fill="var(--ink)" font-size="11.5" font-weight="600">LNG</text>
+            <rect x="86" y="79" width="153" height="16" rx="3" fill="var(--brass)"/>
+            <text x="246" y="91" fill="var(--ink)" font-size="11" font-weight="700" font-family="JetBrains Mono">35,656 MW (22.8%)</text>
 
-            <text x="8" y="139" fill="var(--ink)" font-size="11.5" font-weight="600">원자력</text>
-            <rect x="86" y="126" width="109" height="16" rx="3" fill="var(--accent)"/>
-            <text x="202" y="138" fill="var(--ink)" font-size="11" font-weight="700" font-family="JetBrains Mono">26,050 MW (16.6%)</text>
+            <text x="8" y="124" fill="var(--ink)" font-size="11.5" font-weight="600">원자력</text>
+            <rect x="86" y="111" width="112" height="16" rx="3" fill="var(--accent)"/>
+            <text x="205" y="123" fill="var(--ink)" font-size="11" font-weight="700" font-family="JetBrains Mono">26,050 MW (16.6%)</text>
 
-            <text x="8" y="176" fill="var(--ink)" font-size="11.5" font-weight="600">LNG 집단</text>
-            <rect x="86" y="163" width="40" height="16" rx="3" fill="var(--amber)"/>
-            <text x="133" y="175" fill="var(--ink)" font-size="11" font-weight="700" font-family="JetBrains Mono">9,548 MW (6.1%)</text>
+            <text x="8" y="156" fill="var(--ink)" font-size="11.5" font-weight="600">집단</text>
+            <rect x="86" y="143" width="47" height="16" rx="3" fill="var(--amber)"/>
+            <text x="140" y="155" fill="var(--ink)" font-size="11" font-weight="700" font-family="JetBrains Mono">10,959 MW (7.0%)</text>
 
-            <text x="8" y="213" fill="var(--ink)" font-size="11.5" font-weight="600">양수·기타</text>
-            <rect x="86" y="200" width="24" height="16" rx="3" fill="var(--ink-muted)" opacity="0.6"/>
-            <text x="117" y="212" fill="var(--ink)" font-size="11" font-weight="700" font-family="JetBrains Mono">5,795 MW (3.7%)</text>
+            <text x="8" y="188" fill="var(--ink)" font-size="11.5" font-weight="600">양수</text>
+            <rect x="86" y="175" width="20" height="16" rx="3" fill="var(--ink-muted)" opacity="0.6"/>
+            <text x="113" y="187" fill="var(--ink)" font-size="11" font-weight="700" font-family="JetBrains Mono">4,700 MW (3.0%)</text>
+
+            <text x="8" y="220" fill="var(--ink)" font-size="11.5" font-weight="600">유류</text>
+            <rect x="86" y="207" width="3" height="16" rx="3" fill="var(--slate-gray)" opacity="0.55"/>
+            <text x="96" y="219" fill="var(--ink)" font-size="11" font-weight="700" font-family="JetBrains Mono">563 MW (0.4%)</text>
+
+            <text x="8" y="252" fill="var(--ink)" font-size="11.5" font-weight="600">기타</text>
+            <rect x="86" y="239" width="3" height="16" rx="3" fill="var(--ink-muted)" opacity="0.35"/>
+            <text x="96" y="251" fill="var(--ink)" font-size="11" font-weight="700" font-family="JetBrains Mono">379 MW (0.2%)</text>
           </svg>
+          <div style="font-size:11px; color:var(--ink-muted); margin-top:4px; line-height:1.6;">* 한전 원본 분류(집단에너지 별도 분리). 에너지원 기준: 석탄 40,767 · LNG 45,204 · 신재생 38,747 · 원자력 26,050 · 양수 4,700 · 유류 628 · 기타 467 MW — 집단 10,959 MW = LNG 9,548 + 석탄 1,258 + 유류 65 + 기타 88 MW. 출처: <a href="https://www.kepco.co.kr/home/customer/library/electricity-statistics/kepco-stats/boardList.do" target="_blank" rel="noopener" style="color:var(--teal);">한국전력통계 제95호</a> 8-1 · 월보 제566호 2-1</div>
         </div>
 
         <div class="panel-card">
           <div class="chart-header">
-            <h3 class="chart-title">2025년 연간 에너지원별 발전량</h3>
+            <h3 class="chart-title">2025년 연간 발전원별 발전량</h3>
             <span class="chart-unit">계 595,649 GWh (595.6 TWh)</span>
           </div>
-          <svg class="svg-chart" viewBox="0 0 420 255" role="img" aria-label="2025년 연간 에너지원별 발전량 비중">
-            <text x="8" y="30" fill="var(--ink)" font-size="11.5" font-weight="600">원자력</text>
-            <rect x="86" y="17" width="180" height="16" rx="3" fill="var(--accent)"/>
-            <text x="273" y="29" fill="var(--ink)" font-size="11" font-weight="700" font-family="JetBrains Mono">184,693 GWh (31.0%)</text>
+          <svg class="svg-chart" viewBox="0 0 420 272" role="img" aria-label="2025년 연간 발전원별 발전량 비중">
+            <text x="8" y="28" fill="var(--ink)" font-size="11.5" font-weight="600">원자력</text>
+            <rect x="86" y="15" width="175" height="16" rx="3" fill="var(--accent)"/>
+            <text x="268" y="27" fill="var(--ink)" font-size="11" font-weight="700" font-family="JetBrains Mono">184,693 GWh (31.0%)</text>
 
-            <text x="8" y="70" fill="var(--ink)" font-size="11.5" font-weight="600">석탄</text>
-            <rect x="86" y="57" width="166" height="16" rx="3" fill="var(--slate-gray)"/>
-            <text x="259" y="69" fill="var(--ink)" font-size="11" font-weight="700" font-family="JetBrains Mono">170,828 GWh (28.7%)</text>
+            <text x="8" y="60" fill="var(--ink)" font-size="11.5" font-weight="600">석탄</text>
+            <rect x="86" y="47" width="157" height="16" rx="3" fill="var(--slate-gray)"/>
+            <text x="250" y="59" fill="var(--ink)" font-size="11" font-weight="700" font-family="JetBrains Mono">165,656 GWh (27.8%)</text>
 
-            <text x="8" y="110" fill="var(--ink)" font-size="11.5" font-weight="600">LNG 복합</text>
-            <rect x="86" y="97" width="115" height="16" rx="3" fill="var(--brass)"/>
-            <text x="208" y="109" fill="var(--ink)" font-size="11" font-weight="700" font-family="JetBrains Mono">117,612 GWh (19.7%)</text>
+            <text x="8" y="92" fill="var(--ink)" font-size="11.5" font-weight="600">LNG</text>
+            <rect x="86" y="79" width="112" height="16" rx="3" fill="var(--brass)"/>
+            <text x="205" y="91" fill="var(--ink)" font-size="11" font-weight="700" font-family="JetBrains Mono">118,668 GWh (19.9%)</text>
 
-            <text x="8" y="150" fill="var(--ink)" font-size="11.5" font-weight="600">신재생</text>
-            <rect x="86" y="137" width="66" height="16" rx="3" fill="var(--teal)"/>
-            <text x="159" y="149" fill="var(--ink)" font-size="11" font-weight="700" font-family="JetBrains Mono">68,118 GWh (11.4%)</text>
+            <text x="8" y="124" fill="var(--ink)" font-size="11.5" font-weight="600">신재생</text>
+            <rect x="86" y="111" width="63" height="16" rx="3" fill="var(--teal)"/>
+            <text x="156" y="123" fill="var(--ink)" font-size="11" font-weight="700" font-family="JetBrains Mono">66,020 GWh (11.1%)</text>
 
-            <text x="8" y="190" fill="var(--ink)" font-size="11.5" font-weight="600">LNG 집단</text>
-            <rect x="86" y="177" width="43" height="16" rx="3" fill="var(--amber)"/>
-            <text x="136" y="189" fill="var(--ink)" font-size="11" font-weight="700" font-family="JetBrains Mono">44,443 GWh (7.5%)</text>
+            <text x="8" y="156" fill="var(--ink)" font-size="11.5" font-weight="600">집단</text>
+            <rect x="86" y="143" width="51" height="16" rx="3" fill="var(--amber)"/>
+            <text x="144" y="155" fill="var(--ink)" font-size="11" font-weight="700" font-family="JetBrains Mono">53,601 GWh (9.0%)</text>
 
-            <text x="8" y="230" fill="var(--ink)" font-size="11.5" font-weight="600">양수·기타</text>
-            <rect x="86" y="217" width="9" height="16" rx="3" fill="var(--ink-muted)" opacity="0.6"/>
-            <text x="102" y="229" fill="var(--ink)" font-size="11" font-weight="700" font-family="JetBrains Mono">8,899 GWh (1.5%)</text>
+            <text x="8" y="188" fill="var(--ink)" font-size="11.5" font-weight="600">양수</text>
+            <rect x="86" y="175" width="4" height="16" rx="3" fill="var(--ink-muted)" opacity="0.6"/>
+            <text x="97" y="187" fill="var(--ink)" font-size="11" font-weight="700" font-family="JetBrains Mono">4,424 GWh (0.7%)</text>
+
+            <text x="8" y="220" fill="var(--ink)" font-size="11.5" font-weight="600">기타</text>
+            <rect x="86" y="207" width="3" height="16" rx="3" fill="var(--ink-muted)" opacity="0.35"/>
+            <text x="96" y="219" fill="var(--ink)" font-size="11" font-weight="700" font-family="JetBrains Mono">2,199 GWh (0.4%)</text>
+
+            <text x="8" y="252" fill="var(--ink)" font-size="11.5" font-weight="600">유류</text>
+            <rect x="86" y="239" width="3" height="16" rx="3" fill="var(--slate-gray)" opacity="0.55"/>
+            <text x="96" y="251" fill="var(--ink)" font-size="11" font-weight="700" font-family="JetBrains Mono">388 GWh (0.1%)</text>
           </svg>
-          <div style="font-size:11px; color:var(--ink-muted); margin-top:4px; line-height:1.6;">* LNG는 한국전력통계 설비별 기준으로 구분: 복합화력 117,612 · 집단에너지 44,443 GWh. 나머지 1,056 GWh는 상용자가발전 중 한전구입분(LNG 합계 163,111 = 117,612 + 44,443 + 1,056). 출처: <a href="https://epsis.kpx.or.kr/epsisnew/selectEkgeGepGesGrid.do?menuId=060102" target="_blank" rel="noopener" style="color:var(--teal);">전력거래소 EPSIS 발전량 에너지원별</a></div>
+          <div style="font-size:11px; color:var(--ink-muted); margin-top:4px; line-height:1.6;">* 한전 원본 분류(집단에너지 별도 분리). 에너지원 기준: 석탄 170,828 · LNG 163,111 · 신재생 68,118 · 원자력 184,693 · 양수 4,424 · 유류 1,138 · 기타 3,337 GWh — 집단 53,601 GWh = LNG 44,443 + 석탄 8,337 + 유류 103 + 기타 718 GWh. LNG·기타에는 상용자가발전 중 한전구입분(1,056 + 1,021 GWh) 포함. 출처: <a href="https://www.kepco.co.kr/home/customer/library/electricity-statistics/kepco-stats/boardList.do" target="_blank" rel="noopener" style="color:var(--teal);">한국전력통계 제95호</a> 1-1</div>
         </div>
       </div>
 
@@ -4640,28 +4657,31 @@ svg.svg-chart {
         <div class="chart-header">
           <div>
             <span class="sector-tag">2025년 연간 확정 실적 기준</span>
-            <h3 class="chart-title">에너지원별 설비이용률 및 하루 평균 발전시간</h3>
+            <h3 class="chart-title">발전원별 설비이용률 및 하루 평균 발전시간</h3>
           </div>
           <span class="chart-unit">연말 설비용량 · 365일 기준</span>
         </div>
         <div class="data-table-wrap" style="margin-top:0;">
           <table class="data-table">
             <thead>
-              <tr><th>에너지원</th><th class="num">설비용량(MW)</th><th class="num">발전량(GWh)</th><th class="num">설비이용률</th><th class="num">하루 평균 발전시간</th></tr>
+              <tr><th>발전원</th><th class="num">설비용량(MW)</th><th class="num">발전량(GWh)</th><th class="num">설비이용률</th><th class="num">하루 평균 발전시간</th></tr>
             </thead>
             <tbody>
               <tr><td><strong>원자력</strong></td><td class="num">26,050</td><td class="num">184,693</td><td class="num"><strong>80.9%</strong></td><td class="num"><strong>19.4시간</strong></td></tr>
-              <tr><td><strong>석탄</strong></td><td class="num">40,767</td><td class="num">170,828</td><td class="num"><strong>47.8%</strong></td><td class="num"><strong>11.5시간</strong></td></tr>
-              <tr><td><strong>LNG 복합</strong></td><td class="num">35,656</td><td class="num">117,612</td><td class="num"><strong>37.7%</strong></td><td class="num"><strong>9.0시간</strong></td></tr>
-              <tr><td><strong>LNG 집단</strong></td><td class="num">9,548</td><td class="num">44,443</td><td class="num"><strong>53.1%</strong></td><td class="num"><strong>12.8시간</strong></td></tr>
-              <tr><td><strong>신재생</strong></td><td class="num">38,747</td><td class="num">68,118</td><td class="num"><strong>20.1%</strong></td><td class="num"><strong>4.8시간</strong></td></tr>
-              <tr class="total-row"><td>전체 평균 (양수·기타 포함)</td><td class="num">156,563</td><td class="num">595,649</td><td class="num">43.4%</td><td class="num">10.4시간</td></tr>
+              <tr><td><strong>석탄</strong></td><td class="num">39,509</td><td class="num">165,656</td><td class="num"><strong>47.9%</strong></td><td class="num"><strong>11.5시간</strong></td></tr>
+              <tr><td><strong>LNG</strong></td><td class="num">35,656</td><td class="num">118,668</td><td class="num"><strong>38.0%</strong></td><td class="num"><strong>9.1시간</strong></td></tr>
+              <tr><td><strong>신재생</strong></td><td class="num">38,747</td><td class="num">66,020</td><td class="num"><strong>19.5%</strong></td><td class="num"><strong>4.7시간</strong></td></tr>
+              <tr><td><strong>집단</strong></td><td class="num">10,959</td><td class="num">53,601</td><td class="num"><strong>55.8%</strong></td><td class="num"><strong>13.4시간</strong></td></tr>
+              <tr><td><strong>양수</strong></td><td class="num">4,700</td><td class="num">4,424</td><td class="num"><strong>10.7%</strong></td><td class="num"><strong>2.6시간</strong></td></tr>
+              <tr><td><strong>유류</strong></td><td class="num">563</td><td class="num">388</td><td class="num"><strong>7.9%</strong></td><td class="num"><strong>1.9시간</strong></td></tr>
+              <tr><td><strong>기타</strong></td><td class="num">379</td><td class="num">2,199</td><td class="num"><strong>66.2%</strong></td><td class="num"><strong>15.9시간</strong></td></tr>
+              <tr class="total-row"><td>전체 평균</td><td class="num">156,563</td><td class="num">595,649</td><td class="num">43.4%</td><td class="num">10.4시간</td></tr>
             </tbody>
           </table>
         </div>
         <div class="policy-note">
-          <strong>구분 참고</strong>
-          설비용량·발전량을 LNG 복합화력(35,656 MW · 117,612 GWh)과 LNG 집단에너지(9,548 MW · 44,443 GWh)로 구분했습니다. 상용자가발전 중 한전구입분 LNG 1,056 GWh를 포함한 LNG 합계는 45,204 MW · 163,111 GWh(이용률 41.2% · 9.9시간)입니다.
+          <strong>구분 기준</strong>
+          2025년 한전 통계 원본의 발전원별 분류(집단에너지 별도 분리)를 그대로 적용했습니다. 신재생은 일반수력·소수력 포함(양수 제외)이며, LNG·기타는 상용자가발전 중 한전구입분을 포함합니다. 설비이용률 = 발전량 ÷ (연말 설비용량 × 8,760시간) 기준입니다.
         </div>
       </div>
     </div>
