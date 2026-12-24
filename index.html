@@ -4633,23 +4633,32 @@ svg.svg-chart {
       <div class="panel-card">
         <div class="chart-header">
           <div>
-            <span class="sector-tag">한국전력통계 제95호 (2026.05.29 발간)</span>
-            <h3 class="chart-title">국내 전력산업 연간 확정 현황 (2025년 기준)</h3>
+            <span class="sector-tag">2025년 연간 확정 실적 기준</span>
+            <h3 class="chart-title">발전원별 설비이용률 및 하루 평균 발전시간</h3>
           </div>
-          <span class="chart-unit">연간 확정 실적</span>
+          <span class="chart-unit">연말 설비용량 · 365일 기준</span>
         </div>
-
-        <div class="grid-2" style="margin-bottom:14px;">
-          <div class="metric-box" style="background:var(--surface-alt);">
-            <div class="metric-label">총 발전설비 용량</div>
-            <div class="metric-val" style="font-size:17px;">156,563 MW</div>
-            <div class="chart-unit">156.6 GW · 전년비 +2.3%</div>
-          </div>
-          <div class="metric-box" style="background:var(--surface-alt);">
-            <div class="metric-label">연간 발전량</div>
-            <div class="metric-val" style="font-size:17px;">595.6 TWh</div>
-            <div class="chart-unit">595,649 GWh</div>
-          </div>
+        <div class="data-table-wrap" style="margin-top:0;">
+          <table class="data-table">
+            <thead>
+              <tr><th>발전원</th><th class="num">설비용량(MW)</th><th class="num">발전량(GWh)</th><th class="num">설비이용률</th><th class="num">하루 평균 발전시간</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>석탄</strong></td><td class="num">39,509</td><td class="num">165,656</td><td class="num"><strong>47.9%</strong></td><td class="num"><strong>11.5시간</strong></td></tr>
+              <tr><td><strong>신재생</strong></td><td class="num">38,747</td><td class="num">66,020</td><td class="num"><strong>19.5%</strong></td><td class="num"><strong>4.7시간</strong></td></tr>
+              <tr><td><strong>LNG</strong></td><td class="num">35,656</td><td class="num">118,668</td><td class="num"><strong>38.0%</strong></td><td class="num"><strong>9.1시간</strong></td></tr>
+              <tr><td><strong>원자력</strong></td><td class="num">26,050</td><td class="num">184,693</td><td class="num"><strong>80.9%</strong></td><td class="num"><strong>19.4시간</strong></td></tr>
+              <tr><td><strong>집단</strong></td><td class="num">10,959</td><td class="num">53,601</td><td class="num"><strong>55.8%</strong></td><td class="num"><strong>13.4시간</strong></td></tr>
+              <tr><td><strong>양수</strong></td><td class="num">4,700</td><td class="num">4,424</td><td class="num"><strong>10.7%</strong></td><td class="num"><strong>2.6시간</strong></td></tr>
+              <tr><td><strong>유류</strong></td><td class="num">563</td><td class="num">388</td><td class="num"><strong>7.9%</strong></td><td class="num"><strong>1.9시간</strong></td></tr>
+              <tr><td><strong>기타</strong></td><td class="num">379</td><td class="num">2,199</td><td class="num"><strong>66.2%</strong></td><td class="num"><strong>15.9시간</strong></td></tr>
+              <tr class="total-row"><td>전체 평균</td><td class="num">156,563</td><td class="num">595,649</td><td class="num">43.4%</td><td class="num">10.4시간</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="policy-note">
+          <strong>구분 기준</strong>
+          2025년 한전 통계 원본의 발전원별 분류(집단에너지 별도 분리)를 그대로 적용했습니다. 신재생은 일반수력·소수력 포함(양수 제외)이며, LNG·기타는 상용자가발전 중 한전구입분을 포함합니다. 설비이용률 = 발전량 ÷ (연말 설비용량 × 8,760시간) 기준입니다.
         </div>
       </div>
 
@@ -4734,38 +4743,6 @@ svg.svg-chart {
             <text x="96" y="251" fill="var(--ink)" font-size="11" font-weight="700" font-family="JetBrains Mono">388 GWh (0.1%)</text>
           </svg>
           <div style="font-size:11px; color:var(--ink-muted); margin-top:4px; line-height:1.6;">* 한전 원본 분류(집단에너지 별도 분리). 에너지원 기준: 석탄 170,828 · LNG 163,111 · 신재생 68,118 · 원자력 184,693 · 양수 4,424 · 유류 1,138 · 기타 3,337 GWh — 집단 53,601 GWh = LNG 44,443 + 석탄 8,337 + 유류 103 + 기타 718 GWh. LNG·기타에는 상용자가발전 중 한전구입분(1,056 + 1,021 GWh) 포함. 출처: <a href="https://www.kepco.co.kr/home/customer/library/electricity-statistics/kepco-stats/boardList.do" target="_blank" rel="noopener" style="color:var(--teal);">한국전력통계 제95호</a> 1-1</div>
-        </div>
-      </div>
-
-      <div class="panel-card">
-        <div class="chart-header">
-          <div>
-            <span class="sector-tag">2025년 연간 확정 실적 기준</span>
-            <h3 class="chart-title">발전원별 설비이용률 및 하루 평균 발전시간</h3>
-          </div>
-          <span class="chart-unit">연말 설비용량 · 365일 기준</span>
-        </div>
-        <div class="data-table-wrap" style="margin-top:0;">
-          <table class="data-table">
-            <thead>
-              <tr><th>발전원</th><th class="num">설비용량(MW)</th><th class="num">발전량(GWh)</th><th class="num">설비이용률</th><th class="num">하루 평균 발전시간</th></tr>
-            </thead>
-            <tbody>
-              <tr><td><strong>원자력</strong></td><td class="num">26,050</td><td class="num">184,693</td><td class="num"><strong>80.9%</strong></td><td class="num"><strong>19.4시간</strong></td></tr>
-              <tr><td><strong>석탄</strong></td><td class="num">39,509</td><td class="num">165,656</td><td class="num"><strong>47.9%</strong></td><td class="num"><strong>11.5시간</strong></td></tr>
-              <tr><td><strong>LNG</strong></td><td class="num">35,656</td><td class="num">118,668</td><td class="num"><strong>38.0%</strong></td><td class="num"><strong>9.1시간</strong></td></tr>
-              <tr><td><strong>신재생</strong></td><td class="num">38,747</td><td class="num">66,020</td><td class="num"><strong>19.5%</strong></td><td class="num"><strong>4.7시간</strong></td></tr>
-              <tr><td><strong>집단</strong></td><td class="num">10,959</td><td class="num">53,601</td><td class="num"><strong>55.8%</strong></td><td class="num"><strong>13.4시간</strong></td></tr>
-              <tr><td><strong>양수</strong></td><td class="num">4,700</td><td class="num">4,424</td><td class="num"><strong>10.7%</strong></td><td class="num"><strong>2.6시간</strong></td></tr>
-              <tr><td><strong>유류</strong></td><td class="num">563</td><td class="num">388</td><td class="num"><strong>7.9%</strong></td><td class="num"><strong>1.9시간</strong></td></tr>
-              <tr><td><strong>기타</strong></td><td class="num">379</td><td class="num">2,199</td><td class="num"><strong>66.2%</strong></td><td class="num"><strong>15.9시간</strong></td></tr>
-              <tr class="total-row"><td>전체 평균</td><td class="num">156,563</td><td class="num">595,649</td><td class="num">43.4%</td><td class="num">10.4시간</td></tr>
-            </tbody>
-          </table>
-        </div>
-        <div class="policy-note">
-          <strong>구분 기준</strong>
-          2025년 한전 통계 원본의 발전원별 분류(집단에너지 별도 분리)를 그대로 적용했습니다. 신재생은 일반수력·소수력 포함(양수 제외)이며, LNG·기타는 상용자가발전 중 한전구입분을 포함합니다. 설비이용률 = 발전량 ÷ (연말 설비용량 × 8,760시간) 기준입니다.
         </div>
       </div>
     </div>
