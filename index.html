@@ -4764,25 +4764,71 @@ svg.svg-chart {
       <div id="nuclear-plant-detail" style="scroll-margin-top:132px;"></div>
     </div>
 
-    <!-- SUBTAB: LNG 복합화력 (2025년 발전설비현황 기준) -->
+    <!-- SUBTAB: LNG 복합화력 (한전 2025년 12월 전력통계월보 · 전력거래소 2025년도 발전설비현황) -->
     <div id="p25-lngcc" class="p25-sub-panel" style="display:none;">
-      <div class="panel-card">
+      <div class="panel-card" style="margin-bottom:14px;">
         <div class="chart-header">
           <div>
-            <span class="sector-tag">전력거래소 2025년도 발전설비현황 ('25.12.31 기준)</span>
-            <h3 class="chart-title">국내 LNG 복합화력 발전소 현황 및 위치</h3>
+            <span class="sector-tag">한국전력 2025년 12월 전력통계월보(제566호) ('25.12.31 기준)</span>
+            <h3 class="chart-title">국내 LNG 복합화력 현황 및 위치</h3>
           </div>
-          <span class="chart-unit">32개소 · 199대 · 35,656 MW</span>
+          <span class="chart-unit">31개소 · 199대 · 35,656 MW</span>
         </div>
+        <div class="data-table-wrap" style="margin-top:0;">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>구분</th>
+                <th class="num">개소</th>
+                <th class="num">대수</th>
+                <th class="num">용량</th>
+                <th class="num">비중</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>발전자회사</td>
+                <td class="num">16개소</td>
+                <td class="num">114대</td>
+                <td class="num">16,134 MW</td>
+                <td class="num">45.2%</td>
+              </tr>
+              <tr>
+                <td>민간 IPP</td>
+                <td class="num">15개소</td>
+                <td class="num">85대</td>
+                <td class="num">19,522 MW</td>
+                <td class="num">54.8%</td>
+              </tr>
+              <tr class="total-row">
+                <td>전체 LNG 복합화력</td>
+                <td class="num">31개소</td>
+                <td class="num">199대</td>
+                <td class="num">35,656 MW</td>
+                <td class="num">100%</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="policy-note" style="margin-top:8px;">
+          <strong>비고</strong>
+          한전 월보 분류상 복합(유류)인 대산복합(465.8 MW · 5대)은 제외하고, 부산정관에너지(45.8 MW · 2대)는 LNG 집단에너지에 포함됩니다. 전력거래소 「2025년도 발전설비현황」은 부산정관에너지를 복합화력에 포함하는 반면 대산복합은 경유로 별도 집계합니다. 민간 IPP 15개소에는 한국남부발전 100% 자회사인 영남파워(442.8 MW)가 포함됩니다.
+        </div>
+      </div>
 
-        <div class="legend legend-center">
-          <span class="legend-item"><span class="legend-swatch swatch-circle" style="background:var(--accent);"></span>발전자회사 (16개소)</span>
-          <span class="legend-item"><span class="legend-swatch swatch-circle" style="background:var(--brass);"></span>민간 IPP (16개소)</span>
-        </div>
-        <div class="grid-2" style="align-items:start;">
+      <div class="panel-card" style="margin-bottom:14px;">
+        <div class="chart-header">
           <div>
-            <div class="chart-title" style="font-size:14px; margin:0 0 6px;">전국 17개소 · 19,129 MW</div>
-<svg id="svg-lngcc-map" class="svg-chart" viewBox="0 0 332 420" role="img" aria-label="대한민국 LNG 복합화력 17개소 위치 지도(수도권은 확대 지도)">
+            <span class="sector-tag">한국전력 2025년 12월 전력통계월보 · 대수는 전력거래소 2025년도 발전설비현황</span>
+            <h3 class="chart-title">LNG 복합화력 31개소 위치</h3>
+          </div>
+          <span class="chart-unit">발전자회사 16개소 · 민간 IPP 15개소</span>
+        </div>
+        <div class="legend legend-center">
+          <span class="legend-item"><span class="legend-swatch swatch-circle" style="background:var(--accent);"></span>발전자회사</span>
+          <span class="legend-item"><span class="legend-swatch swatch-circle" style="background:var(--brass);"></span>민간 IPP</span>
+        </div>
+        <svg id="svg-lngcc-map" class="svg-chart" viewBox="0 0 332 420" role="img" aria-label="대한민국 LNG 복합화력 15개소 위치 지도(수도권은 확대 지도)">
   <rect x="0" y="0" width="332" height="420" rx="12" fill="var(--surface-alt)"/>
   <rect x="6" y="6" width="314" height="408" rx="10" fill="var(--surface-alt)" stroke="var(--line)" stroke-width="1"/>
   <path class="kmap-prov" data-sido="37" d="M283.3,142.4L283.5,144.6L286.5,150.7L285.9,151.4L286.4,153.4L285.8,156.6L284.3,157.2L282.9,160.4L282.9,162.9L284.4,165.1L284.6,167.8L285.1,168.1L284.0,169.9L284.2,173.6L281.6,178.3L280.9,182.7L281.5,187.5L280.8,188.8L281.9,189.9L282.1,193.0L284.4,194.5L283.9,194.5L284.4,195.5L283.9,195.3L283.2,197.1L281.4,197.8L281.3,198.8L280.8,198.7L281.5,200.1L282.9,199.6L282.3,199.4L284.0,200.0L282.7,200.0L282.0,200.8L282.6,201.4L283.6,200.5L283.0,201.7L283.5,201.3L283.5,202.0L285.0,202.5L287.8,200.3L290.7,196.2L291.5,196.8L292.2,198.9L292.2,200.9L291.3,202.7L290.5,202.8L290.2,205.1L288.7,206.7L289.5,208.6L288.7,210.4L289.5,210.8L288.2,213.6L288.3,214.9L287.2,216.1L286.7,221.5L285.0,225.3L279.7,223.4L278.4,224.8L277.1,224.9L276.7,225.8L274.4,224.7L274.5,222.0L271.9,220.6L271.3,221.0L270.4,220.4L269.3,221.0L268.4,220.4L268.0,221.2L264.8,222.5L264.3,224.6L265.0,225.8L263.2,225.3L262.6,226.5L261.8,226.3L259.9,228.1L256.0,226.0L254.8,226.7L254.0,226.4L252.2,229.4L251.6,228.9L250.0,229.4L249.0,230.9L245.7,229.9L244.6,230.2L243.7,229.0L242.0,228.8L239.3,230.0L238.2,229.6L235.6,227.1L235.1,221.2L237.9,219.4L238.4,219.9L239.7,219.4L240.1,221.8L243.5,220.6L244.2,218.3L243.5,216.0L245.4,214.9L244.9,213.6L245.8,212.9L245.6,211.5L246.5,211.9L247.6,210.9L247.6,208.2L246.4,206.7L246.9,203.8L245.9,201.8L244.2,200.9L240.0,201.6L239.2,202.9L236.7,203.8L236.5,204.6L235.1,203.3L235.5,206.3L233.7,209.5L233.1,208.8L231.9,208.7L232.3,206.4L231.1,205.8L228.1,208.7L227.3,211.8L230.9,212.2L232.7,214.0L232.0,214.9L229.3,214.7L227.3,218.0L229.9,220.3L229.9,221.7L228.8,222.3L225.6,221.7L226.1,223.6L228.2,225.6L227.6,227.5L226.3,227.8L225.6,225.7L223.1,225.0L220.7,225.8L219.7,225.0L219.0,226.1L217.4,225.8L216.6,224.8L215.3,225.1L215.4,223.8L217.6,223.1L217.5,220.7L216.8,218.6L215.5,217.8L215.2,216.4L213.5,216.0L213.2,213.8L210.3,212.6L209.3,213.3L208.2,213.0L207.2,213.4L205.6,211.4L205.1,211.9L203.9,211.2L202.5,211.6L202.9,211.1L202.2,209.1L200.8,209.5L200.2,208.7L200.2,206.7L201.8,205.4L200.8,202.9L199.8,202.2L199.9,200.5L202.1,198.4L203.1,198.6L204.4,197.3L204.8,194.1L205.9,193.4L206.4,191.6L205.4,188.8L207.1,188.0L208.6,189.0L209.7,188.6L208.2,186.0L209.1,184.9L208.0,184.1L207.0,183.8L204.4,185.1L201.6,182.9L201.4,181.9L200.2,183.7L198.5,183.6L198.0,181.3L200.7,178.0L199.8,175.9L199.1,175.8L200.2,173.8L199.7,173.7L199.9,169.4L201.5,168.1L201.3,166.7L199.9,166.1L199.0,164.1L197.1,163.9L195.5,162.2L196.9,161.0L198.9,161.0L198.3,159.7L199.1,159.6L200.0,158.1L200.6,160.0L201.5,160.2L202.5,161.7L203.3,158.8L202.7,157.3L199.8,156.4L200.8,155.6L202.7,155.9L203.0,154.8L203.8,154.7L204.4,152.8L205.8,154.1L206.7,154.1L207.4,153.2L209.2,154.7L210.4,154.7L210.2,153.8L208.3,152.1L209.8,147.5L211.6,148.8L212.5,147.1L214.2,146.4L214.8,147.1L218.2,147.8L218.0,145.5L219.4,145.6L219.6,143.8L221.8,144.8L223.7,147.5L225.7,147.7L226.2,148.4L227.3,147.7L229.3,147.8L230.8,145.4L230.8,144.3L229.5,143.5L230.6,141.0L230.4,140.1L234.0,137.2L234.4,136.1L236.6,135.3L237.4,134.2L237.3,133.0L239.4,132.3L239.5,131.7L240.8,132.5L241.9,130.9L244.4,132.5L246.3,132.5L247.3,133.4L247.8,132.7L247.5,130.6L247.9,131.0L248.7,129.1L250.2,130.2L251.4,130.0L252.3,131.8L253.7,132.3L254.1,131.7L255.0,132.3L256.5,129.1L257.7,129.0L258.4,130.1L260.0,129.6L263.7,130.9L264.4,129.3L265.8,128.5L269.6,130.6L270.7,132.4L273.5,132.6L272.8,130.3L275.0,128.4L275.3,127.5L276.6,127.6L278.2,125.7L280.3,125.5L281.2,128.6L283.9,131.3L283.1,131.7L282.8,133.4Z"/>
@@ -4816,10 +4862,18 @@ svg.svg-chart {
   <text x="204.1" y="68.5" text-anchor="start" fill="var(--brass)" font-size="8.5" font-weight="700" paint-order="stroke" stroke="var(--surface-alt)" stroke-width="2.4">수도권 확대</text>
   <g id="lngcc-pins-national"></g>
 </svg>
-          </div>
+
+        <div class="chart-header" style="margin-top:16px;">
           <div>
-            <div class="chart-title" style="font-size:14px; margin:0 0 6px;">수도권 확대 15개소 · 16,527 MW</div>
-<svg id="svg-lngcc-metro-map" class="svg-chart" viewBox="0 0 600 660" role="img" aria-label="수도권 LNG 복합화력 15개소 확대 지도">
+            <h3 class="chart-title" style="font-size:15px;">수도권 16개소 위치</h3>
+          </div>
+          <span class="chart-unit">서울·인천·경기 · 20,813 MW</span>
+        </div>
+        <div class="legend legend-center">
+          <span class="legend-item"><span class="legend-swatch swatch-circle" style="background:var(--accent);"></span>발전자회사</span>
+          <span class="legend-item"><span class="legend-swatch swatch-circle" style="background:var(--brass);"></span>민간 IPP</span>
+        </div>
+        <svg id="svg-lngcc-metro-map" class="svg-chart" viewBox="0 0 600 660" role="img" aria-label="수도권 LNG 복합화력 16개소 확대 지도">
   <rect x="0" y="0" width="600" height="660" rx="10" fill="var(--surface-alt)"/>
   <path class="metro-sg metro-neighbor" d="M602.0,183.7L597.8,184.5L596.3,186.4L596.9,189.6L594.9,191.8L594.5,195.0L593.7,195.4L586.1,195.9L581.8,193.9L580.3,192.2L577.7,192.2L576.6,191.3L573.7,194.5L573.5,196.9L575.3,198.7L574.8,199.2L577.9,201.0L578.6,202.8L577.7,205.0L578.4,208.2L577.6,212.9L582.1,216.5L584.3,216.8L585.5,220.9L588.9,225.3L588.5,228.7L583.3,232.6L584.9,233.8L584.8,235.1L581.6,236.8L580.6,238.5L578.9,239.0L575.8,236.1L573.6,235.6L571.0,236.5L570.9,238.2L569.2,238.6L568.6,240.7L566.7,241.7L564.1,240.9L564.1,239.9L562.0,238.3L558.2,240.4L553.9,241.1L552.2,242.9L550.9,242.0L550.1,239.3L547.9,238.7L542.7,242.7L540.0,242.6L536.2,245.4L535.1,248.0L532.7,249.0L532.7,250.1L527.8,250.2L524.9,252.4L526.6,256.8L524.3,259.8L522.5,259.0L521.6,259.6L517.3,257.6L515.2,257.8L514.6,258.4L515.0,264.0L514.1,266.6L512.5,267.2L511.6,266.6L511.1,260.1L510.0,258.3L508.1,258.6L505.6,260.0L504.6,261.6L504.5,266.2L500.8,268.7L499.0,268.2L499.6,257.3L498.6,255.8L494.7,256.2L493.1,251.7L494.1,248.6L492.2,246.1L486.6,242.8L484.4,242.8L483.2,245.0L479.4,244.5L477.8,246.7L474.4,248.8L472.2,247.6L470.6,245.6L468.8,245.6L464.2,250.5L462.4,248.2L462.5,243.4L466.0,239.3L475.2,232.7L476.2,230.3L474.7,225.3L468.0,217.1L467.4,215.5L473.4,207.3L472.5,204.0L469.2,201.7L469.2,197.1L470.6,194.0L473.2,191.7L477.9,190.9L478.0,188.4L481.1,186.4L482.8,186.4L484.1,185.1L484.8,181.6L488.1,178.4L490.8,177.4L497.3,178.3L499.4,174.1L498.8,171.3L502.3,163.8L500.5,157.0L500.5,155.6L502.1,153.7L501.9,152.5L500.5,148.1L497.5,146.3L496.8,144.7L497.0,141.5L491.0,138.6L488.1,138.6L485.7,137.4L481.0,137.8L477.0,136.3L475.9,135.0L475.9,132.8L477.0,130.9L474.3,120.8L476.1,112.2L483.0,111.0L484.2,106.5L488.4,102.9L486.7,99.6L486.8,97.9L488.7,95.7L486.7,91.9L484.0,90.8L483.2,88.4L483.8,82.9L487.3,82.4L490.9,84.5L495.0,84.7L495.5,86.0L498.9,88.4L498.1,93.2L500.7,95.2L502.6,95.0L505.2,97.8L508.4,98.2L511.0,97.4L512.9,95.3L514.4,95.8L515.4,98.4L513.8,100.7L513.6,105.4L515.4,110.0L516.2,110.1L516.4,108.6L523.0,104.8L527.7,105.4L532.4,103.6L535.8,106.3L537.2,110.1L541.6,109.6L544.2,104.8L546.1,103.6L548.6,103.9L549.5,103.1L550.6,104.9L553.5,105.2L554.4,107.4L557.6,108.2L559.6,112.6L559.1,114.9L561.0,114.8L564.3,123.6L573.4,119.4L575.9,119.3L578.4,120.7L579.6,117.2L583.0,114.7L585.8,114.5L589.6,112.5L588.2,109.0L588.7,108.0L587.0,107.0L586.4,104.5L588.6,97.2L590.0,98.3L592.9,98.2L597.2,99.5L602.0,98.0Z"/>
   <path class="metro-sg metro-neighbor" d="M602.0,504.5L599.9,503.0L594.7,501.5L591.1,503.0L590.8,505.6L588.8,505.1L588.6,503.5L587.5,503.5L586.9,505.8L585.6,506.7L577.8,507.0L574.9,509.3L571.1,509.3L569.2,510.6L566.0,510.1L564.8,511.0L556.1,503.9L552.6,498.5L548.3,480.1L550.1,476.9L549.3,467.1L550.5,463.3L553.2,458.7L554.3,452.1L550.3,441.9L550.7,440.6L552.1,440.8L554.9,438.7L556.9,438.4L557.1,435.6L553.7,425.5L555.1,424.1L553.3,418.6L554.4,415.8L554.0,409.2L554.8,408.0L561.0,407.5L559.8,403.8L560.1,401.8L562.8,399.3L562.2,397.7L566.8,382.8L570.0,381.1L568.8,376.6L572.4,375.4L573.4,373.6L575.8,373.0L581.1,378.7L583.1,378.8L587.1,390.0L585.8,393.8L587.1,396.2L589.1,394.8L593.2,394.4L594.2,386.2L591.8,382.7L592.4,372.8L595.6,369.2L596.5,363.7L599.2,362.2L599.1,363.3L600.8,364.1L602.0,363.3Z"/>
@@ -4911,130 +4965,14 @@ svg.svg-chart {
   <path class="metro-sg metro-gyeonggi" d="M554.0,409.2L554.4,415.8L553.3,418.6L555.1,424.1L553.7,425.5L557.1,435.6L556.9,438.4L554.9,438.7L552.1,440.8L550.7,440.6L550.3,441.9L554.3,452.1L553.2,458.7L550.5,463.3L549.3,467.1L550.1,476.9L549.2,478.7L548.3,478.5L545.1,481.6L541.9,493.2L540.6,493.6L538.5,492.8L534.8,498.8L533.9,504.5L530.6,507.5L530.7,512.4L527.6,514.8L521.6,514.4L519.7,512.9L517.9,512.6L513.1,507.5L506.4,505.6L508.1,502.6L507.2,501.1L505.8,500.7L503.2,502.5L501.6,501.7L500.8,497.4L495.9,492.9L494.6,489.9L491.6,491.2L487.5,490.2L486.1,492.3L487.8,496.6L485.5,498.8L484.1,496.2L481.7,494.2L480.8,495.5L476.8,497.1L474.1,496.4L473.2,497.3L470.0,497.6L467.8,493.7L466.1,493.3L467.2,490.5L471.2,485.3L469.2,467.1L472.9,464.7L473.4,461.5L471.7,459.1L470.4,451.5L472.7,444.6L475.3,442.2L476.7,439.1L476.5,434.7L470.5,432.3L469.0,429.0L470.0,427.1L469.3,426.1L467.6,426.3L464.9,421.9L460.5,422.3L458.6,420.7L456.1,420.3L455.4,418.2L449.2,411.6L441.3,415.8L439.1,413.2L440.2,411.5L439.4,405.1L439.8,400.7L439.0,399.9L431.0,400.2L429.0,397.1L427.3,390.8L423.0,387.0L426.3,380.5L429.1,379.6L431.9,376.2L436.5,378.5L441.2,379.4L443.8,381.3L447.4,381.8L450.4,384.0L452.4,383.4L453.9,380.3L455.4,379.0L458.8,379.5L462.4,375.8L469.0,379.3L471.3,382.4L473.2,388.9L475.6,389.7L478.0,389.0L480.3,386.6L485.9,388.9L490.0,386.5L490.5,387.9L491.9,386.3L491.5,384.6L492.9,384.1L493.9,385.0L496.2,384.5L502.5,387.9L503.7,389.8L505.6,388.3L508.9,388.1L512.8,392.0L515.1,390.6L517.2,386.5L521.0,388.6L526.4,387.7L528.0,388.8L526.6,395.0L535.6,389.7L537.5,392.0L537.8,394.2L533.7,398.3L533.5,403.0L532.4,403.6L533.1,406.5L534.9,407.7L538.3,407.8L541.7,406.8L543.2,405.0L548.9,408.4L551.3,408.1Z"/>
   <path class="metro-sg metro-gyeonggi" d="M474.3,120.8L477.0,130.9L475.9,132.8L476.3,135.7L481.0,137.8L485.7,137.4L488.1,138.6L491.0,138.6L497.0,141.5L496.8,144.7L497.5,146.3L500.5,148.1L501.9,152.5L502.1,153.7L500.5,155.6L500.5,157.0L502.3,163.8L498.8,171.3L499.4,174.1L497.3,178.3L490.8,177.4L488.1,178.4L484.8,181.6L484.1,185.1L482.8,186.4L481.1,186.4L478.0,188.4L477.9,190.9L473.2,191.7L470.6,194.0L469.2,197.1L469.2,201.7L472.5,204.0L473.4,207.3L467.4,215.5L468.0,217.1L474.7,225.3L476.2,230.3L475.2,232.7L472.2,235.5L464.0,241.0L462.5,243.4L462.1,246.6L464.2,250.5L468.8,245.6L470.6,245.6L472.2,247.6L474.4,248.8L477.8,246.7L479.4,244.5L481.6,244.6L482.3,248.5L480.9,251.3L481.0,254.3L478.3,262.9L477.7,271.9L479.0,275.1L476.5,277.2L475.8,279.6L472.8,280.1L472.7,281.7L473.6,284.3L477.0,286.1L477.5,288.1L481.4,290.2L481.5,292.7L485.4,297.0L485.3,298.8L482.6,301.1L482.7,303.4L481.4,305.6L482.2,308.7L481.6,310.7L479.2,309.2L474.0,310.1L467.9,309.3L463.9,313.8L462.7,313.7L458.8,316.3L455.7,314.6L450.1,313.4L449.2,312.3L448.9,306.6L450.2,299.5L449.6,293.8L448.5,291.8L446.3,291.7L444.8,289.8L443.3,284.3L441.3,284.4L438.3,283.1L438.6,281.9L436.3,278.7L438.7,276.0L438.1,274.9L433.9,270.9L432.8,273.3L426.3,276.0L423.0,279.8L416.4,279.6L413.3,281.5L414.8,278.0L416.8,268.0L415.5,269.0L414.7,268.3L414.3,265.8L411.9,263.8L411.4,262.6L413.5,261.2L408.7,260.1L408.7,258.0L407.1,254.9L407.5,246.9L403.0,244.3L402.7,240.2L400.5,238.1L399.2,234.8L399.7,233.6L393.3,226.2L391.5,226.7L385.4,223.4L377.8,224.0L375.4,221.3L377.7,216.7L376.8,214.9L379.6,210.0L379.9,204.7L378.2,198.5L379.8,192.9L382.4,190.3L380.3,187.4L383.0,180.6L384.6,178.0L386.0,180.8L389.2,180.8L392.0,182.1L394.6,179.5L395.7,179.6L396.5,176.6L395.7,176.3L395.6,172.3L397.7,169.3L397.0,165.5L398.1,162.3L397.1,161.3L398.3,159.1L397.8,156.7L398.4,154.9L401.3,156.0L403.8,154.5L406.0,157.0L407.9,156.9L418.1,146.9L418.3,145.2L415.2,142.3L416.2,140.5L415.2,138.5L418.2,132.2L418.2,129.1L419.2,128.3L420.0,128.8L422.1,126.6L425.6,125.4L426.9,122.8L428.3,122.0L430.8,113.1L432.9,110.6L433.5,108.6L432.6,105.8L436.4,103.7L440.4,97.7L442.6,99.1L442.2,103.7L444.1,108.9L444.5,113.3L449.6,118.1L458.9,119.3L459.2,120.4L461.3,122.0L463.1,120.4L464.4,120.9L471.2,119.9Z"/>
   <path class="metro-sg metro-gyeonggi" d="M413.3,281.5L416.4,279.6L423.0,279.8L426.3,276.0L432.8,273.3L433.9,270.9L438.7,276.0L436.3,278.7L438.6,281.9L438.3,283.1L441.3,284.4L443.3,284.3L444.8,289.8L446.3,291.7L448.5,291.8L449.2,292.7L450.2,299.5L448.9,306.6L449.2,312.3L450.1,313.4L455.7,314.6L458.8,316.3L462.7,313.7L463.9,313.8L467.9,309.3L474.0,310.1L479.2,309.2L481.6,310.7L482.2,308.7L481.4,305.6L482.7,303.4L482.6,301.1L484.9,299.5L485.4,297.0L481.5,292.7L481.7,289.6L483.3,288.1L485.8,288.6L489.1,287.9L490.1,286.9L490.6,283.9L494.7,282.4L496.9,279.7L499.4,280.4L500.8,282.2L502.7,282.2L504.1,284.0L506.1,283.8L510.4,288.3L513.2,288.3L514.1,291.9L515.5,293.0L518.5,292.1L519.5,292.7L520.6,295.3L529.4,302.5L531.0,302.8L532.7,304.9L531.4,306.9L532.2,307.7L535.5,309.3L540.7,307.4L548.6,308.7L552.0,306.8L553.4,309.1L554.6,308.8L556.5,311.0L563.0,313.1L564.2,312.8L566.5,309.9L570.1,312.7L570.3,314.5L572.1,315.2L574.1,319.6L582.9,321.7L583.2,322.8L586.0,324.9L583.8,331.0L580.8,330.8L579.1,331.8L572.2,331.3L570.8,332.8L570.9,334.5L567.3,335.7L567.1,337.7L562.7,343.1L561.7,342.7L559.5,345.6L556.1,347.4L554.1,347.2L554.1,351.9L559.4,352.4L559.9,353.9L561.4,353.8L562.0,356.8L564.8,360.1L568.5,361.2L569.0,362.3L567.2,365.5L568.4,370.6L568.0,374.8L570.0,381.1L566.8,382.8L562.2,397.7L562.8,399.3L560.1,401.8L559.8,403.8L561.0,407.5L554.8,408.0L554.0,409.2L552.9,409.2L551.3,408.1L548.9,408.4L543.2,405.0L541.7,406.8L538.3,407.8L534.9,407.7L532.8,406.0L532.4,403.6L533.5,403.0L534.2,397.3L537.8,394.2L537.5,392.0L535.6,389.7L534.5,389.7L526.6,395.0L528.0,388.8L526.4,387.7L521.0,388.6L517.2,386.5L515.1,390.6L512.8,392.0L508.9,388.1L505.6,388.3L503.7,389.8L502.5,387.9L496.2,384.5L493.9,385.0L492.1,384.1L491.5,384.6L491.9,386.3L490.5,387.9L490.0,386.5L485.9,388.9L480.3,386.6L478.0,389.0L475.6,389.7L473.2,388.9L471.3,382.4L469.0,379.3L462.4,375.8L458.8,379.5L455.4,379.0L453.9,380.3L452.4,383.4L450.4,384.0L447.4,381.8L443.8,381.3L441.2,379.4L436.5,378.5L431.9,376.2L429.1,379.6L426.3,380.5L424.1,384.3L423.3,384.3L418.0,378.4L417.1,374.3L413.7,373.8L413.7,370.6L412.5,368.3L418.4,366.9L419.6,359.7L416.6,353.5L418.4,349.5L410.6,334.7L405.4,332.3L396.7,332.5L393.5,335.3L390.6,336.4L390.8,339.3L389.9,339.8L389.6,338.7L391.2,330.2L396.6,321.0L402.6,306.4L404.1,296.5L405.6,292.0L408.5,287.5L411.8,284.7Z"/>
-  <text class="metro-label" x="488.6" y="340.5" text-anchor="middle" dominant-baseline="central" font-size="11.5">양평</text>
-  <text class="metro-label" x="441.8" y="203.6" text-anchor="middle" dominant-baseline="central" font-size="11.5">가평</text>
-  <text class="metro-label" x="369.5" y="134.7" text-anchor="middle" dominant-baseline="central" font-size="11.5">포천</text>
-  <text class="metro-label" x="228.2" y="501.7" text-anchor="middle" dominant-baseline="central" font-size="11.5">화성</text>
-  <text class="metro-label" x="208.8" y="184.0" text-anchor="middle" dominant-baseline="central" font-size="11.5">파주</text>
-  <text class="metro-label" x="501.8" y="438.6" text-anchor="middle" dominant-baseline="central" font-size="11.5">여주</text>
-  <text class="metro-label" x="388.4" y="560.4" text-anchor="middle" dominant-baseline="central" font-size="11.5">안성</text>
-  <text class="metro-label" x="370.4" y="483.7" text-anchor="middle" dominant-baseline="central" font-size="11.5">용인</text>
-  <text class="metro-label" x="367.0" y="274.7" text-anchor="middle" dominant-baseline="central" font-size="11.5">남양주</text>
-  <text class="metro-label" x="453.0" y="480.8" text-anchor="middle" dominant-baseline="central" font-size="11.5">이천</text>
-  <text class="metro-label" x="273.5" y="585.4" text-anchor="middle" dominant-baseline="central" font-size="11.5">평택</text>
-  <text class="metro-label" x="387.8" y="392.8" text-anchor="middle" dominant-baseline="central" font-size="11.5">광주</text>
-  <text class="metro-label" x="279.2" y="208.2" text-anchor="middle" dominant-baseline="central" font-size="11.5">양주</text>
-  <text class="metro-label-incheon" x="77.3" y="255.2" text-anchor="middle" dominant-baseline="central" font-size="13.0">인천광역시</text>
-  <text class="metro-label" x="143.4" y="266.0" text-anchor="middle" dominant-baseline="central" font-size="11.5">김포</text>
-  <text class="metro-label" x="234.8" y="277.8" text-anchor="middle" dominant-baseline="central" font-size="11.5">고양</text>
-  <text class="metro-label" x="200.3" y="400.5" text-anchor="middle" dominant-baseline="central" font-size="11.5">시흥</text>
-  <text class="metro-label" x="353.3" y="338.3" text-anchor="middle" dominant-baseline="central" font-size="11.5">하남</text>
-  <text class="metro-label" x="303.5" y="241.1" text-anchor="middle" dominant-baseline="central" font-size="11.5">의정부</text>
-  <text class="metro-label" x="306.7" y="397.1" text-anchor="middle" dominant-baseline="central" font-size="11.5">성남</text>
-  <text class="metro-label" x="231.8" y="432.6" text-anchor="middle" dominant-baseline="central" font-size="11.5">안산</text>
-  <text class="metro-label" x="274.9" y="411.4" text-anchor="middle" dominant-baseline="central" font-size="11.5">의왕</text>
-  <text class="metro-label" x="202.2" y="346.8" text-anchor="middle" dominant-baseline="central" font-size="11.5">부천</text>
-  <text class="metro-label-seoul" x="290.1" y="360.8" text-anchor="middle" dominant-baseline="central" font-size="14.0">서울특별시</text>
-  <text class="metro-label" x="271.4" y="457.7" text-anchor="middle" dominant-baseline="central" font-size="11.5">수원</text>
-  <text class="metro-label" x="297.3" y="502.0" text-anchor="middle" dominant-baseline="central" font-size="11.5">오산</text>
-  <text class="metro-label" x="229.7" y="373.6" text-anchor="middle" dominant-baseline="central" font-size="11.5">광명</text>
-  <text class="metro-label" x="246.6" y="392.4" text-anchor="middle" dominant-baseline="central" font-size="11.5">안양</text>
-  <text class="metro-label" x="250.2" y="419.9" text-anchor="middle" dominant-baseline="central" font-size="11.5">군포</text>
-  <text class="metro-label" x="279.7" y="378.8" text-anchor="middle" dominant-baseline="central" font-size="11.5">과천</text>
-  <text class="metro-label" x="326.3" y="303.5" text-anchor="middle" dominant-baseline="central" font-size="11.5">구리</text>
   <g id="lngcc-pins-metro"></g>
 </svg>
-          </div>
-        </div>
         <div id="lngcc-pin-info" class="policy-note" style="display:none; margin-top:8px;"></div>
-        <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:10px; margin-top:14px;">
-          <div class="metric-box" style="background:var(--surface-alt);">
-            <div class="metric-label">LNG 복합화력 전체</div>
-            <div class="metric-val" style="font-size:18px;">35,656 MW</div>
-            <div class="chart-unit">32개 발전소 · 발전기 199대</div>
-          </div>
-          <div class="metric-box" style="background:var(--surface-alt);">
-            <div class="metric-label">발전자회사 (한전 5사)</div>
-            <div class="metric-val" style="font-size:18px;">15,668 MW</div>
-            <div class="chart-unit">16개소 (본계통 13 · 제주 3) · 109대</div>
-          </div>
-          <div class="metric-box" style="background:var(--surface-alt);">
-            <div class="metric-label">민간 발전사 (IPP)</div>
-            <div class="metric-val" style="font-size:18px;">19,988 MW</div>
-            <div class="chart-unit">16개소 · 90대 (전체의 56.1%)</div>
-          </div>
-        </div>
       </div>
 
-      <div class="panel-card">
-        <div class="chart-header">
-          <h3 class="chart-title">① 발전자회사 LNG 복합화력 (16개소 · 109대 · 15,668 MW)</h3>
-          <span class="chart-unit">단위: MW (정수)</span>
-        </div>
-        <div class="data-table-wrap" style="margin-top:0;">
-          <table class="data-table">
-            <thead>
-              <tr><th>발전소명</th><th>준공년도</th><th class="num">대수</th><th class="num">설비용량(MW)</th></tr>
-            </thead>
-            <tbody>
-              <tr><td><strong>울산 복합</strong> (#1~4)</td><td>'79~'14</td><td class="num">11대</td><td class="num">2,072</td></tr>
-              <tr><td><strong>서인천 복합</strong> (#1~8)</td><td>'92</td><td class="num">16대</td><td class="num">1,800</td></tr>
-              <tr><td><strong>신인천 복합</strong> (#1~4)</td><td>'96~'97</td><td class="num">12대</td><td class="num">1,800</td></tr>
-              <tr><td><strong>부산 복합</strong> (#1~4)</td><td>'03~'04</td><td class="num">12대</td><td class="num">1,800</td></tr>
-              <tr><td><strong>인천 복합</strong> (#1~3)</td><td>'05~'12</td><td class="num">9대</td><td class="num">1,462</td></tr>
-              <tr><td><strong>보령 복합</strong> (#1~3)</td><td>'97~'02</td><td class="num">9대</td><td class="num">1,350</td></tr>
-              <tr><td><strong>분당 복합</strong> (#1~2)</td><td>'92~'97</td><td class="num">10대</td><td class="num">922</td></tr>
-              <tr><td><strong>일산 복합</strong> (#1~2)</td><td>'93~'96</td><td class="num">7대</td><td class="num">900</td></tr>
-              <tr><td><strong>평택 복합</strong> (#2)</td><td>'13~'14</td><td class="num">3대</td><td class="num">869</td></tr>
-              <tr><td><strong>영월 복합</strong></td><td>'10</td><td class="num">4대</td><td class="num">848</td></tr>
-              <tr><td><strong>서울 복합</strong> (#1~2)</td><td>'19</td><td class="num">4대</td><td class="num">738</td></tr>
-              <tr><td><strong>군산 복합</strong></td><td>'10</td><td class="num">3대</td><td class="num">718</td></tr>
-              <tr><td><strong>안동 복합</strong></td><td>'14</td><td class="num">2대</td><td class="num">362</td></tr>
-              <tr><td><strong>제주 복합</strong> (#1~2 · 도서)</td><td>'18</td><td class="num">4대</td><td class="num">229</td></tr>
-              <tr><td><strong>남제주 복합</strong> (도서)</td><td>'20</td><td class="num">3대</td><td class="num">159</td></tr>
-              <tr><td><strong>한림 복합</strong> (도서)</td><td>'95~'97</td><td class="num">3대</td><td class="num">105</td></tr>
-              <tr class="total-row"><td>발전자회사 LNG 소계</td><td>-</td><td class="num">109대</td><td class="num">15,668</td></tr>
-            </tbody>
-          </table>
-        </div>
-        <div class="policy-note">
-          <strong>비고</strong>
-          대산복합(466 MW, 5대)은 경유 복합으로 별도 분류되어 LNG 합계에서 제외됩니다.
-        </div>
-      </div>
+      <div class="sub-tabs" id="lngcc-project-tabs" role="tablist" aria-label="LNG 복합화력 발전소별 세부 목차" style="flex-wrap:wrap; gap:6px; margin-bottom:14px;"></div>
 
-      <div class="panel-card">
-        <div class="chart-header">
-          <h3 class="chart-title">② 민간 IPP LNG 복합화력 (16개소 · 90대 · 19,988 MW)</h3>
-          <span class="chart-unit">단위: MW (정수)</span>
-        </div>
-        <div class="data-table-wrap" style="margin-top:0;">
-          <table class="data-table">
-            <thead>
-              <tr><th>발전소명</th><th>준공년도</th><th class="num">대수</th><th class="num">설비용량(MW)</th></tr>
-            </thead>
-            <tbody>
-              <tr><td><strong>포스코 복합</strong> (광양 · 3개 단지)</td><td>'96~'15</td><td class="num">20대</td><td class="num">3,176</td></tr>
-              <tr><td><strong>GS EPS 당진</strong> (#1~4)</td><td>'00~'17</td><td class="num">11대</td><td class="num">2,262</td></tr>
-              <tr><td><strong>동두천드림파워</strong> (#1~2)</td><td>'15</td><td class="num">6대</td><td class="num">1,717</td></tr>
-              <tr><td><strong>파주문산 복합</strong> (#1~2)</td><td>'17</td><td class="num">6대</td><td class="num">1,695</td></tr>
-              <tr><td><strong>포천파워</strong> (#1~2)</td><td>'14</td><td class="num">6대</td><td class="num">1,450</td></tr>
-              <tr><td><strong>씨지앤 율촌</strong> (#1~2)</td><td>'04~'14</td><td class="num">6대</td><td class="num">1,390</td></tr>
-              <tr><td><strong>울산 GPS 복합</strong></td><td>'24</td><td class="num">3대</td><td class="num">1,105</td></tr>
-              <tr><td><strong>여주 복합</strong></td><td>'23</td><td class="num">3대</td><td class="num">1,025</td></tr>
-              <tr><td><strong>통영 천연가스</strong></td><td>'24</td><td class="num">3대</td><td class="num">1,012</td></tr>
-              <tr><td><strong>SK E&amp;S 광양</strong> (#1~2)</td><td>'06</td><td class="num">6대</td><td class="num">989</td></tr>
-              <tr><td><strong>포천 천연복합</strong></td><td>'17</td><td class="num">3대</td><td class="num">874</td></tr>
-              <tr><td><strong>신평택 복합</strong></td><td>'19</td><td class="num">3대</td><td class="num">863</td></tr>
-              <tr><td><strong>평택에너지 오성</strong></td><td>'13</td><td class="num">4대</td><td class="num">770</td></tr>
-              <tr><td><strong>에스파워 안산</strong></td><td>'14</td><td class="num">3대</td><td class="num">751</td></tr>
-              <tr><td><strong>영남파워</strong></td><td>'17</td><td class="num">2대</td><td class="num">443</td></tr>
-              <tr><td><strong>부산정관에너지</strong></td><td>'08</td><td class="num">2대</td><td class="num">46</td></tr>
-              <tr class="total-row"><td>민간 IPP LNG 소계</td><td>-</td><td class="num">90대</td><td class="num">19,988</td></tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
+      <div id="lngcc-detail-panel"></div>
     </div>
 
     <!-- SUBTAB: LNG 집단에너지 (전력현황 › 집단에너지 통합) -->
@@ -9086,42 +9024,155 @@ rcpsSubBtns.forEach(btn => {
 
   const ccColorG = "var(--accent)";
   const ccColorP = "var(--brass)";
+  // 전력현황 › LNG 복합화력: 용량순(대수·용량은 한전 2025.12 월보 2-2 발전소별, 대수·준공은 전력거래소 2025년도 발전설비현황)
   const lngccItems = [
-    {name:"파주문산 복합", mw:1695, meta:"민간 IPP · '17 준공 · 6대", x:212.9, y:200.9, color:ccColorP, metro:true, fs:13.5, r:7.0, label:"파주문산", dx:-9.5, dy:4.9, anchor:"end"},
-    {name:"동두천드림파워", mw:1717, meta:"민간 IPP · '15 준공 · 6대", x:311.3, y:165.2, color:ccColorP, metro:true, fs:13.5, r:7.0, label:"동두천", dx:-9.5, dy:4.9, anchor:"end"},
-    {name:"포천파워", mw:1450, meta:"민간 IPP · '14 준공 · 6대", x:333.1, y:140.2, color:ccColorP, metro:true, fs:13.5, r:7.0, label:"포천파워", dx:-9.5, dy:4.9, anchor:"end"},
-    {name:"포천 천연복합", mw:874, meta:"민간 IPP · '17 준공 · 3대", x:356.6, y:155.2, color:ccColorP, metro:true, fs:13.5, r:7.0, label:"포천천연", dx:0.0, dy:21.0, anchor:"middle"},
-    {name:"일산 복합", mw:900, meta:"발전자회사 · '93~'96 · 7대", x:205.3, y:281.5, color:ccColorG, metro:true, fs:13.5, r:7.0, label:"일산", dx:-9.5, dy:4.9, anchor:"end"},
-    {name:"서인천 복합", mw:1800, meta:"발전자회사 · '92 준공 · 16대", x:134.9, y:330.5, color:ccColorG, metro:true, fs:13.5, r:7.0, label:"서인천", dx:-9.5, dy:4.9, anchor:"end"},
-    {name:"신인천 복합", mw:1800, meta:"발전자회사 · '96~'97 · 12대", x:151.9, y:339.6, color:ccColorG, metro:true, fs:13.5, r:7.0, label:"신인천", dx:9.5, dy:-12.9, anchor:"start"},
-    {name:"인천 복합", mw:1462, meta:"발전자회사 · '05~'12 · 9대", x:125.8, y:351.9, color:ccColorG, metro:true, fs:13.5, r:7.0, label:"인천", dx:-9.5, dy:4.9, anchor:"end"},
-    {name:"서울 복합", mw:738, meta:"발전자회사 · '19 준공 · 4대", x:244.9, y:330.2, color:ccColorG, metro:true, fs:13.5, r:7.0, label:"서울", dx:-9.5, dy:4.9, anchor:"end"},
-    {name:"분당 복합", mw:922, meta:"발전자회사 · '92~'97 · 10대", x:332.4, y:410.5, color:ccColorG, metro:true, fs:13.5, r:7.0, label:"분당", dx:-9.5, dy:4.9, anchor:"end"},
-    {name:"에스파워 안산", mw:751, meta:"민간 IPP · '14 준공 · 3대", x:198.6, y:441.9, color:ccColorP, metro:true, fs:13.5, r:7.0, label:"안산", dx:-9.5, dy:4.9, anchor:"end"},
-    {name:"여주 복합", mw:1025, meta:"민간 IPP · '23 준공 · 3대", x:529.5, y:416.6, color:ccColorP, metro:true, fs:13.5, r:7.0, label:"여주", dx:-9.5, dy:4.9, anchor:"end"},
-    {name:"평택 복합 (#2)", mw:869, meta:"발전자회사 · '13~'14 · 3대", x:204.3, y:574.4, color:ccColorG, metro:true, fs:13.5, r:7.0, label:"평택", dx:-9.5, dy:4.9, anchor:"end"},
-    {name:"신평택 복합", mw:863, meta:"민간 IPP · '19 준공 · 3대", x:229.7, y:584.6, color:ccColorP, metro:true, fs:13.5, r:7.0, label:"신평택", dx:0.0, dy:21.0, anchor:"middle"},
-    {name:"평택에너지 오성", mw:770, meta:"민간 IPP · '13 준공 · 4대", x:279.7, y:564.7, color:ccColorP, metro:true, fs:13.5, r:7.0, label:"오성", dx:-9.5, dy:4.9, anchor:"end"},
-
-    {name:"영월 복합", mw:848, meta:"발전자회사 · 강원 영월 · '10 준공 · 4대", x:233.2, y:124.3, color:ccColorG, metro:false, label:"영월", lx:240.9, ly:127.4, anchor:"start"},
-    {name:"GS EPS 당진", mw:2262, meta:"민간 IPP · 충남 당진 · '00~'17 · 11대", x:126.2, y:131.6, color:ccColorP, metro:false, label:"당진", lx:133.9, ly:161.9, anchor:"start"},
-    {name:"보령 복합", mw:1350, meta:"발전자회사 · 충남 보령 · '97~'02 · 9대", x:124.9, y:175.2, color:ccColorG, metro:false, label:"보령", lx:132.6, ly:178.3, anchor:"start"},
-    {name:"안동 복합", mw:362, meta:"발전자회사 · 경북 안동 · '14 준공 · 2대", x:240.1, y:162.8, color:ccColorG, metro:false, label:"안동", lx:247.8, ly:165.9, anchor:"start"},
-    {name:"군산 복합", mw:718, meta:"발전자회사 · 전북 군산 · '10 준공 · 3대", x:137.9, y:203.1, color:ccColorG, metro:false, label:"군산", lx:145.6, ly:206.2, anchor:"start"},
-    {name:"울산 복합", mw:2072, meta:"발전자회사 · 울산 · '79~'14 · 11대", x:282.1, y:241.4, color:ccColorG, metro:false, label:"울산", lx:289.8, ly:244.5, anchor:"start"},
-    {name:"울산 GPS 복합", mw:1105, meta:"민간 IPP · 울산 · '24 준공 · 3대", x:283.0, y:230.5, color:ccColorP, metro:false, label:"울산GPS", lx:275.3, ly:224.7, anchor:"end"},
-    {name:"부산정관에너지", mw:46, meta:"민간 IPP · 부산 기장 · '08 준공 · 2대", x:271.8, y:249.4, color:ccColorP, metro:false},
-    {name:"부산 복합", mw:1800, meta:"발전자회사 · 부산 사하 · '03~'04 · 12대", x:260.6, y:263.1, color:ccColorG, metro:false, label:"부산", lx:268.3, ly:266.2, anchor:"start"},
-    {name:"영남파워", mw:443, meta:"민간 IPP · 울산 · '17 준공 · 2대", x:276.1, y:235.5, color:ccColorP, metro:false},
-    {name:"통영 천연가스", mw:1012, meta:"민간 IPP · 경남 통영 · '24 준공 · 3대", x:231.4, y:277.0, color:ccColorP, metro:false, label:"통영", lx:239.1, ly:280.1, anchor:"start"},
-    {name:"포스코 복합", mw:3176, meta:"민간 IPP · 전남 광양 · '96~'15 · 20대", x:191.3, y:279.4, color:ccColorP, metro:false, label:"광양(3사)", lx:199.0, ly:291.4, anchor:"start"},
-    {name:"SK E&S 광양", mw:989, meta:"민간 IPP · 전남 광양 · '06 준공 · 6대", x:197.4, y:273.6, color:ccColorP, metro:false},
-    {name:"씨지앤 율촌", mw:1390, meta:"민간 IPP · 전남 여수 · '04~'14 · 6대", x:184.4, y:274.4, color:ccColorP, metro:false, label:"율촌", lx:176.7, ly:277.5, anchor:"end"},
-    {name:"제주 복합", mw:229, meta:"발전자회사 · 제주 · '18 준공 · 4대", x:129.4, y:367.3, color:ccColorG, metro:false, label:"제주", lx:137.1, ly:370.4, anchor:"start"},
-    {name:"한림 복합", mw:105, meta:"발전자회사 · 제주 한림 · '95~'97 · 3대", x:113.9, y:377.3, color:ccColorG, metro:false},
-    {name:"남제주 복합", mw:159, meta:"발전자회사 · 제주 서귀포 · '20 준공 · 3대", x:117.0, y:386.5, color:ccColorG, metro:false, label:"남제주", lx:124.7, ly:389.6, anchor:"start"}
+    {name:"포스코 복합", mw:3176, meta:"민간 IPP · 인천 서구 원창동 · '96~'15 · 20대", x:168.0, y:368.0, color:ccColorP, metro:true, label:"포스코", dx:-9.5, dy:4.9, anchor:"end"},
+    {name:"GS EPS 당진", mw:2262, meta:"민간 IPP · 충남 당진 · '00~'17 · 11대", x:126.2, y:131.6, color:ccColorP, metro:false, label:"당진"},
+    {name:"울산 복합", mw:2072, meta:"발전자회사 · 울산 남구 · '95~'14 · 12대", x:282.1, y:241.4, color:ccColorG, metro:false, label:"울산"},
+    {name:"서인천 복합", mw:1800, meta:"발전자회사 · 인천 서구 경서동 · '92 · 16대", x:134.9, y:330.5, color:ccColorG, metro:true, label:"서인천", dx:-9.5, dy:4.9, anchor:"end"},
+    {name:"신인천 복합", mw:1800, meta:"발전자회사 · 인천 서구 경서동 · '96~'97 · 12대", x:151.9, y:339.6, color:ccColorG, metro:true, label:"신인천", dx:9.5, dy:-12.9, anchor:"start"},
+    {name:"부산 복합", mw:1800, meta:"발전자회사 · 부산 사하 · '03~'04 · 12대", x:260.6, y:263.1, color:ccColorG, metro:false, label:"부산"},
+    {name:"동두천드림파워", mw:1717, meta:"민간 IPP · 경기 동두천 · '15 · 6대", x:311.3, y:165.2, color:ccColorP, metro:true, label:"동두천", dx:-9.5, dy:4.9, anchor:"end"},
+    {name:"파주문산 복합", mw:1695, meta:"민간 IPP · 경기 파주 · '17 · 6대", x:212.9, y:200.9, color:ccColorP, metro:true, label:"파주문산", dx:-9.5, dy:4.9, anchor:"end"},
+    {name:"인천 복합", mw:1462, meta:"발전자회사 · 인천 서구 원창동 · '05~'12 · 9대", x:125.8, y:351.9, color:ccColorG, metro:true, label:"인천", dx:-9.5, dy:4.9, anchor:"end"},
+    {name:"포천파워", mw:1450, meta:"민간 IPP · 경기 포천 창수 · '14 · 6대", x:333.1, y:140.2, color:ccColorP, metro:true, label:"포천파워", dx:-9.5, dy:4.9, anchor:"end"},
+    {name:"씨지앤 율촌", mw:1390, meta:"민간 IPP · 전남 순천 · '05~'14 · 6대", x:184.4, y:274.4, color:ccColorP, metro:false, label:"율촌"},
+    {name:"보령 복합", mw:1350, meta:"발전자회사 · 충남 보령 · '97~'02 · 9대", x:124.9, y:175.2, color:ccColorG, metro:false, label:"보령"},
+    {name:"울산GPS 복합", mw:1105, meta:"민간 IPP · 울산 남구 · '24 · 3대", x:283.0, y:230.5, color:ccColorP, metro:false, label:"울산GPS"},
+    {name:"여주 복합", mw:1025, meta:"민간 IPP · 경기 여주 · '23 · 3대", x:529.5, y:416.6, color:ccColorP, metro:true, label:"여주", dx:-9.5, dy:4.9, anchor:"end"},
+    {name:"통영 천연가스", mw:1012, meta:"민간 IPP · 경남 통영 · '24 · 3대", x:231.4, y:277.0, color:ccColorP, metro:false, label:"통영"},
+    {name:"SK E&S 광양", mw:989, meta:"민간 IPP · 전남 광양 · '06 · 6대", x:197.4, y:273.6, color:ccColorP, metro:false, label:"광양"},
+    {name:"분당 복합", mw:922, meta:"발전자회사 · 경기 성남 · '92~'97 · 10대", x:332.4, y:410.5, color:ccColorG, metro:true, label:"분당", dx:-9.5, dy:4.9, anchor:"end"},
+    {name:"일산 복합", mw:900, meta:"발전자회사 · 경기 고양 · '93~'96 · 8대", x:205.3, y:281.5, color:ccColorG, metro:true, label:"일산", dx:-9.5, dy:4.9, anchor:"end"},
+    {name:"포천 천연복합", mw:874, meta:"민간 IPP · 경기 포천 신북 · '17 · 3대", x:356.6, y:155.2, color:ccColorP, metro:true, label:"포천천연", dx:0.0, dy:21.0, anchor:"middle"},
+    {name:"평택 복합", mw:869, meta:"발전자회사 · 경기 평택 · '13~'14 · 3대", x:204.3, y:574.4, color:ccColorG, metro:true, label:"평택", dx:-9.5, dy:4.9, anchor:"end"},
+    {name:"신평택 복합", mw:863, meta:"민간 IPP · 경기 평택 · '19 · 3대", x:229.7, y:584.6, color:ccColorP, metro:true, label:"신평택", dx:0.0, dy:21.0, anchor:"middle"},
+    {name:"영월 복합", mw:848, meta:"발전자회사 · 강원 영월 · '10 · 4대", x:233.2, y:124.3, color:ccColorG, metro:false, label:"영월"},
+    {name:"평택에너지 오성", mw:770, meta:"민간 IPP · 경기 평택 오성 · '13 · 4대", x:279.7, y:564.7, color:ccColorP, metro:true, label:"오성", dx:-9.5, dy:4.9, anchor:"end"},
+    {name:"에스파워 안산", mw:751, meta:"민간 IPP · 경기 안산 · '14 · 3대", x:198.6, y:441.9, color:ccColorP, metro:true, label:"안산", dx:-9.5, dy:4.9, anchor:"end"},
+    {name:"서울 복합", mw:738, meta:"발전자회사 · 서울 마포 · '19 · 4대", x:244.9, y:330.2, color:ccColorG, metro:true, label:"서울", dx:-9.5, dy:4.9, anchor:"end"},
+    {name:"군산 복합", mw:718, meta:"발전자회사 · 전북 군산 · '10 · 3대", x:137.9, y:203.1, color:ccColorG, metro:false, label:"군산"},
+    {name:"영남파워", mw:443, meta:"민간 IPP · 울산 남구 · '17 · 2대", x:276.1, y:235.5, color:ccColorP, metro:false, label:"영남파워"},
+    {name:"안동 복합", mw:362, meta:"발전자회사 · 경북 안동 · '14 · 2대", x:240.1, y:162.8, color:ccColorG, metro:false, label:"안동"},
+    {name:"제주 복합", mw:229, meta:"발전자회사 · 제주 · '18 · 4대", x:129.4, y:367.3, color:ccColorG, metro:false, label:"제주"},
+    {name:"남제주 복합", mw:159, meta:"발전자회사 · 제주 서귀포 · '20 · 3대", x:117.0, y:386.5, color:ccColorG, metro:false, label:"남제주"},
+    {name:"한림 복합", mw:105, meta:"발전자회사 · 제주 한림 · '95~'97 · 3대", x:113.9, y:377.3, color:ccColorG, metro:false, label:"한림"}
   ];
-  renderMap("lngcc-pins-national", "lngcc-pins-metro", "lngcc-pin-info", lngccItems);
+  const lngccCircled = (n) => {
+    if (n <= 20) return String.fromCharCode(0x2460 + n - 1);
+    if (n <= 35) return String.fromCharCode(0x3251 + n - 21);
+    if (n <= 50) return String.fromCharCode(0x32B1 + n - 36);
+    return String(n);
+  };
+
+  // 전력현황 › LNG 복합화력: 번호 핀 지도 (번호 = 용량순, 세부 탭과 1:1)
+  const lngccNatG = document.getElementById("lngcc-pins-national");
+  const lngccMetG = document.getElementById("lngcc-pins-metro");
+  const lngccInfo = document.getElementById("lngcc-pin-info");
+  if (lngccNatG && lngccMetG && lngccInfo) {
+    const drawLngccPins = (group, list, bounds, opt) => {
+      const R = (opt && opt.R) || 6.2;
+      const sizes = (opt && opt.sizes) || [9, 8.4, 7.8];
+      const numFsBase = (opt && opt.numFs) || 6.6;
+      const dirs = (opt && opt.dirs) || [["start", 1, 0], ["end", -1, 0], ["middle", 0, 1], ["middle", 0, -1]];
+      const placed = [];
+      const pins = list.map(it => ({ it, cx: it.x, cy: it.y, box: [it.x - R - 1, it.y - R - 1, it.x + R + 1, it.y + R + 1] }));
+      const measure = (text, fs) => [...text].reduce((s, ch) => s + (/[\u3131-\uD79D]/.test(ch) ? fs : fs * 0.58), 0);
+      const textBox = (x, y, anchor, w, fs) => {
+        const x0 = anchor === "start" ? x : anchor === "end" ? x - w : x - w / 2;
+        return [x0 - 1, y - fs * 0.85 - 1, x0 + w + 1, y + fs * 0.25 + 1];
+      };
+      const hits = (b) => {
+        if (b[0] < bounds[0] || b[1] < bounds[1] || b[2] > bounds[2] || b[3] > bounds[3]) return true;
+        if (placed.some(o => !(b[2] < o[0] || b[0] > o[2] || b[3] < o[1] || b[1] > o[3]))) return true;
+        return pins.some(o => !(b[2] < o.box[0] || b[0] > o.box[2] || b[3] < o.box[1] || b[1] > o.box[3]));
+      };
+
+      pins.forEach(({ it, cx, cy }) => {
+        const num = lngccItems.indexOf(it) + 1;
+        const name = it.label || it.name;
+
+        let pick = null;
+        if (opt && opt.itemLabels) {
+          if (it.label) {
+            const fsTry = opt.fs || 13;
+            const anchor = it.anchor || "start";
+            const hx = anchor === "end" ? -(R + 2.6) : (anchor === "middle" ? 0 : (R + 2.6));
+            const dy0 = it.dy || 0;
+            let x, y;
+            if (dy0 < 0) { x = cx + hx; y = cy - (R + 2.6 + fsTry * 0.25); }
+            else if (dy0 > fsTry * 0.5) { x = cx + hx; y = cy + (R + 2.6 + fsTry * 0.85); }
+            else { x = cx + hx; y = cy + fsTry * 0.36; }
+            pick = { x, y, anchor: anchor, fs: fsTry, box: textBox(x, y, anchor, measure(name, fsTry), fsTry) };
+          }
+        } else {
+          for (const fsTry of sizes) {
+            for (const [anchor, hx, hy] of dirs) {
+              let x, y;
+              if (hy === 0) { x = cx + hx * (R + 2.6); y = cy + fsTry * 0.36; }
+              else if (hy < 0) { x = cx; y = cy - (R + fsTry * 0.25 + 2.0); }
+              else { x = cx; y = cy + R + fsTry * 0.9; }
+              const b = textBox(x, y, anchor, measure(name, fsTry), fsTry);
+              if (hits(b)) continue;
+              pick = { x, y, anchor: anchor, fs: fsTry, box: b };
+              break;
+            }
+            if (pick) break;
+          }
+          if (!pick) {
+            const fsTry = sizes[sizes.length - 1], x = cx + R + 2.6, y = cy + fsTry * 0.36;
+            pick = { x, y, anchor: "start", fs: fsTry, box: textBox(x, y, "start", measure(name, fsTry), fsTry) };
+          }
+        }
+        if (pick) placed.push(pick.box);
+
+        const g = document.createElementNS(ns, "g");
+        g.setAttribute("class", "map-pin");
+        g.style.cursor = "pointer";
+        const c = document.createElementNS(ns, "circle");
+        c.setAttribute("cx", cx);
+        c.setAttribute("cy", cy);
+        c.setAttribute("r", R);
+        c.setAttribute("fill", it.color);
+        c.setAttribute("stroke", "#fff");
+        c.setAttribute("stroke-width", "1.1");
+        g.appendChild(c);
+        const tn = document.createElementNS(ns, "text");
+        tn.setAttribute("x", cx);
+        tn.setAttribute("y", cy + numFsBase * (num >= 10 ? 0.32 : 0.36));
+        tn.setAttribute("text-anchor", "middle");
+        tn.setAttribute("fill", "#fff");
+        tn.setAttribute("font-size", String(num >= 10 ? numFsBase * 0.9 : numFsBase));
+        tn.setAttribute("font-weight", "700");
+        tn.textContent = String(num);
+        g.appendChild(tn);
+        if (pick) {
+          const tl = document.createElementNS(ns, "text");
+          tl.setAttribute("x", pick.x);
+          tl.setAttribute("y", pick.y);
+          tl.setAttribute("text-anchor", pick.anchor);
+          tl.setAttribute("fill", "var(--ink)");
+          tl.setAttribute("stroke", "var(--surface-alt)");
+          tl.setAttribute("stroke-width", String(Math.max(2, R * 0.3)));
+          tl.setAttribute("paint-order", "stroke");
+          tl.setAttribute("font-size", String(pick.fs));
+          tl.setAttribute("font-weight", "600");
+          tl.textContent = name;
+          g.appendChild(tl);
+        }
+        g.addEventListener("click", () => {
+          lngccInfo.style.display = "block";
+          lngccInfo.innerHTML = `<strong>${lngccCircled(num)} ${it.name}</strong> · <span style="font-family:'JetBrains Mono',monospace;color:var(--accent);font-weight:700;">${it.mw.toLocaleString()} MW</span><div style="margin-top:2px; color:var(--ink-muted); font-size:12px;">${it.meta}</div>`;
+          const tabBtn = document.querySelector(`#lngcc-project-tabs .lngcc-proj-btn[data-lngcc-pin="${num}"]`);
+          if (tabBtn) tabBtn.click();
+        });
+        group.appendChild(g);
+      });
+    };
+
+    drawLngccPins(lngccNatG, lngccItems.filter(p => !p.metro), [8, 8, 324, 412]);
+    drawLngccPins(lngccMetG, lngccItems.filter(p => p.metro), [0, 0, 600, 660], { R: 9.5, itemLabels: true, fs: 13, numFs: 9.6 });
+  }
 
   const chpC = "var(--amber)";
   const chpN = "var(--teal)";
@@ -11437,6 +11488,752 @@ function renderChpProjectDetail(chpId) {
 }
 
 renderChpProjectDetail("anyang");
+
+// ==================== 8. LNG 복합화력 발전소별 개요·연혁 (전력현황 › LNG 복합화력) ====================
+const LNGCC_PROJECTS_DETAIL = [
+  {
+    id: "posco",
+    pin: 1,
+    tab: "포스코 복합",
+    name: "포스코인터내셔널 인천 LNG복합발전소",
+    badge: "국내 최대 LNG 복합 (3,176 MW)",
+    subTag: "포스코인터내셔널 (포스코홀딩스 70.71%) · 인천 서구 원창동",
+    overview: {
+      capacity: "3,176 MW (총 9개 블록 · GT 2,060.9 MW + ST 1,115.1 MW)",
+      units: "20대 · GT 100 MW × 6 + GT 183.2 MW × 4 + GT 242.7 MW × 3 + ST 150 MW × 2 + ST 208.2 MW × 2 + ST 132.9 MW × 3",
+      area: "인천 서구 원창동 (인천 LNG 복합단지)",
+      operator: "포스코인터내셔널 — 구 포스코에너지 2023.01 흡수합병, 최대주주 포스코홀딩스 70.71% (2024.03 말 기준)",
+      fuel: "LNG · 중앙급전",
+      cod: "1996.7~1999.11 (#3·#4) → 2011.2~2011.6 (#5·#6) → 2014.7~2015.1 (#7~#9)",
+      note: "인천 원창동 LNG 복합단지에 9개 블록이 집적된 국내 최대 민간 LNG 복합화력. 기존 표의 광양 표기는 전력거래소 2025년도 발전설비현황 소재지(인천 서구 원창동)에 따라 정정."
+    },
+    timeline: [
+      { date: "1996.7 ~ 1999.11", title: "포스코#3·#4 준공 (각 450 MW)", desc: "가스터빈 100 MW × 3 + 증기터빈 150 MW × 1씩으로 인천 원창동 LNG 복합단지 가동 개시." },
+      { date: "2011.2 ~ 2011.6", title: "#5·#6 준공 (각 574.6 MW)", desc: "183.2 MW 가스터빈 2기 + 208.2 MW 증기터빈 1기 블록 추가." },
+      { date: "2014.7 ~ 2015.1", title: "#7~#9 준공 (각 375.6 MW) — 3,176 MW 완성", desc: "242.7 MW 가스터빈 + 132.9 MW 증기터빈 3개 블록 추가." },
+      { date: "2023.1", title: "포스코인터내셔널이 포스코에너지 흡수합병", desc: "합병비율 포스코인터내셔널 : 포스코에너지 = 1 : 1.1626920, 합병기일 2023.01.01 — 발전사업 일체 승계." }
+    ]
+  },
+  {
+    id: "gseps",
+    pin: 2,
+    tab: "GS EPS 당진",
+    name: "GS EPS 당진LNG복합발전소",
+    badge: "민간 LNG 복합 2위 (2,262 MW)",
+    subTag: "GS EPS (GS 70% · OQ 30%) · 충남 당진 송악",
+    overview: {
+      capacity: "2,262 MW (당진 #1~4호기 · GT 1,460.5 MW + ST 801.2 MW)",
+      units: "11대 · GT 160.96 MW × 2 + GT 174.5 MW × 2 + GT 250 MW + GT 269.8 MW × 2 + ST 178.83 MW + ST 184 MW + ST 132 MW + ST 306.4 MW",
+      area: "충남 당진시 송악읍 (부곡산업단지)",
+      operator: "GS EPS — ㈜GS 70% · 오만 OQ SAOC 30% (2026.06.30 말 기준)",
+      fuel: "LNG · 중앙급전",
+      cod: "2000.7~2001.4 (#1) → 2008.3 (#2) → 2013.8 (#3) → 2017.4 (#4)",
+      note: "1996년 국내 최초 민간 발전사(구 LG에너지)로 출발. 2014.8 부곡복합에서 당진복합으로 명칭 변경."
+    },
+    timeline: [
+      { date: "2000.7 ~ 2001.4", title: "당진#1 준공 (500.75 MW)", desc: "GT 160.96 MW × 2 + ST 178.83 MW — 국내 최초 민자 LNG 복합발전소." },
+      { date: "2008.3", title: "당진#2 준공 (533 MW)", desc: "GT 174.5 MW × 2 + ST 184 MW." },
+      { date: "2013.8", title: "당진#3 준공 (382 MW)", desc: "GT 250 MW + ST 132 MW." },
+      { date: "2014.8", title: "부곡복합 → 당진복합 명칭 변경", desc: "당진시 송악읍 부곡산업단지 소재." },
+      { date: "2017.4", title: "당진#4 준공 (846 MW) — 2,262 MW 완성", desc: "GT 269.8 MW × 2 + ST 306.4 MW." }
+    ]
+  },
+  {
+    id: "ulsan",
+    pin: 3,
+    tab: "울산 복합",
+    name: "한국동서발전 울산복합발전소",
+    badge: "동서발전 최대 LNG 복합 (2,072 MW)",
+    subTag: "한국동서발전 (한전 100%) · 울산 남구 용잠로",
+    overview: {
+      capacity: "2,072 MW (1~4호기 · GT 1,373.2 MW + ST 698.7 MW)",
+      units: "12대 · GT 100 MW × 2 + GT 150 MW × 4 + GT 286.6 MW × 2 + ST 100 MW + ST 150 MW × 2 + ST 298.7 MW",
+      area: "울산 남구 용잠로 (남화동)",
+      operator: "한국동서발전 — 한국전력공사 100% 자회사 (2025.12 말 기준)",
+      fuel: "LNG · 중앙급전",
+      cod: "1995.6~1997.8 (1~3호기) → 2013.7~2014.7 (4호기)",
+      note: "1호기 증기터빈(ST 100 MW)은 1979.10 준공 후 1998.7 성능복구, 같은 호기 가스터빈은 1995.6 가동."
+    },
+    timeline: [
+      { date: "1979.10", title: "울산 1호기 증기터빈 준공", desc: "ST 100 MW 준공 — 이후 1998.7 성능복구." },
+      { date: "1995.6 ~ 1997.8", title: "복합 1~3호기 준공 (1,200 MW)", desc: "1호기 GT 100 MW × 2(1995.6), 2·3호기 GT 150 MW × 2 + ST 150 MW(1996.7~1997.8)." },
+      { date: "2013.7 ~ 2014.7", title: "4호기 준공 (872 MW) — 총 2,072 MW", desc: "GT 286.6 MW × 2 + ST 298.7 MW." }
+    ]
+  },
+  {
+    id: "seoincheon",
+    pin: 4,
+    tab: "서인천 복합",
+    name: "한국서부발전 서인천복합발전소",
+    badge: "수도권 1,800 MW LNG 복합",
+    subTag: "한국서부발전 (한전 100%) · 인천 서구 경서동",
+    overview: {
+      capacity: "1,800 MW (#1~8호기 · GT 1,200 MW + ST 600 MW)",
+      units: "16대 · GT 150 MW × 8 + ST 75 MW × 8",
+      area: "인천 서구 경서동",
+      operator: "한국서부발전 — 한국전력공사 100% 자회사 (2025.12 말 기준)",
+      fuel: "LNG · 중앙급전",
+      cod: "1992.2 ~ 1992.11 (#1~8호기)",
+      note: "서인천 #1~4·#5~8 두 개 블록(각 900 MW)으로 구성."
+    },
+    timeline: [
+      { date: "1992.2 ~ 1992.11", title: "#1~8호기 준공 (1,800 MW)", desc: "GT 150 MW 8기 + ST 75 MW 8기 가동." }
+    ]
+  },
+  {
+    id: "sinincheon",
+    pin: 5,
+    tab: "신인천 복합",
+    name: "한국남부발전 신인천복합발전소",
+    badge: "인천 LNG 복합단지 (1,800 MW)",
+    subTag: "한국남부발전 (한전 100%) · 인천 서구 경서동",
+    overview: {
+      capacity: "1,800 MW (#1~4호기 · GT 1,200 MW + ST 600 MW)",
+      units: "12대 · GT 150 MW × 8 + ST 150 MW × 4",
+      area: "인천 서구 경서동",
+      operator: "한국남부발전 — 한국전력공사 100% 자회사 (2025.12 말 기준)",
+      fuel: "LNG · 중앙급전",
+      cod: "1996.6 ~ 1997.7",
+      note: "신인천 #1,2·#3,4 두 개 블록(각 900 MW)으로 구성."
+    },
+    timeline: [
+      { date: "1996.6", title: "GT 8기 준공 (1,200 MW)", desc: "신인천 #1,2·#3,4 가스터빈 150 MW × 8기." },
+      { date: "1997.7", title: "ST 4기 준공 (600 MW) — 1,800 MW 완성", desc: "증기터빈 150 MW × 4기." }
+    ]
+  },
+  {
+    id: "busan",
+    pin: 6,
+    tab: "부산 복합",
+    name: "한국남부발전 부산복합발전소",
+    badge: "부산 감천 LNG 복합 (1,800 MW)",
+    subTag: "한국남부발전 (한전 100%) · 부산 사하구 감천동",
+    overview: {
+      capacity: "1,800 MW (#1~4호기 · GT 1,200 MW + ST 600 MW)",
+      units: "12대 · GT 150 MW × 8 + ST 150 MW × 4",
+      area: "부산 사하구 감천동",
+      operator: "한국남부발전 — 한국전력공사 100% 자회사 (2025.12 말 기준)",
+      fuel: "LNG · 중앙급전",
+      cod: "2003.5 ~ 2004.3",
+      note: "부산 #1~4호기(각 450 MW)로 구성."
+    },
+    timeline: [
+      { date: "2003.5 ~ 2003.6", title: "#1·#2호기 준공 (각 450 MW)", desc: "GT 150 MW × 2 + ST 150 MW." },
+      { date: "2004.2 ~ 2004.3", title: "#3·#4호기 준공 — 1,800 MW 완성", desc: "GT 150 MW × 4 + ST 150 MW × 2 추가." }
+    ]
+  },
+  {
+    id: "dongducheon",
+    pin: 7,
+    tab: "동두천드림파워",
+    name: "동두천드림파워 동두천LNG복합발전소",
+    badge: "수도권 최대 LNG 복합 (1,717 MW)",
+    subTag: "동두천드림파워 (서부발전 33.6% · 삼성물산 31.2%) · 경기 동두천",
+    overview: {
+      capacity: "1,717 MW (#1·#2호기 · GT 1,145.2 MW + ST 571.6 MW)",
+      units: "6대 · GT 286.3 MW × 4 + ST 285.8 MW × 2",
+      area: "경기 동두천시 지형동 (쇠목길 110)",
+      operator: "동두천드림파워 — 한국서부발전 33.6% · 삼성물산 31.2% · HDC 14.2% · 부산은행(신탁) 11.0% · GS에너지 10.0% (2024.08 기준)",
+      fuel: "LNG · 중앙급전",
+      cod: "2015.1 (#2호기) · 2015.3 (#1호기)",
+      note: "한국서부발전·삼성물산·HDC·GS에너지 등이 참여한 SPC. 2015.5.27 종합 준공식."
+    },
+    timeline: [
+      { date: "2011.6", title: "동두천드림파워 설립", desc: "서부발전·삼성물산·현대산업개발 공동개발 SPC." },
+      { date: "2015.1 ~ 2015.3", title: "#2·#1호기 순차 상업운전", desc: "2호기 2015.1, 1호기 2015.3 (858 MW × 2)." },
+      { date: "2015.5", title: "종합 준공식", desc: "수도권 최대 LNG 복합발전소 준공." }
+    ]
+  },
+  {
+    id: "pajumunsan",
+    pin: 8,
+    tab: "파주문산 복합",
+    name: "파주에너지서비스 파주문산 LNG복합발전소",
+    badge: "SK이노베이션 E&S 파주 (1,695 MW)",
+    subTag: "파주에너지서비스 (SK이노베이션 51% · EGCO 49%) · 경기 파주",
+    overview: {
+      capacity: "1,695 MW (#1·#2호기 · GT 1,102 MW + ST 593.2 MW)",
+      units: "6대 · GT 275.5 MW × 4 + ST 296.6 MW × 2",
+      area: "경기 파주시 파주읍 (휴암로)",
+      operator: "파주에너지서비스 — SK이노베이션 51% · GEN PLUS B.V.(태국 EGCO 자회사) 49% (2025.02 말 기준)",
+      fuel: "LNG · 중앙급전",
+      cod: "2017.2 (#1호기) · 2017.3 (#2호기)",
+      note: "명목 설비용량 1,820 MW(910 MW × 2). SK이노베이션 계열 LNG 직도입(PRISM Energy) 발전소."
+    },
+    timeline: [
+      { date: "2011.6", title: "파주에너지서비스 설립", desc: "SK E&S 계열 민간발전사." },
+      { date: "2014.4 ~ 2017.3", title: "1·2호기 준공", desc: "910 MW급 2기 — 2017.2.1(#1)·2017.3.28(#2) 상업운전." },
+      { date: "2019", title: "SK E&S 지분 49% GEN PLUS에 매각", desc: "SK 51% · EGCO 49% 체제." },
+      { date: "2024.11", title: "SK이노베이션, SK E&S 흡수합병", desc: "지분 51% 승계." }
+    ]
+  },
+  {
+    id: "incheon",
+    pin: 9,
+    tab: "인천 복합",
+    name: "한국중부발전 인천복합발전소",
+    badge: "인천 원창동 (1,462 MW)",
+    subTag: "한국중부발전 (한전 100%) · 인천 서구 원창동",
+    overview: {
+      capacity: "1,462 MW (#1~3호기 · GT 949.4 MW + ST 513.0 MW)",
+      units: "9대 · GT 160.729 MW × 2 + GT 163.979 MW × 2 + GT 150 MW × 2 + ST 182.081 MW + ST 180.95 MW + ST 150 MW",
+      area: "인천 서구 원창동",
+      operator: "한국중부발전 — 한국전력공사 100% 자회사 (2025.12 말 기준)",
+      fuel: "LNG · 중앙급전",
+      cod: "2005.6 (#1) → 2009.6 (#2) → 2012.12 (#3)",
+      note: "3호기(450 MW)는 보령복합 #4를 이설한 설비."
+    },
+    timeline: [
+      { date: "2005.6", title: "#1호기 준공 (503.5 MW)", desc: "GT 160.729 MW × 2 + ST 182.081 MW." },
+      { date: "2009.6", title: "#2호기 준공 (508.9 MW)", desc: "GT 163.979 MW × 2 + ST 180.95 MW." },
+      { date: "2012.12", title: "#3호기 준공 (450 MW)", desc: "보령복합 #4 이설 — 총 1,462 MW." }
+    ]
+  },
+  {
+    id: "pocheonpower",
+    pin: 10,
+    tab: "포천파워",
+    name: "포천파워 포천LNG복합발전소",
+    badge: "DL그룹 민자발전 (1,450 MW)",
+    subTag: "포천파워 (DL에너지 55.6% · KIAMCO 44.4%) · 경기 포천 창수",
+    overview: {
+      capacity: "1,450 MW (#1·#2호기 · GT 962 MW + ST 488 MW)",
+      units: "6대 · GT 240.5 MW × 4 + ST 244 MW × 2",
+      area: "경기 포천시 창수면",
+      operator: "포천파워 — DL에너지 55.6%(의결권 기준) · KIAMCO 사모특별자산투자신탁 44.4% (2024.07 말 기준)",
+      fuel: "LNG · 중앙급전",
+      cod: "2014.6 (#1호기) · 2014.8 (#2호기)",
+      note: "명목 설비용량 1,560 MW(780 MW × 2). 2022~23년 DL에너지가 태영건설 지분 15.6% 등을 인수해 55.6%로 확대."
+    },
+    timeline: [
+      { date: "2008.7", title: "포천파워 설립", desc: "대림산업(DL) 계열 민자발전사." },
+      { date: "2014.6 ~ 2014.8", title: "1·2호기 상업운전", desc: "780 MW급 2기." },
+      { date: "2022 ~ 2023", title: "DL에너지 지분 55.6%", desc: "태영건설(15.6%) 등 보유 지분 매입." }
+    ]
+  },
+  {
+    id: "cgn",
+    pin: 11,
+    tab: "씨지앤 율촌",
+    name: "씨지앤율촌전력 율촌LNG복합발전소",
+    badge: "중국 CGN 계열 (1,390 MW)",
+    subTag: "씨지앤율촌전력 (씨지앤코리아홀딩스 100%) · 전남 순천",
+    overview: {
+      capacity: "1,390 MW (#1·#2호기 · GT 899.2 MW + ST 490.5 MW)",
+      units: "6대 · GT 163.8 MW × 2 + GT 285.8 MW × 2 + ST 197.9 MW + ST 292.6 MW",
+      area: "전남 순천시 해룡면 (율촌산업단지)",
+      operator: "씨지앤율촌전력 — 씨지앤코리아홀딩스(CGN Korea Holdings) 100% (2025.12 말 기준)",
+      fuel: "LNG · 중앙급전",
+      cod: "2005.7 (#1호기) · 2014.4 (#2호기)",
+      note: "중국 CGN(중국핵전집단) 계열 국내 민자발전. 구 현대에너지 → 미란트율촌전력 → MPC율촌전력 → 씨지앤율촌전력."
+    },
+    timeline: [
+      { date: "2004.7 ~ 2005.7", title: "#1호기 준공 (525.5 MW)", desc: "GT 163.8 MW × 2 + ST 197.9 MW." },
+      { date: "2010", title: "CGN(중국핵전집단) 인수", desc: "MPC(Meiya Power) 100% 지분 인수." },
+      { date: "2013.6 ~ 2014.4", title: "#2호기 준공 (864.2 MW)", desc: "GT 285.8 MW × 2 + ST 292.6 MW." }
+    ]
+  },
+  {
+    id: "boryeong",
+    pin: 12,
+    tab: "보령 복합",
+    name: "한국중부발전 보령복합발전소",
+    badge: "충남 보령 LNG 복합 (1,350 MW)",
+    subTag: "한국중부발전 (한전 100%) · 충남 보령 오천",
+    overview: {
+      capacity: "1,350 MW (#1~3호기 · GT 900 MW + ST 450 MW)",
+      units: "9대 · GT 150 MW × 6 + ST 150 MW × 3",
+      area: "충남 보령시 오천면",
+      operator: "한국중부발전 — 한국전력공사 100% 자회사 (2025.12 말 기준)",
+      fuel: "LNG · 중앙급전",
+      cod: "1997.7~8 (GT) · 2002.5~8 (ST)",
+      note: "보령복합 #4는 2012.12 인천복합 #3으로 이설."
+    },
+    timeline: [
+      { date: "1997.7 ~ 1997.8", title: "GT 6기 준공 (900 MW)", desc: "가스터빈 150 MW × 6기." },
+      { date: "2002.5 ~ 2002.8", title: "ST 3기 준공 (450 MW) — 1,350 MW 완성", desc: "증기터빈 150 MW × 3기." },
+      { date: "2012.12", title: "#4호기 인천복합 #3으로 이설", desc: "보령복합 #4를 인천복합 #3으로 이전." }
+    ]
+  },
+  {
+    id: "ulsangps",
+    pin: 13,
+    tab: "울산GPS 복합",
+    name: "울산지피에스 울산GPS LNG·LPG 겸용 복합발전소",
+    badge: "세계 최초 LNG·LPG 겸용 (1,105 MW)",
+    subTag: "울산지피에스 (SK가스 51% · 스틱한투인프라 49%) · 울산 남구",
+    overview: {
+      capacity: "1,105 MW (GT 743.4 MW + ST 361.2 MW) — 사업자 표기 LNG 1,212 MW · LPG 1,171 MW",
+      units: "3대 · GT 371.7 MW × 2 + ST 361.2 MW",
+      area: "울산 남구 용잠로 (고사동) — 미포국가산단",
+      operator: "울산지피에스(UGPS) — SK가스 51.0% · 스틱한투인프라 49.0% (2026.06.30 매각 종결)",
+      fuel: "LNG·LPG 겸용 · 중앙급전",
+      cod: "2022.3 착공 → 2024.12 상업운전 개시",
+      note: "세계 최초 LNG·LPG 겸용 발전소. 2026.06.30 SK가스 지분 49%를 스틱·한투PE 컨소시엄에 1조 2,242억 원에 매각(SK가스 51% 최대주주 유지)."
+    },
+    timeline: [
+      { date: "2022.3", title: "착공 (총사업비 1조 4,120억 원)", desc: "가스터빈 2기 + 스팀터빈 1기." },
+      { date: "2024.12", title: "상업운전 개시", desc: "4월 KET LNG 도입, 5월 시운전." },
+      { date: "2026.6.30", title: "SK가스 지분 49% 매각 종결", desc: "스틱한투인프라에 1조 2,242억 원 — SK가스 51% 유지." }
+    ]
+  },
+  {
+    id: "yeoju",
+    pin: 14,
+    tab: "여주 복합",
+    name: "여주에너지서비스 여주천연가스발전소",
+    badge: "SK이노베이션 E&S 여주 (1,025 MW)",
+    subTag: "여주에너지서비스 (SK이노베이션 90.8%) · 경기 여주 북내",
+    overview: {
+      capacity: "1,025 MW (GT 672 MW + ST 353.4 MW)",
+      units: "3대 · GT 336.022 MW × 2 + ST 353.356 MW",
+      area: "경기 여주시 북내면",
+      operator: "여주에너지서비스 — SK이노베이션 90.8% · 넥스젠에너지제2호(우선주) 9.2% (2025.12 말 기준)",
+      fuel: "LNG · 중앙급전",
+      cod: "2023.07 준공",
+      note: "SK이노베이션 E&S의 최신 수도권 LNG 복합. 여주에너지서비스 CPS(1.35조 원) 유동화 기초자산."
+    },
+    timeline: [
+      { date: "2018.10", title: "여주에너지서비스 설립", desc: "SK E&S 계열 민간발전사." },
+      { date: "2023.07", title: "여주복합 상업운전", desc: "GT 336 MW × 2 + ST 353.4 MW." },
+      { date: "2024.11", title: "SK이노베이션, SK E&S 흡수합병", desc: "지분 90.8% 승계." }
+    ]
+  },
+  {
+    id: "tongyeong",
+    pin: 15,
+    tab: "통영 천연가스",
+    name: "통영에코파워 통영천연가스복합발전소",
+    badge: "HDC·한화 합작 (1,012 MW)",
+    subTag: "통영에코파워 (HDC 60.5% · 한화에너지 39.5%) · 경남 통영",
+    overview: {
+      capacity: "1,012 MW (GT 663 MW + ST 349 MW)",
+      units: "3대 · GT 331.5 MW × 2 + ST 349 MW",
+      area: "경남 통영시 광도면 (안정국가산단)",
+      operator: "통영에코파워 — HDC 60.5% · 한화에너지 39.5% (2024.10 말 기준)",
+      fuel: "LNG · 중앙급전",
+      cod: "2024.10.29 상업운전 개시",
+      note: "HDC가 건설·운영, 한화에너지가 LNG 공급. 호라이즌 에너지(SG)로부터 LNG 직도입. 총사업비 약 1조 3,000억 원."
+    },
+    timeline: [
+      { date: "2013.5", title: "통영에코파워 설립 (HDC 100%)", desc: "지주사 HDC 100% 출자." },
+      { date: "2020", title: "착공", desc: "2020년 착공, 약 1조 3,000억 원 투입." },
+      { date: "2021", title: "한화에너지 지분 39.5% 출자", desc: "한화건설·한화에너지 추가 출자." },
+      { date: "2024.10.29", title: "상업운전 개시", desc: "1,012 MW급 LNG 복합발전소." }
+    ]
+  },
+  {
+    id: "skens",
+    pin: 16,
+    tab: "SK E&S 광양",
+    name: "SK이노베이션 E&S 광양천연가스발전소",
+    badge: "국내 최초 민간 LNG 직도입 (989 MW)",
+    subTag: "SK이노베이션 E&S (SK이노베이션 100%) · 전남 광양 금호동",
+    overview: {
+      capacity: "989 MW (#1·#2호기 · GT 612.4 MW + ST 376.8 MW) — 사업자 표기 1,126 MW",
+      units: "6대 · GT 153.1 MW × 4 + ST 188.4 MW × 2",
+      area: "전남 광양시 금호동 (제철로)",
+      operator: "SK이노베이션 E&S — SK이노베이션 100% (2024.11 SK E&S 흡수합병, 사내부문)",
+      fuel: "LNG · 중앙급전",
+      cod: "2006.2 (#1호기) · 2006.5 (#2호기)",
+      note: "2006년 인도네시아 탕구 LNG 직도입으로 준공한 국내 최초 민간 LNG 직도입 발전소. 2011.8 구 케이파워(K-Power) 흡수합병."
+    },
+    timeline: [
+      { date: "2003.9", title: "광양복합화력 착공", desc: "SK(주) 65% · BP 35% 합작 케이파워." },
+      { date: "2006.2 ~ 2006.5", title: "#1·#2호기 상업운전", desc: "1호기 2006.2, 2호기 2006.5 — 인도네시아 탕구 LNG 직도입." },
+      { date: "2011.8", title: "SK E&S, 케이파워 흡수합병", desc: "광양 발전소 직접 운영." },
+      { date: "2024.11", title: "SK이노베이션, SK E&S 흡수합병", desc: "SK이노베이션 E&S 사내부문으로 편입." }
+    ]
+  },
+  {
+    id: "bundang",
+    pin: 17,
+    tab: "분당 복합",
+    name: "한국남동발전 분당복합발전소",
+    badge: "경기 성남 LNG 복합 (922 MW)",
+    subTag: "한국남동발전 (한전 100%) · 경기 성남 분당",
+    overview: {
+      capacity: "922 MW (#1·#2호기 · GT 622.1 MW + ST 300 MW)",
+      units: "10대 · GT 77.758 MW × 8 + ST 185 MW + ST 115 MW",
+      area: "경기 성남시 분당동",
+      operator: "한국남동발전 — 한국전력공사 100% 자회사 (2025.12 말 기준)",
+      fuel: "LNG · 중앙급전",
+      cod: "1992.4 ~ 1997.3",
+      note: "분당#1: GT 77.758 MW × 5(1992.4~6) + ST 185 MW(1993.9); 분당#2: GT 77.758 MW × 3(1995.6) + ST 115 MW(1997.3)."
+    },
+    timeline: [
+      { date: "1992.4 ~ 1992.6", title: "분당#1 GT 5기 준공 (388.8 MW)", desc: "GT 77.758 MW × 5기." },
+      { date: "1993.9", title: "분당#1 ST 준공 (185 MW)", desc: "증기터빈 가동." },
+      { date: "1995.6 ~ 1997.3", title: "분당#2 준공 (348.3 MW) — 총 922 MW", desc: "GT 3기 + ST 115 MW." }
+    ]
+  },
+  {
+    id: "ilsan",
+    pin: 18,
+    tab: "일산 복합",
+    name: "한국동서발전 일산복합발전소",
+    badge: "고양 일산 LNG 복합 (900 MW)",
+    subTag: "한국동서발전 (한전 100%) · 경기 고양 백석",
+    overview: {
+      capacity: "900 MW (#1·#2호기 · GT 600 MW + ST 300 MW)",
+      units: "8대 · GT 100 MW × 6 + ST 200 MW + ST 100 MW",
+      area: "경기 고양시 백석동",
+      operator: "한국동서발전 — 한국전력공사 100% 자회사 (2025.12 말 기준)",
+      fuel: "LNG · 중앙급전",
+      cod: "1993.2 ~ 1996.3",
+      note: "일산#1: GT 100 MW × 4(1993.2) + ST 200 MW(1993.12); 일산#2: GT 100 MW × 2(1995.6) + ST 100 MW(1996.3)."
+    },
+    timeline: [
+      { date: "1993.2 ~ 1993.12", title: "일산#1호기 준공 (600 MW)", desc: "GT 100 MW × 4 + ST 200 MW." },
+      { date: "1995.6 ~ 1996.3", title: "일산#2호기 준공 (300 MW) — 총 900 MW", desc: "GT 100 MW × 2 + ST 100 MW." }
+    ]
+  },
+  {
+    id: "pocheonnat",
+    pin: 19,
+    tab: "포천 천연복합",
+    name: "포천민자발전 포천천연가스발전소",
+    badge: "대우건설 주도 민자발전 (874 MW)",
+    subTag: "포천민자발전 (대우건설 42% · KIAMCO 53%) · 경기 포천 신북",
+    overview: {
+      capacity: "874 MW (GT 575.4 MW + ST 298.8 MW)",
+      units: "3대 · GT 287.7 MW × 2 + ST 298.8 MW",
+      area: "경기 포천시 신북면 (계류리)",
+      operator: "포천민자발전 — 대우건설 42% · KIAMCO 파워에너지 사모특별자산투자신탁 제3호 53% · 도원이엔씨 5% (2019년 보도 기준)",
+      fuel: "LNG · 중앙급전",
+      cod: "2017.3 준공 · 상업운전",
+      note: "포천파워와 별개 법인. 2017.9.21 1호기 준공식."
+    },
+    timeline: [
+      { date: "2014.8", title: "착공 (총사업비 9,732억 원)", desc: "산업은행 주관 프로젝트파이낸싱." },
+      { date: "2017.3", title: "상업운전 개시", desc: "포천LNG복합화력발전소." },
+      { date: "2017.9.21", title: "1호기 준공식", desc: "본격 전력 생산." }
+    ]
+  },
+  {
+    id: "pyeongtaek",
+    pin: 20,
+    tab: "평택 복합",
+    name: "한국서부발전 평택복합발전소",
+    badge: "서부발전 평택 LNG 복합 (869 MW)",
+    subTag: "한국서부발전 (한전 100%) · 경기 평택 포승",
+    overview: {
+      capacity: "869 MW (#2호기 · GT 572.6 MW + ST 295.9 MW)",
+      units: "3대 · GT 286.3 MW × 2 + ST 295.9 MW",
+      area: "경기 평택시 포승면",
+      operator: "한국서부발전 — 한국전력공사 100% 자회사 (2025.12 말 기준)",
+      fuel: "LNG · 중앙급전",
+      cod: "2013.7 (GT) · 2014.9 (ST)",
+      note: "노후 평택복합 #1호기는 2018.1 폐지되어 현재 #2호기만 운전."
+    },
+    timeline: [
+      { date: "2013.7", title: "평택#2 GT 2기 준공 (572.6 MW)", desc: "GT 286.3 MW × 2." },
+      { date: "2014.9", title: "ST 준공 (295.9 MW)", desc: "증기터빈 가동." },
+      { date: "2018.1", title: "평택#1 폐지", desc: "노후 1호기 폐지." }
+    ]
+  },
+  {
+    id: "sinpyeongtaek",
+    pin: 21,
+    tab: "신평택 복합",
+    name: "신평택발전 신평택천연가스발전소",
+    badge: "서부발전·GS·KB 합작 (863 MW)",
+    subTag: "신평택발전 (서부발전 48.6% · GS에너지 35.0%) · 경기 평택 포승",
+    overview: {
+      capacity: "863 MW (GT 580.4 MW + ST 282.9 MW) — 사업자 표기 950 MW",
+      units: "3대 · GT 290.2 MW × 2 + ST 282.9 MW",
+      area: "경기 평택시 포승읍",
+      operator: "신평택발전 — 한국서부발전 48.6% · GS에너지 35.0% · KB자산운용 16.4% (2025.12 말 기준)",
+      fuel: "LNG · 중앙급전",
+      cod: "2019.10.25 준공 · 2019.10.29 상업운전",
+      note: "GS에너지 LNG 직도입, 서부발전 O&M. 345 kV 송전선로 21.2 km(평택 포승~화성)."
+    },
+    timeline: [
+      { date: "2014.6", title: "신평택발전 설립", desc: "서부발전·GS에너지·KB자산운용 합작." },
+      { date: "2017.1", title: "착공", desc: "평택시 포승읍." },
+      { date: "2019.10 ~ 2019.11", title: "준공·상업운전 (950 MW급)", desc: "2019.10.25 준공, 10.29 상업운전, 11.29 준공식." }
+    ]
+  },
+  {
+    id: "yeongwol",
+    pin: 22,
+    tab: "영월 복합",
+    name: "한국남부발전 영월복합발전소",
+    badge: "강원 영월 LNG 복합 (848 MW)",
+    subTag: "한국남부발전 (한전 100%) · 강원 영월",
+    overview: {
+      capacity: "848 MW (GT 549 MW + ST 299 MW)",
+      units: "4대 · GT 183 MW × 3 + ST 299 MW",
+      area: "강원 영월군 영월읍",
+      operator: "한국남부발전 — 한국전력공사 100% 자회사 (2025.12 말 기준)",
+      fuel: "LNG · 중앙급전",
+      cod: "2010.10 준공",
+      note: "GT 183 MW 3기와 ST 299 MW 1기로 구성."
+    },
+    timeline: [
+      { date: "2010.10", title: "GT 3기·ST 1기 준공 (848 MW)", desc: "영월복합발전소 준공." }
+    ]
+  },
+  {
+    id: "oseong",
+    pin: 23,
+    tab: "평택에너지 오성",
+    name: "평택에너지서비스 오성복합발전소",
+    badge: "LS E1 계열 (770 MW)",
+    subTag: "평택에너지서비스 (이원평택에너지 100%) · 경기 평택 오성",
+    overview: {
+      capacity: "770 MW (GT 497.0 MW + ST 272.8 MW) — 사업자 표기 833 MW",
+      units: "4대 · GT 165.68 MW × 3 + ST 272.79 MW",
+      area: "경기 평택시 오성면",
+      operator: "평택에너지서비스 — ㈜이원평택에너지 100% (E1 88.7% · 칼리스타·메리츠 컨소시엄 11.3%) (2024.09 인수)",
+      fuel: "LNG · 중앙급전",
+      cod: "2013.3.22 상업운전",
+      note: "2015.1 SK E&S → 하나파워패키지 → 2024.9 E1(LS그룹) 이원평택에너지가 5,943억 원에 인수, 2024.10 LS 기업집단 편입."
+    },
+    timeline: [
+      { date: "2008.5", title: "SPC 설립 (디오피서비스)", desc: "발전사업 허가 취득." },
+      { date: "2010.6", title: "평택에너지서비스로 사명 변경", desc: "PF 금융약정 5,900억 원 체결." },
+      { date: "2013.3", title: "오성복합 상업운전", desc: "2013.3.22 상업운전 개시." },
+      { date: "2015.1", title: "SK E&S → 하나파워패키지 주주 변경", desc: "하나증권 SPC가 지분 100% 인수." },
+      { date: "2024.9", title: "E1 이원평택에너지 100% 인수 (5,943억 원)", desc: "2024.10 LS 기업집단 편입." }
+    ]
+  },
+  {
+    id: "spower",
+    pin: 24,
+    tab: "에스파워 안산",
+    name: "에스파워 안산복합화력발전소",
+    badge: "삼천리·남동발전 합작 (751 MW)",
+    subTag: "에스파워 (삼천리 51% · 남동발전 49%) · 경기 안산 단원구",
+    overview: {
+      capacity: "751 MW (GT 485.8 MW + ST 265.4 MW) — 사업자 표기 834 MW",
+      units: "3대 · GT 242.9 MW × 2 + ST 265.4 MW",
+      area: "경기 안산시 단원구 (시화MTV)",
+      operator: "에스파워 — ㈜삼천리 51% · 한국남동발전 49% (2022.12 말 기준)",
+      fuel: "LNG · 중앙급전",
+      cod: "2014.11 상업운전",
+      note: "생산 전력은 전력거래소, 열은 안산도시개발에 판매."
+    },
+    timeline: [
+      { date: "2012.1", title: "에스파워 설립", desc: "삼천리 51% · 한국남동발전 49%." },
+      { date: "2014.11", title: "안산복합 상업운전", desc: "시화멀티테크노밸리 내 LNG 복합." }
+    ]
+  },
+  {
+    id: "seoul",
+    pin: 25,
+    tab: "서울 복합",
+    name: "한국중부발전 서울복합발전소",
+    badge: "당인리 부지 · 도심 지하 LNG 복합 (738 MW)",
+    subTag: "한국중부발전 (한전 100%) · 서울 마포",
+    overview: {
+      capacity: "738 MW (#1·#2호기 · GT 482.6 MW + ST 255.8 MW)",
+      units: "4대 · GT 241.298 MW × 2 + ST 127.875 MW × 2",
+      area: "서울 마포구 토정로 (구 당인리발전소 부지)",
+      operator: "한국중부발전 — 한국전력공사 100% 자회사 (2025.12 말 기준)",
+      fuel: "LNG · 중앙급전",
+      cod: "2019.6 (#2호기) · 2019.11 (#1호기)",
+      note: "2013.6 착공, 2019.11 준공 — 대용량 발전소를 도심 지하에 건설한 세계 최초 사례. 지상은 마포새빛문화숲 공원, 인근 10만 가구에 지역난방 공급."
+    },
+    timeline: [
+      { date: "2013.6", title: "착공 (구 당인리발전소 부지)", desc: "국내 최초 화력발전소 부지 지하화." },
+      { date: "2019.6", title: "#2호기 준공 (369.2 MW)", desc: "GT 241.298 MW + ST 127.875 MW." },
+      { date: "2019.11", title: "#1호기 준공 — 738 MW 완성", desc: "GT 241.298 MW + ST 127.875 MW." },
+      { date: "2021.11.23", title: "준공식 · 마포새빛문화숲 개방", desc: "지상 공원 조성." }
+    ]
+  },
+  {
+    id: "gunsan",
+    pin: 26,
+    tab: "군산 복합",
+    name: "한국서부발전 군산복합발전소",
+    badge: "전북 군산 LNG 복합 (718 MW)",
+    subTag: "한국서부발전 (한전 100%) · 전북 군산",
+    overview: {
+      capacity: "718 MW (GT 466.6 MW + ST 251.8 MW)",
+      units: "3대 · GT 233.3 MW × 2 + ST 251.8 MW",
+      area: "전북 군산시 경암동",
+      operator: "한국서부발전 — 한국전력공사 100% 자회사 (2025.12 말 기준)",
+      fuel: "LNG · 중앙급전",
+      cod: "2010.5 준공",
+      note: "GT 233.3 MW 2기와 ST 251.8 MW 1기로 구성."
+    },
+    timeline: [
+      { date: "2010.5", title: "GT 2기·ST 1기 준공 (718.4 MW)", desc: "군산복합발전소 준공." }
+    ]
+  },
+  {
+    id: "yeongnam",
+    pin: 27,
+    tab: "영남파워",
+    name: "코스포영남파워 영남LNG복합발전소",
+    badge: "남부발전 100% 자회사 (443 MW)",
+    subTag: "코스포영남파워 (한국남부발전 100%) · 울산 남구",
+    overview: {
+      capacity: "443 MW (GT 292 MW + ST 150.8 MW)",
+      units: "2대 · GT 292 MW + ST 150.8 MW",
+      area: "울산 남구 장생포로 (야음장생포동)",
+      operator: "코스포영남파워 — 한국남부발전 100% (2023.07 콜옵션 행사 후)",
+      fuel: "LNG · 중앙급전",
+      cod: "2017.10 준공",
+      note: "1971년 준공된 영남화력(중유) 부지에 건설. 한전 월보 분류상 타 발전회사에 포함."
+    },
+    timeline: [
+      { date: "2015.10", title: "코스포영남파워 설립", desc: "한국남부발전 50%+1주 출자." },
+      { date: "2017.10", title: "영남 LNG 복합 상업운전 (442.8 MW)", desc: "울산 영남화력 부지 전환." },
+      { date: "2023.7", title: "남부발전 콜옵션 행사 — 지분 100%", desc: "재무적투자자(FI) 지분 799만 주 매수." }
+    ]
+  },
+  {
+    id: "andong",
+    pin: 28,
+    tab: "안동 복합",
+    name: "한국남부발전 안동복합발전소",
+    badge: "경북 안동 LNG 복합 (362 MW)",
+    subTag: "한국남부발전 (한전 100%) · 경북 안동",
+    overview: {
+      capacity: "362 MW (GT 234.5 MW + ST 127.1 MW)",
+      units: "2대 · GT 234.5 MW + ST 127.1 MW",
+      area: "경북 안동시 풍산읍",
+      operator: "한국남부발전 — 한국전력공사 100% 자회사 (2025.12 말 기준)",
+      fuel: "LNG · 중앙급전",
+      cod: "2014.3 준공",
+      note: "GT 234.5 MW + ST 127.1 MW 1블록."
+    },
+    timeline: [
+      { date: "2014.3", title: "GT·ST 준공 (361.6 MW)", desc: "안동복합발전소 준공." }
+    ]
+  },
+  {
+    id: "jeju",
+    pin: 29,
+    tab: "제주 복합",
+    name: "한국중부발전 제주LNG복합발전소",
+    badge: "제주 최초 LNG 복합 (229 MW)",
+    subTag: "한국중부발전 (한전 100%) · 제주 제주시",
+    overview: {
+      capacity: "229 MW (#1·#2호기 · GT 143.8 MW + ST 84.9 MW)",
+      units: "4대 · GT 71.893 MW × 2 + ST 42.474 MW × 2",
+      area: "제주 제주시 원당로 (제주발전본부)",
+      operator: "한국중부발전 — 한국전력공사 100% 자회사 (2025.12 말 기준)",
+      fuel: "LNG · 중앙급전",
+      cod: "2018.6 (#1호기) · 2018.8 (#2호기)",
+      note: "제주 지역 최초 LNG 복합. 총사업비 2,694억 원, 비상시 경유 겸용 설비."
+    },
+    timeline: [
+      { date: "2016.6", title: "착공", desc: "제주발전본부 부지." },
+      { date: "2018.6 ~ 2018.8", title: "#1·#2호기 준공 (228.7 MW)", desc: "114.3 MW급 2블록 — 각 GT 71.893 MW + ST 42.474 MW." },
+      { date: "2018.12.6", title: "준공식", desc: "제주 지역 LNG 시대 개막." }
+    ]
+  },
+  {
+    id: "namjeju",
+    pin: 30,
+    tab: "남제주 복합",
+    name: "한국남부발전 남제주복합발전소",
+    badge: "국내 최초 스마트발전소 (159 MW)",
+    subTag: "한국남부발전 (한전 100%) · 제주 서귀포",
+    overview: {
+      capacity: "159 MW (GT 102.1 MW + ST 56.7 MW)",
+      units: "3대 · GT 51.057 MW × 2 + ST 56.682 MW",
+      area: "제주 서귀포시 안덕면 (남제주발전본부)",
+      operator: "한국남부발전 — 한국전력공사 100% 자회사 (2025.12 말 기준)",
+      fuel: "LNG · 중앙급전",
+      cod: "2020.11 준공 · 상업운전",
+      note: "총사업비 3,821억 원, 지능형 예측진단·가상발전소 적용 국내 최초 스마트발전소."
+    },
+    timeline: [
+      { date: "2020.11", title: "남제주복합 준공 (150 MW급)", desc: "GT 51.057 MW × 2 + ST 56.682 MW." },
+      { date: "2020.11.30", title: "준공식", desc: "국내 최초 스마트발전소." }
+    ]
+  },
+  {
+    id: "hanlim",
+    pin: 31,
+    tab: "한림 복합",
+    name: "한국남부발전 한림복합발전소",
+    badge: "제주 한림 LNG 전환 (105 MW)",
+    subTag: "한국남부발전 (한전 100%) · 제주 제주시 한림",
+    overview: {
+      capacity: "105 MW (GT 70 MW + ST 35 MW)",
+      units: "3대 · GT 35 MW × 2 + ST 35 MW",
+      area: "제주 제주시 한림읍",
+      operator: "한국남부발전 — 한국전력공사 100% 자회사 (2025.12 말 기준)",
+      fuel: "LNG (2019.10 등유→LNG 전환) · 중앙급전",
+      cod: "1995.6 ~ 1997.7 준공",
+      note: "2019.10 유류(등유)에서 LNG로 연료 전환, 제주 LNG 생산기지 준공과 함께 제주 전력 자립도 향상에 기여."
+    },
+    timeline: [
+      { date: "1995.6 ~ 1997.7", title: "한림복합 준공 (3대 105 MW)", desc: "GT 35 MW × 2 + ST 35 MW." },
+      { date: "2019.10", title: "유류 → LNG 연료 전환", desc: "제주 LNG 생산기지 준공과 연계." }
+    ]
+  }
+];
+
+function renderLngccProjectDetail(lngccId) {
+  const proj = LNGCC_PROJECTS_DETAIL.find(p => p.id === lngccId) || LNGCC_PROJECTS_DETAIL[0];
+  const tabsWrap = document.getElementById("lngcc-project-tabs");
+  const panel = document.getElementById("lngcc-detail-panel");
+  if (!tabsWrap || !panel) return;
+
+  if (!tabsWrap.dataset.rendered) {
+    tabsWrap.innerHTML = LNGCC_PROJECTS_DETAIL.map(p =>
+      `<button class="tab-btn lngcc-proj-btn${p.id === proj.id ? " active" : ""}" type="button" data-lngcc="${p.id}" data-lngcc-pin="${p.pin}" style="padding:7px 11px; font-size:12px;">${chpPinNo(p.pin)} ${p.tab}</button>`
+    ).join("");
+    tabsWrap.dataset.rendered = "1";
+    tabsWrap.querySelectorAll(".lngcc-proj-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        tabsWrap.querySelectorAll(".lngcc-proj-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        renderLngccProjectDetail(btn.dataset.lngcc);
+      });
+    });
+  }
+
+  const ov = proj.overview;
+  const timelineHtml = proj.timeline.map((item, idx) => `
+    <div style="position:relative; padding-left:22px; padding-bottom:${idx === proj.timeline.length - 1 ? "0" : "12px"}; border-left:2px solid var(--line-strong); margin-left:6px;">
+      <span style="position:absolute; left:-6px; top:3px; width:10px; height:10px; border-radius:50%; background:${idx === proj.timeline.length - 1 ? "var(--teal)" : "var(--brass)"}; border:2px solid var(--surface);"></span>
+      <div style="font-size:11.5px; font-weight:700; color:var(--teal); font-family:'JetBrains Mono', monospace; margin-bottom:2px;">${item.date}</div>
+      <div style="font-size:13.5px; font-weight:700; color:var(--ink); margin-bottom:3px;">${item.title}</div>
+      <div style="font-size:12.5px; color:var(--ink-muted); line-height:1.55;">${item.desc}</div>
+    </div>
+  `).join("");
+
+  panel.innerHTML = `
+    <div class="panel-card">
+      <div class="chart-header" style="margin-bottom:12px;">
+        <div>
+          <span class="sector-tag">${proj.subTag}</span>
+          <h3 class="chart-title" style="font-size:18px;">${chpPinNo(proj.pin)} ${proj.name}</h3>
+        </div>
+        <span class="career-sector-badge">${proj.badge}</span>
+      </div>
+
+      <div style="font-size:12px; font-weight:700; color:var(--ink); margin:10px 0 8px;">1. 발전소 개요</div>
+      <div class="data-table-wrap" style="margin-bottom:16px;">
+        <table class="data-table">
+          <tbody>
+            <tr><th style="width:110px;">설비용량</th><td><strong>${ov.capacity}</strong></td></tr>
+            <tr><th>발전기 · 대수</th><td>${ov.units}</td></tr>
+            <tr><th>소재지</th><td>${ov.area}</td></tr>
+            <tr><th>운영사 · 지분</th><td>${chpBasisHtml(ov.operator)}</td></tr>
+            <tr><th>연료 · 급전</th><td>${ov.fuel}</td></tr>
+            <tr><th>준공 · 상업운전</th><td>${ov.cod}</td></tr>
+            <tr><th>핵심 특징</th><td>${ov.note}</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div style="font-size:12px; font-weight:700; color:var(--ink); margin:12px 0 10px;">2. 주요 연혁 및 진행현황</div>
+      <div style="padding:6px 4px;">
+        ${timelineHtml}
+      </div>
+    </div>
+  `;
+}
+
+renderLngccProjectDetail("posco");
 
 // 해상풍력 입찰 연도별 발전소 위치 지도 데이터 (20개 선정 사업)
 const OFFSHORE_AUCTION_PLANTS = [
