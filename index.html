@@ -1485,6 +1485,89 @@ svg.svg-chart {
   height: auto;
   display: block;
 }
+
+/* ===== 시장참여자 (KKR · KB은행 · 신한은행 · 메리츠증권) ===== */
+.players-overview {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+@media (min-width: 820px) {
+  .players-overview { grid-template-columns: repeat(4, 1fr); }
+}
+.player-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 13px 15px;
+  box-shadow: var(--shadow);
+  min-width: 0;
+  cursor: pointer;
+  text-align: left;
+  font-family: 'Pretendard', sans-serif;
+  transition: border-color 0.15s ease;
+}
+.player-card:hover { border-color: var(--accent); }
+.player-card.active { border-color: var(--brass); box-shadow: inset 0 0 0 1px var(--brass); }
+.player-card-name {
+  font-family: 'Hahmlet', serif;
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--ink);
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 6px;
+  margin-bottom: 6px;
+}
+.player-card-num {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--brass);
+  white-space: nowrap;
+}
+.player-card-row { font-size: 12px; color: var(--ink-muted); line-height: 1.65; }
+.player-card-row strong { color: var(--ink); font-weight: 700; }
+.role-badge {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 6px;
+  white-space: nowrap;
+  line-height: 1.5;
+}
+.role-badge.direct { color: var(--teal); background: var(--teal-soft); }
+.role-badge.finance { color: var(--accent); background: var(--accent-soft); }
+.role-badge.both { color: var(--brass); background: var(--brass-soft); }
+.player-summary { font-size: 13px; color: var(--ink-muted); line-height: 1.8; margin: 0 0 10px; }
+.player-summary strong { color: var(--ink); }
+.players-table td { vertical-align: top; line-height: 1.6; }
+.players-table th { white-space: nowrap; }
+.players-table .col-deal { min-width: 142px; }
+.players-table .col-sector { min-width: 118px; }
+.players-table .col-role { min-width: 96px; }
+.players-table .col-sum { min-width: 250px; }
+.players-table .col-news { min-width: 150px; font-size: 12px; line-height: 1.75; }
+.players-table a { color: var(--teal); text-decoration: none; }
+.players-table a:hover { text-decoration: underline; }
+.deal-date { font-size: 11.5px; color: var(--ink-muted); white-space: nowrap; }
+.deal-size { font-size: 12px; color: var(--ink); margin-top: 4px; line-height: 1.5; }
+.news-box {
+  margin-top: 14px;
+  background: var(--surface-alt);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 13px 16px;
+}
+.news-box h4 { font-size: 13px; font-weight: 700; color: var(--ink); margin: 0 0 8px; }
+.news-box ol { margin: 0; padding-left: 20px; font-size: 12.5px; line-height: 1.85; color: var(--ink-muted); }
+.news-box li { margin-bottom: 3px; }
+.news-box a { color: var(--teal); text-decoration: none; }
+.news-box a:hover { text-decoration: underline; }
+
 </style>
 </head>
 <body>
@@ -1507,6 +1590,7 @@ svg.svg-chart {
       <button class="main-tab-btn" role="tab" aria-selected="false" data-view="power2025">전력현황</button>
       <button class="main-tab-btn" role="tab" aria-selected="false" data-view="offshore">해상풍력</button>
       <button class="main-tab-btn" role="tab" aria-selected="false" data-view="deals">Deal Case</button>
+      <button class="main-tab-btn" role="tab" aria-selected="false" data-view="players">시장참여자</button>
       <button class="main-tab-btn" role="tab" aria-selected="false" data-view="skgroup">SK그룹</button>
       <button class="main-tab-btn" role="tab" aria-selected="false" data-view="system">제도</button>
     </nav>
@@ -8653,6 +8737,438 @@ svg.svg-chart {
     </div>
   </section>
 
+  <!-- ==================== 9-2. 시장참여자 ==================== -->
+  <section id="view-players" class="view-panel">
+    <div class="section-head">
+      <h2 class="section-title">발전·인프라 시장참여자</h2>
+      <span class="section-num">MARKET PARTICIPANTS · INFRA DEALS</span>
+    </div>
+
+    <div class="players-overview" aria-label="시장참여자 4사 요약">
+      <button type="button" class="player-card active" data-playercard="kkr">
+        <div class="player-card-name">KKR <span class="player-card-num">8건</span></div>
+        <div class="player-card-row"><strong>성향</strong> · 직접투자 (RCPS·바이아웃·JV)</div>
+        <div class="player-card-row"><strong>주요 섹터</strong> · LNG·도시가스, 신재생, AI DC, 환경</div>
+      </button>
+      <button type="button" class="player-card" data-playercard="kb">
+        <div class="player-card-name">KB은행 <span class="player-card-num">10건</span></div>
+        <div class="player-card-row"><strong>성향</strong> · 금융주선 (PF 주관·대주)</div>
+        <div class="player-card-row"><strong>주요 섹터</strong> · 해상풍력, 집단에너지·LNG, SOC, DC·GPU</div>
+      </button>
+      <button type="button" class="player-card" data-playercard="shinhan">
+        <div class="player-card-name">신한은행 <span class="player-card-num">10건</span></div>
+        <div class="player-card-row"><strong>성향</strong> · 금융주선 (PF 주선·대주)</div>
+        <div class="player-card-row"><strong>주요 섹터</strong> · 해상풍력, 태양광, LNG터미널, SOC</div>
+      </button>
+      <button type="button" class="player-card" data-playercard="meritz">
+        <div class="player-card-name">메리츠증권 <span class="player-card-num">7건</span></div>
+        <div class="player-card-row"><strong>성향</strong> · 구조화·직접투자 (PRS·CPS·총액인수)</div>
+        <div class="player-card-row"><strong>주요 섹터</strong> · LNG발전 유동화, 수소, 태양광·BESS, 환경</div>
+      </button>
+    </div>
+
+    <div class="sub-tabs" role="tablist" aria-label="시장참여자 선택">
+      <button class="tab-btn players-sub-btn active" role="tab" aria-selected="true" data-playerview="kkr">KKR</button>
+      <button class="tab-btn players-sub-btn" role="tab" aria-selected="false" data-playerview="kb">KB은행</button>
+      <button class="tab-btn players-sub-btn" role="tab" aria-selected="false" data-playerview="shinhan">신한은행</button>
+      <button class="tab-btn players-sub-btn" role="tab" aria-selected="false" data-playerview="meritz">메리츠증권</button>
+    </div>
+
+    <div id="player-kkr" class="player-sub-panel">
+      <div class="panel-card">
+        <div class="chart-header" style="margin-bottom:10px;">
+          <div>
+            <h3 class="chart-title" style="font-size:18px;">KKR</h3>
+          </div>
+          <span class="career-sector-badge">직접투자 8건</span>
+        </div>
+        <p class="player-summary">국내 인프라에서는 <strong>PF 대주·금융주선 없이 전액 지분성 직접투자</strong>(RCPS·바이아웃·JV)만 한다. SK그룹과는 2021년 SK E&amp;S RCPS(3조 1,350억 원)로 시작해 재생에너지 JV·SK호라이즌·SK이터닉스까지 파트너십을 넓혔다.<br>환경(에코비트→리뉴어스·리뉴원)에서는 인수 후 합병·바이아웃으로 국내 1위 플랫폼을 만들었고, 최근에는 신재생·AI 데이터센터 같은 AI 전력 인프라에 집중한다.</p>
+        <div class="data-table-wrap">
+          <table class="data-table players-table">
+            <thead>
+              <tr><th class="col-deal">딜명 · 시기</th><th class="col-sector">섹터 · 규모</th><th class="col-role">역할</th><th class="col-sum">요약</th><th class="col-news">반영 뉴스</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="col-deal"><strong>SK E&amp;S RCPS 1차</strong><br><span class="deal-date">2021.11</span></td>
+                <td class="col-sector"><span class="career-sector-badge">LNG·도시가스</span><div class="deal-size">2조 4,000억 원 (약 20억 달러)</div></td>
+                <td class="col-role"><span class="role-badge direct">직접투자</span></td>
+                <td class="col-sum">SK E&amp;S가 발행한 RCPS를 아시아태평양 인프라펀드로 인수. 우선배당 연 3.99%, 전환 시 지분 약 8.1%(희석 기준 15.0%) 상당.</td>
+                <td class="col-news"><a href="https://www.investchosun.com/site/data/html_dir/2021/10/12/2021101280080.html" target="_blank" rel="noopener">인베스트조선 2021.10.12</a><br><a href="https://www.fnnews.com/news/202111051520076460" target="_blank" rel="noopener">파이낸셜뉴스 2021.11.05</a></td>
+              </tr>
+              <tr>
+                <td class="col-deal"><strong>SK E&amp;S RCPS 2차 (부산도시가스)</strong><br><span class="deal-date">2022.12 (납입 2023.01)</span></td>
+                <td class="col-sector"><span class="career-sector-badge">도시가스</span><div class="deal-size">7,350억 원</div></td>
+                <td class="col-role"><span class="role-badge direct">직접투자</span></td>
+                <td class="col-sum">부산도시가스를 담보로 한 RCPS 추가 인수. 1·2차 합계 3조 1,350억 원.</td>
+                <td class="col-news"><a href="https://www.kkr.com/kr/ko/kkr-sk-es-%EC%83%81%ED%99%98%EC%A0%84%ED%99%98%EC%9A%B0%EC%84%A0%EC%A3%BCrcps%EC%97%90-%EC%8B%A0%EA%B7%9C-%ED%88%AC%EC%9E%90%EA%B3%84%EC%95%BD-%EC%B2%B4%EA%B2%B0" target="_blank" rel="noopener">KKR 보도자료 2022.12.22</a><br><a href="https://www.investchosun.com/site/data/html_dir/2023/01/04/2023010480197.html" target="_blank" rel="noopener">인베스트조선 2023.01.05</a></td>
+              </tr>
+              <tr>
+                <td class="col-deal"><strong>SK이노–SK E&amp;S 합병 대응 RCPS 승계·재발행</strong><br><span class="deal-date">2024.10</span></td>
+                <td class="col-sector"><span class="career-sector-badge">도시가스·에너지</span><div class="deal-size">3조 1,350억 원 (보장 IRR 9.9%)</div></td>
+                <td class="col-role"><span class="role-badge direct">직접투자</span></td>
+                <td class="col-sum">합병 동의 대가로 보장수익률을 7.5%·9.5%에서 9.9%로 올리고, 중간지주사 2곳(이엔에스시티가스·부산)으로 RCPS를 승계·재발행.</td>
+                <td class="col-news"><a href="https://www.yna.co.kr/view/AKR20241021094351003" target="_blank" rel="noopener">연합뉴스 2024.10.21</a><br><a href="https://www.investchosun.com/site/data/html_dir/2026/05/28/2026052880125.html" target="_blank" rel="noopener">인베스트조선 2026.05.28</a></td>
+              </tr>
+              <tr>
+                <td class="col-deal"><strong>에코비트 (구 에코솔루션그룹)</strong><br><span class="deal-date">2020 인수 → 2024.12 매각</span></td>
+                <td class="col-sector"><span class="career-sector-badge">환경 (폐기물)</span><div class="deal-size">매각 2조 700억 원 (지분 50%, 총투입 1조 3,160억 원)</div></td>
+                <td class="col-role"><span class="role-badge direct">직접투자</span></td>
+                <td class="col-sum">2020년 에코솔루션그룹을 인수해 TSK코퍼레이션과 합병, 국내 1위 종합환경기업 에코비트를 만들었다. 2024년 12월 IMM 컨소시엄에 매각해 7,000억 원대 차익.</td>
+                <td class="col-news"><a href="https://www.yna.co.kr/view/AKR20240826112051008" target="_blank" rel="noopener">연합뉴스 2024.08.26</a><br><a href="https://www.edaily.co.kr/News/Read?mediaCodeNo=257&amp;newsId=02925766639118192" target="_blank" rel="noopener">이데일리 2024.12.13</a></td>
+              </tr>
+              <tr>
+                <td class="col-deal"><strong>SK에코플랜트 환경자회사 3곳 (리뉴어스·리뉴원·리뉴에너지충북)</strong><br><span class="deal-date">2025.08 SPA · 11 종결</span></td>
+                <td class="col-sector"><span class="career-sector-badge">환경 (수처리·폐기물)</span><div class="deal-size">1조 7,800억 원 (인수금융 약 9,300억 원)</div></td>
+                <td class="col-role"><span class="role-badge direct">직접투자</span></td>
+                <td class="col-sum">SK에코플랜트 환경 자회사 3곳 지분 100% 바이아웃. 인수 후 기존 차입금을 리파이낸싱했다.</td>
+                <td class="col-news"><a href="https://www.yna.co.kr/view/AKR20250820049700003" target="_blank" rel="noopener">연합뉴스 2025.08.20</a><br><a href="https://dealsite.co.kr/articles/153085" target="_blank" rel="noopener">딜사이트 2025.12.16</a></td>
+              </tr>
+              <tr>
+                <td class="col-deal"><strong>SK–KKR 신재생에너지 통합법인 JV</strong><br><span class="deal-date">2026.07 본계약</span></td>
+                <td class="col-sector"><span class="career-sector-badge">신재생 (태양광·풍력·ESS)</span><div class="deal-size">약 2조 원 (EV 약 1.8조 원), KKR 지분 51%</div></td>
+                <td class="col-role"><span class="role-badge direct">직접투자</span></td>
+                <td class="col-sum">SK이노 E&amp;S·SK에코플랜트·SK이터닉스의 재생에너지 자산을 한 데 모은 통합법인 출자. 운영 1.7GW → 2031년 10GW 목표.</td>
+                <td class="col-news"><a href="https://www.yna.co.kr/view/AKR20260701087900003" target="_blank" rel="noopener">연합뉴스 2026.07.01</a><br><a href="https://www.sedaily.com/article/20077345" target="_blank" rel="noopener">서울경제 2026.08.09</a></td>
+              </tr>
+              <tr>
+                <td class="col-deal"><strong>SK텔레콤 SK호라이즌 (AI DC·해저케이블)</strong><br><span class="deal-date">2026.08.27</span></td>
+                <td class="col-sector"><span class="career-sector-badge">데이터센터·디지털 인프라</span><div class="deal-size">총 3조 800억 원 (KKR 지분 29%)</div></td>
+                <td class="col-role"><span class="role-badge direct">직접투자</span></td>
+                <td class="col-sum">SK브로드밴드 데이터센터·해저케이블 사업 인적분할 신설법인에 KKR·IMM 컨소가 지분 투자. 8개 DC + 울산·구로 AIDC, 총 318MW.</td>
+                <td class="col-news"><a href="https://www.investchosun.com/site/data/html_dir/2026/08/27/2026082780166.html" target="_blank" rel="noopener">인베스트조선 2026.08.27</a><br><a href="https://www.hankyung.com/article/202608275695i" target="_blank" rel="noopener">한국경제 2026.08.27</a></td>
+              </tr>
+              <tr>
+                <td class="col-deal"><strong>SK이터닉스 지분 43.09%</strong><br><span class="deal-date">2026.03 SPA · 08 종결</span></td>
+                <td class="col-sector"><span class="career-sector-badge">신재생 (태양광·풍력·ESS)</span><div class="deal-size">3,480억 원 (지분 43.09%)</div></td>
+                <td class="col-role"><span class="role-badge direct">직접투자</span></td>
+                <td class="col-sum">SK디스커버리·한앤컴퍼니 보유 지분을 인수해 최대주주 등극. 이어 SK–KKR JV의 핵심 자산이 됐다.</td>
+                <td class="col-news"><a href="https://www.g-enews.com/view.php?ud=2026030712545843970c8c1c064d_1" target="_blank" rel="noopener">글로벌이코노믹 2026.03.07</a><br><a href="https://www.sisajournal-e.com/news/articleView.html?idxno=422658" target="_blank" rel="noopener">시사저널e 2026.07.24</a></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="news-box">
+        <h4>반영 뉴스 목록 — KKR</h4>
+        <ol>
+          <li><a href="https://www.investchosun.com/site/data/html_dir/2021/10/12/2021101280080.html" target="_blank" rel="noopener">SK E&amp;S, 2.4兆 상환전환우선주 투자자에 KKR 선정</a> <span class="news-meta">— 인베스트조선 · 2021.10.12</span></li>
+          <li><a href="https://www.fnnews.com/news/202111051520076460" target="_blank" rel="noopener">[fn마켓워치] KKR, 2.4兆 SK E&amp;S RCPS 인수 계약</a> <span class="news-meta">— 파이낸셜뉴스 · 2021.11.05</span></li>
+          <li><a href="https://www.kkr.com/kr/ko/kkr-sk-es-%EC%83%81%ED%99%98%EC%A0%84%ED%99%98%EC%9A%B0%EC%84%A0%EC%A3%BCrcps%EC%97%90-%EC%8B%A0%EA%B7%9C-%ED%88%AC%EC%9E%90%EA%B3%84%EC%95%BD-%EC%B2%B4%EA%B2%B0" target="_blank" rel="noopener">KKR, SK E&amp;S 상환전환우선주(RCPS)에 신규 투자계약 체결</a> <span class="news-meta">— KKR 보도자료 · 2022.12.22</span></li>
+          <li><a href="https://www.investchosun.com/site/data/html_dir/2023/01/04/2023010480197.html" target="_blank" rel="noopener">2년간 3.8조원 확보…자금조달 장기 플랜 완성한 SK E&amp;S</a> <span class="news-meta">— 인베스트조선 · 2023.01.05</span></li>
+          <li><a href="https://www.yna.co.kr/view/AKR20241021094351003" target="_blank" rel="noopener">SK이노와 합병 앞둔 SK E&amp;S, KKR과 신규 RCPS 계약 체결 마쳐(종합)</a> <span class="news-meta">— 연합뉴스 · 2024.10.21</span></li>
+          <li><a href="https://www.investchosun.com/site/data/html_dir/2026/05/28/2026052880125.html" target="_blank" rel="noopener">SK이노베이션, 3조 KKR 우선주 도시가스 현물상환 수순</a> <span class="news-meta">— 인베스트조선 · 2026.05.28</span></li>
+          <li><a href="https://www.yna.co.kr/view/AKR20240826112051008" target="_blank" rel="noopener">에코비트, IMM컨소시엄이 인수…인수가 2조700억원(종합)</a> <span class="news-meta">— 연합뉴스 · 2024.08.26</span></li>
+          <li><a href="https://www.edaily.co.kr/News/Read?mediaCodeNo=257&amp;newsId=02925766639118192" target="_blank" rel="noopener">[마켓인] 우려가 현실로…에코비트 매각대금 다 챙긴 KKR</a> <span class="news-meta">— 이데일리 · 2024.12.13</span></li>
+          <li><a href="https://www.yna.co.kr/view/AKR20250820049700003" target="_blank" rel="noopener">SK에코플랜트, 환경자회사 3곳 지분 매각키로…1.8조원 규모</a> <span class="news-meta">— 연합뉴스 · 2025.08.20</span></li>
+          <li><a href="https://dealsite.co.kr/articles/153085" target="_blank" rel="noopener">[SK에코플랜트 M&amp;A] 2연속 물먹은 KKR 김양한…1.8조 딜 자존심 만회</a> <span class="news-meta">— 딜사이트 · 2025.12.16</span></li>
+          <li><a href="https://www.yna.co.kr/view/AKR20260701087900003" target="_blank" rel="noopener">SK, 글로벌 투자사 KKR 손잡고 국내최대 신재생에너지 기업 출범</a> <span class="news-meta">— 연합뉴스 · 2026.07.01</span></li>
+          <li><a href="https://www.sedaily.com/article/20077345" target="_blank" rel="noopener">규제 첫 관문 넘은 SK…‘재생에너지 합작사’ 속도전</a> <span class="news-meta">— 서울경제 · 2026.08.09</span></li>
+          <li><a href="https://www.investchosun.com/site/data/html_dir/2026/08/27/2026082780166.html" target="_blank" rel="noopener">SK텔레콤, SKB 데이터센터 분할해 &#x27;SK호라이즌&#x27; 출범…KKR·IMM 3조 투자</a> <span class="news-meta">— 인베스트조선 · 2026.08.27</span></li>
+          <li><a href="https://www.hankyung.com/article/202608275695i" target="_blank" rel="noopener">SK, 7兆 규모 울산 AI데이터센터 소수지분 매각 본계약 체결</a> <span class="news-meta">— 한국경제 · 2026.08.27</span></li>
+          <li><a href="https://www.g-enews.com/view.php?ud=2026030712545843970c8c1c064d_1" target="_blank" rel="noopener">KKR, ‘중동 전쟁’ 뚫고 SK이터닉스 전격 인수…3,480억 원 규모 빅딜</a> <span class="news-meta">— 글로벌이코노믹 · 2026.03.07</span></li>
+          <li><a href="https://www.sisajournal-e.com/news/articleView.html?idxno=422658" target="_blank" rel="noopener">KKR, SK이터닉스 주가 급등에 &#x27;대박&#x27;···투자 회수 전략에 시선</a> <span class="news-meta">— 시사저널e · 2026.07.24</span></li>
+        </ol>
+      </div>
+    </div>
+    <div id="player-kb" class="player-sub-panel" style="display:none;">
+      <div class="panel-card">
+        <div class="chart-header" style="margin-bottom:10px;">
+          <div>
+            <h3 class="chart-title" style="font-size:18px;">KB은행</h3>
+          </div>
+          <span class="career-sector-badge">금융주선 9 · 직접투자 1</span>
+        </div>
+        <p class="player-summary">국민성장펀드 1호 <strong>신안우이 해상풍력</strong> 공동 대표주간사, <strong>GTX-C</strong> 대표금융주선, <strong>용인 반도체 클러스터 집단에너지</strong>(3.3조 원) 공동 주관까지 — 해상풍력·집단에너지·SOC·AI 인프라 PF를 고루 주관하는 리딩뱅크.<br>직접투자는 <strong>KB자산운용 계열 발해인프라</strong>의 보령LNG터미널 지분(14%) 인수뿐이고, 나머지는 전부 대출 주선·대주다.</p>
+        <div class="data-table-wrap">
+          <table class="data-table players-table">
+            <thead>
+              <tr><th class="col-deal">딜명 · 시기</th><th class="col-sector">섹터 · 규모</th><th class="col-role">역할</th><th class="col-sum">요약</th><th class="col-news">반영 뉴스</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="col-deal"><strong>신안우이 해상풍력 발전</strong><br><span class="deal-date">2026.02 주선 완료 · 04 약정</span></td>
+                <td class="col-sector"><span class="career-sector-badge">해상풍력 (390MW)</span><div class="deal-size">총사업비 3조 4,000억 원 · 대출 2조 8,900억 원</div></td>
+                <td class="col-role"><span class="role-badge finance">금융주선</span></td>
+                <td class="col-sum">국민성장펀드 1호 투자처. 한국산업은행과 공동 대표금융주간사로 선·후순위 대출을 주선, 모집 목표의 2.85배 흥행.</td>
+                <td class="col-news"><a href="https://www.kbfg.com/kor/pr/press/view.htm?B=8&amp;CONTENT=14967" target="_blank" rel="noopener">KB금융 보도자료 2026.02.12</a><br><a href="https://www.fsc.go.kr/no010101/86672" target="_blank" rel="noopener">금융위원회 2026.04.09</a></td>
+              </tr>
+              <tr>
+                <td class="col-deal"><strong>GTX-C 민간투자사업</strong><br><span class="deal-date">2026.09.29 약정</span></td>
+                <td class="col-sector"><span class="career-sector-badge">SOC (철도)</span><div class="deal-size">4조 3,742억 원 (선순위 3조 1,300억 + 펀드 1조 2,442억)</div></td>
+                <td class="col-role"><span class="role-badge finance">금융주선</span></td>
+                <td class="col-sum">2020년부터 대표금융주선기관으로 참여, 19개 기관 유치 및 산업기반신보 1조 5,000억 원 보증 확보.</td>
+                <td class="col-news"><a href="https://www.public25.com/news/articleView.html?idxno=55614" target="_blank" rel="noopener">퍼블릭타임스 2026.09.30</a></td>
+              </tr>
+              <tr>
+                <td class="col-deal"><strong>용인 반도체 클러스터 집단에너지 (LNG 열병합)</strong><br><span class="deal-date">2025.10~2026</span></td>
+                <td class="col-sector"><span class="career-sector-badge">집단에너지·LNG</span><div class="deal-size">총사업비 3조 3,000억 원</div></td>
+                <td class="col-role"><span class="role-badge finance">금융주선</span></td>
+                <td class="col-sum">국내 집단에너지 사상 최대 규모. 한국산업은행과 컨소시엄을 꾸려 금융 실사·주관을 진행 중.</td>
+                <td class="col-news"><a href="https://www.mk.co.kr/article/11454869" target="_blank" rel="noopener">매일경제 2025.10.29</a><br><a href="https://news.dealsitetv.com/articles/175301" target="_blank" rel="noopener">딜사이트경제TV 2026.09.11</a></td>
+              </tr>
+              <tr>
+                <td class="col-deal"><strong>울산GPS LNG·LPG 복합화력</strong><br><span class="deal-date">2022.06.15</span></td>
+                <td class="col-sector"><span class="career-sector-badge">LNG 복합화력 (1,227MW)</span><div class="deal-size">PF 7,520억 원 (총 투자비 1조 4,120억 원)</div></td>
+                <td class="col-role"><span class="role-badge finance">금융주선</span></td>
+                <td class="col-sum">SK가스 자회사 울산GPS 발전소 건설 PF를 주선. ESG 녹색채권 3,000억 원과 함께 조달.</td>
+                <td class="col-news"><a href="http://www.seoulfn.com/news/articleView.html?idxno=458329" target="_blank" rel="noopener">서울파이낸스 2022.06.15</a></td>
+              </tr>
+              <tr>
+                <td class="col-deal"><strong>포항 AI Factory 데이터센터</strong><br><span class="deal-date">2026.09.23 약정</span></td>
+                <td class="col-sector"><span class="career-sector-badge">데이터센터 (40MW)</span><div class="deal-size">PF 4,500억 원 (총사업비 6,000억 원)</div></td>
+                <td class="col-role"><span class="role-badge finance">금융주선</span></td>
+                <td class="col-sum">우리은행과 공동 금융주선기관. NHN클라우드 16MW 사전임차, 현대건설 책임준공확약 기반.</td>
+                <td class="col-news"><a href="https://www.apnews.kr/news/articleView.html?idxno=3051476" target="_blank" rel="noopener">AP신문 2026.09.23</a></td>
+              </tr>
+              <tr>
+                <td class="col-deal"><strong>Brookfield GPU 파이낸싱 (네이버클라우드)</strong><br><span class="deal-date">2026.11.01</span></td>
+                <td class="col-sector"><span class="career-sector-badge">AI 컴퓨팅·데이터센터</span><div class="deal-size">총 12조 6,000억 원 · 대출 10조 7,000억 원</div></td>
+                <td class="col-role"><span class="role-badge finance">금융주선</span></td>
+                <td class="col-sum">국내 최초 GPU 파이낸싱이자 역대 최대 신디케이트론. 브룩필드 SPC가 GPU를 사들여 네이버클라우드에 장기 공급. 국민은행 대표 주선.</td>
+                <td class="col-news"><a href="https://www.mt.co.kr/index.php/finance/2026/11/01/2026110109414173549" target="_blank" rel="noopener">머니투데이 2026.11.01</a></td>
+              </tr>
+              <tr>
+                <td class="col-deal"><strong>전북 서남권 해상풍력 1단지 (부안 800MW)</strong><br><span class="deal-date">2026.07</span></td>
+                <td class="col-sector"><span class="career-sector-badge">해상풍력 (800MW)</span><div class="deal-size">미공개</div></td>
+                <td class="col-role"><span class="role-badge finance">금융주선</span></td>
+                <td class="col-sum">IBK기업은행과 컨소시엄으로 공공주도형 확산단지 우선협상대상자로 선정, 금융 주선권 확보.</td>
+                <td class="col-news"><a href="https://www.etnews.com/20260701000349" target="_blank" rel="noopener">전자신문 2026.07.01</a></td>
+              </tr>
+              <tr>
+                <td class="col-deal"><strong>새만금 햇빛나눔 수상태양광</strong><br><span class="deal-date">2026.04</span></td>
+                <td class="col-sector"><span class="career-sector-badge">태양광 (73.2MW)</span><div class="deal-size">1,241억 원</div></td>
+                <td class="col-role"><span class="role-badge finance">금융주선</span></td>
+                <td class="col-sum">한국농어촌공사 주관 '새만금 햇빛나눔사업' PF 금융약정. 시중은행·보험사 공동대출.</td>
+                <td class="col-news"><a href="https://www.mk.co.kr/article/12019238" target="_blank" rel="noopener">매일경제 2026.04.16</a></td>
+              </tr>
+              <tr>
+                <td class="col-deal"><strong>동부간선도로 지하화 민간투자</strong><br><span class="deal-date">2024</span></td>
+                <td class="col-sector"><span class="career-sector-badge">SOC (도로)</span><div class="deal-size">1조 370억 원 신디케이티드론</div></td>
+                <td class="col-role"><span class="role-badge finance">금융주선</span></td>
+                <td class="col-sum">대표 금융주선기관으로 18개 기관 참여 유치, 산업기반신보 인프라 보증 7,000억 원 지원.</td>
+                <td class="col-news"><a href="https://www.fntimes.com/html/view.php?ud=2025070317234911745e6e69892f_18" target="_blank" rel="noopener">한국금융신문 2025.07.04</a></td>
+              </tr>
+              <tr>
+                <td class="col-deal"><strong>KB발해인프라 — 보령LNG터미널 지분 14%</strong><br><span class="deal-date">2025.11.17 SPA</span></td>
+                <td class="col-sector"><span class="career-sector-badge">LNG 터미널</span><div class="deal-size">약 1,600억 원 (지분 14%, 전체 49.9% 약 5,600억 원)</div></td>
+                <td class="col-role"><span class="role-badge direct">직접투자</span></td>
+                <td class="col-sum">KB자산운용의 발해인프라가 IMM인베와 컨소시엄으로 SK이노베이션 보유 지분 인수. KB금융 계열 펀드의 직접투자.</td>
+                <td class="col-news"><a href="https://biz.chosun.com/stock/market_trend/2025/11/17/UETUP6SQNZATJN4QP6UR27WBKI/" target="_blank" rel="noopener">조선비즈 2025.11.17</a></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="news-box">
+        <h4>반영 뉴스 목록 — KB은행</h4>
+        <ol>
+          <li><a href="https://www.kbfg.com/kor/pr/press/view.htm?B=8&amp;CONTENT=14967" target="_blank" rel="noopener">KB금융, 국민성장펀드 1호 투자처 「신안우이 해상풍력발전사업」 성공적 금융주선 완료</a> <span class="news-meta">— KB금융 보도자료 · 2026.02.12</span></li>
+          <li><a href="https://www.fsc.go.kr/no010101/86672" target="_blank" rel="noopener">「신안우이 해상풍력 발전사업」 PF금융 약정식 개최</a> <span class="news-meta">— 금융위원회 보도자료 · 2026.04.09</span></li>
+          <li><a href="https://www.public25.com/news/articleView.html?idxno=55614" target="_blank" rel="noopener">KB국민은행, GTX-C노선 4조3742억원 금융약정 체결</a> <span class="news-meta">— 퍼블릭타임스 · 2026.09.30</span></li>
+          <li><a href="https://www.mk.co.kr/article/11454869" target="_blank" rel="noopener">KB·산은, 반도체클러스터에 3.3조원 댄다</a> <span class="news-meta">— 매일경제 · 2025.10.29</span></li>
+          <li><a href="https://news.dealsitetv.com/articles/175301" target="_blank" rel="noopener">[Check! 인프라금융] KB국민은행, 주도적 입지 다진 비결은</a> <span class="news-meta">— 딜사이트경제TV · 2026.09.11</span></li>
+          <li><a href="http://www.seoulfn.com/news/articleView.html?idxno=458329" target="_blank" rel="noopener">울산GPS 복합화력발전소 7520억 PF약정식</a> <span class="news-meta">— 서울파이낸스 · 2022.06.15</span></li>
+          <li><a href="https://www.apnews.kr/news/articleView.html?idxno=3051476" target="_blank" rel="noopener">우리금융, 6000억 ‘포항 AI 데이터센터’ 지원…계열사 역량 결집</a> <span class="news-meta">— AP신문 · 2026.09.23</span></li>
+          <li><a href="https://www.mt.co.kr/index.php/finance/2026/11/01/2026110109414173549" target="_blank" rel="noopener">국민은행, 10조7000억 AI 인프라 대출 주선…국내 신디론 역대 최대 규모</a> <span class="news-meta">— 머니투데이 · 2026.11.01</span></li>
+          <li><a href="https://www.etnews.com/20260701000349" target="_blank" rel="noopener">기업·국민은행, &#x27;전북 서남권 해상풍력 1단지&#x27; 금융 주선 나선다</a> <span class="news-meta">— 전자신문 · 2026.07.01</span></li>
+          <li><a href="https://www.mk.co.kr/article/12019238" target="_blank" rel="noopener">[단독] 국민銀, 새만금 수상태양광 사업에 1240억 조달</a> <span class="news-meta">— 매일경제 · 2026.04.16</span></li>
+          <li><a href="https://www.fntimes.com/html/view.php?ud=2025070317234911745e6e69892f_18" target="_blank" rel="noopener">이환주號 국민은행, 국내·해외 구분없는 인프라조성 PF 활발</a> <span class="news-meta">— 한국금융신문 · 2025.07.04</span></li>
+          <li><a href="https://biz.chosun.com/stock/market_trend/2025/11/17/UETUP6SQNZATJN4QP6UR27WBKI/" target="_blank" rel="noopener">KB발해인프라, IMM인베와 손잡고 5600억에 보령 LNG터미널 인수</a> <span class="news-meta">— 조선비즈 · 2025.11.17</span></li>
+        </ol>
+      </div>
+    </div>
+    <div id="player-shinhan" class="player-sub-panel" style="display:none;">
+      <div class="panel-card">
+        <div class="chart-header" style="margin-bottom:10px;">
+          <div>
+            <h3 class="chart-title" style="font-size:18px;">신한은행</h3>
+          </div>
+          <span class="career-sector-badge">금융주선 9 · 직접투자 1</span>
+        </div>
+        <p class="player-summary"><strong>GTX-B 대표주선</strong>, 신안우이·다대포 해상풍력, 영광 태양광, 보령LNG터미널 인수금융까지 — 재생에너지와 SOC에서 주선 실적을 쌓았다. 지난해 투자금융 수수료는 47% 늘어난 2,295억 원.<br>직접투자는 신한금융과 함께 출자한 <strong>데이터센터·태양광·인프라 3개 펀드</strong>(합계 3,490억 원)뿐이고, 나머지는 PF 주선·대주다.</p>
+        <div class="data-table-wrap">
+          <table class="data-table players-table">
+            <thead>
+              <tr><th class="col-deal">딜명 · 시기</th><th class="col-sector">섹터 · 규모</th><th class="col-role">역할</th><th class="col-sum">요약</th><th class="col-news">반영 뉴스</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="col-deal"><strong>신안우이 해상풍력 발전</strong><br><span class="deal-date">2026.04.09 약정</span></td>
+                <td class="col-sector"><span class="career-sector-badge">해상풍력 (390MW)</span><div class="deal-size">대출 2조 8,900억 원 중 대주단 참여</div></td>
+                <td class="col-role"><span class="role-badge finance">금융주선</span></td>
+                <td class="col-sum">18개 금융기관 대주단에 신한금융에서는 신한은행 한 곳만 참여. 국민성장펀드 1호 사업.</td>
+                <td class="col-news"><a href="https://www.thebell.co.kr/front/newsview.asp?key=202604141051429120108414" target="_blank" rel="noopener">더벨 2026.04.14</a></td>
+              </tr>
+              <tr>
+                <td class="col-deal"><strong>GTX-B 민간투자사업</strong><br><span class="deal-date">2025.09.15 약정</span></td>
+                <td class="col-sector"><span class="career-sector-badge">SOC (철도)</span><div class="deal-size">대출 3조 870억 원 (PF 약 3조 5,000억 원)</div></td>
+                <td class="col-role"><span class="role-badge finance">금융주선</span></td>
+                <td class="col-sum">대표주선기관으로 기업은행·교보생명과 공동 주선, 10개 대주단·산기반신보 1조 원 보증.</td>
+                <td class="col-news"><a href="https://www.dnews.co.kr/uhtml/view.jsp?idxno=202509151429580680627" target="_blank" rel="noopener">대한경제 2025.09.15</a></td>
+              </tr>
+              <tr>
+                <td class="col-deal"><strong>다대포 해상풍력</strong><br><span class="deal-date">2025.11~</span></td>
+                <td class="col-sector"><span class="career-sector-badge">해상풍력 (99MW)</span><div class="deal-size">약 7,700억 원</div></td>
+                <td class="col-role"><span class="role-badge finance">금융주선</span></td>
+                <td class="col-sum">하나은행과 공동 금융주선사. 국산 9.9MW 터빈 10기, 2030년 상업운전 목표.</td>
+                <td class="col-news"><a href="https://www.kukinews.com/article/view/kuk202611050235" target="_blank" rel="noopener">쿠키뉴스 2026.11.09</a></td>
+              </tr>
+              <tr>
+                <td class="col-deal"><strong>봉화 오미산 풍력발전</strong><br><span class="deal-date">2025.11 준공</span></td>
+                <td class="col-sector"><span class="career-sector-badge">육상풍력</span><div class="deal-size">1,280억 원</div></td>
+                <td class="col-role"><span class="role-badge finance">금융주선</span></td>
+                <td class="col-sum">금융자문·금융주선사로 1,280억 원 조달. 국산 터빈 제조사·발전공기업 협력 단지.</td>
+                <td class="col-news"><a href="https://www.apnews.kr/news/articleView.html?idxno=3042221" target="_blank" rel="noopener">AP신문 2025.11.12</a></td>
+              </tr>
+              <tr>
+                <td class="col-deal"><strong>전남 영광 태양광 (90MW)</strong><br><span class="deal-date">2026.06.18</span></td>
+                <td class="col-sector"><span class="career-sector-badge">태양광 (90MW)</span><div class="deal-size">2,410억 원</div></td>
+                <td class="col-role"><span class="role-badge finance">금융주선</span></td>
+                <td class="col-sum">한국산업은행과 PF 금융약정 완료. 154kV 지중 송전선로로 광주까지 전력 공급.</td>
+                <td class="col-news"><a href="https://www.yna.co.kr/view/AKR20260618063700002" target="_blank" rel="noopener">연합뉴스 2026.06.18</a></td>
+              </tr>
+              <tr>
+                <td class="col-deal"><strong>보령LNG터미널 지분 인수금융</strong><br><span class="deal-date">2025.10</span></td>
+                <td class="col-sector"><span class="career-sector-badge">LNG 터미널</span><div class="deal-size">1,000억 원 (총 3,000억 원, 신한·NH·키움 각 1,000억)</div></td>
+                <td class="col-role"><span class="role-badge finance">금융주선</span></td>
+                <td class="col-sum">IMM인베의 보령LNG터미널 49.9% 인수 자금. 금리 4% 후반, 주선사로 각 1,000억 원 조달.</td>
+                <td class="col-news"><a href="https://www.sedaily.com/NewsView/2GZD7GONLX" target="_blank" rel="noopener">서울경제 2025.10.30</a></td>
+              </tr>
+              <tr>
+                <td class="col-deal"><strong>전남해상풍력 2·3단지 금융협력</strong><br><span class="deal-date">2026.12.14 MOU</span></td>
+                <td class="col-sector"><span class="career-sector-badge">해상풍력 (798MW)</span><div class="deal-size">미공개</div></td>
+                <td class="col-role"><span class="role-badge finance">금융주선</span></td>
+                <td class="col-sum">산업은행·KB·NH투자증권과 금융협력 MOU. 신한은행·신한자산운용 참여, PF 대출계약은 미체결.</td>
+                <td class="col-news"><a href="https://www.etnews.com/20261214000086" target="_blank" rel="noopener">전자신문 2026.12.14</a></td>
+              </tr>
+              <tr>
+                <td class="col-deal"><strong>부산진항 양곡부두 민간투자</strong><br><span class="deal-date">2025</span></td>
+                <td class="col-sector"><span class="career-sector-badge">SOC (항만)</span><div class="deal-size">2,000억 원</div></td>
+                <td class="col-role"><span class="role-badge finance">금융주선</span></td>
+                <td class="col-sum">한국해양진흥공사 사업의 금융조달을 신한은행이 주선.</td>
+                <td class="col-news"><a href="http://www.fntimes.com/html/view.php?ud=202603131032135315e6e69892f_18" target="_blank" rel="noopener">한국금융신문 2026.03.13</a></td>
+              </tr>
+              <tr>
+                <td class="col-deal"><strong>신한 3대 전략펀드 출자 (데이터센터개발펀드 2호·탄소중립태양광펀드·인프라개발펀드 3호)</strong><br><span class="deal-date">2026</span></td>
+                <td class="col-sector"><span class="career-sector-badge">데이터센터·태양광·인프라</span><div class="deal-size">3,490억 원 (1,250억 + 1,700억 + 540억)</div></td>
+                <td class="col-role"><span class="role-badge direct">직접투자</span></td>
+                <td class="col-sum">신한금융과 함께 AI DC·태양광·국가 첨단전략산업 인프라 펀드에 출자.</td>
+                <td class="col-news"><a href="http://www.fntimes.com/html/view.php?ud=202603131032135315e6e69892f_18" target="_blank" rel="noopener">한국금융신문 2026.03.13</a></td>
+              </tr>
+              <tr>
+                <td class="col-deal"><strong>일본 미야기현 와타리 ESS</strong><br><span class="deal-date">2025</span></td>
+                <td class="col-sector"><span class="career-sector-badge">ESS (20MW)</span><div class="deal-size">12억 2,500만 엔 (약 123억 원)</div></td>
+                <td class="col-role"><span class="role-badge finance">금융주선</span></td>
+                <td class="col-sum">신한은행·SBJ은행 공동 금융주선, SBJ은행이 123억 원 대여, 신한자산운용 스폰서.</td>
+                <td class="col-news"><a href="http://www.fntimes.com/html/view.php?ud=202603131032135315e6e69892f_18" target="_blank" rel="noopener">한국금융신문 2026.03.13</a></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="news-box">
+        <h4>반영 뉴스 목록 — 신한은행</h4>
+        <ol>
+          <li><a href="https://www.thebell.co.kr/front/newsview.asp?key=202604141051429120108414" target="_blank" rel="noopener">[은행권 생산적 금융 대전환] &#x27;신안우이 해상풍력 발전사업&#x27; 대주단 18곳 살펴보니</a> <span class="news-meta">— 더벨 · 2026.04.14</span></li>
+          <li><a href="https://www.dnews.co.kr/uhtml/view.jsp?idxno=202509151429580680627" target="_blank" rel="noopener">3.5조 GTX-B PF 조달 완료…2031년 개통 목표</a> <span class="news-meta">— 대한경제 · 2025.09.15</span></li>
+          <li><a href="https://www.kukinews.com/article/view/kuk202611050235" target="_blank" rel="noopener">국산 터빈 10기 세울 다대포…7700억 해상풍력 착공까지 남은 과제</a> <span class="news-meta">— 쿠키뉴스 · 2026.11.09</span></li>
+          <li><a href="https://www.apnews.kr/news/articleView.html?idxno=3042221" target="_blank" rel="noopener">신한은행, 1280억 금융주선 &#x27;봉화 오미산 풍력발전&#x27; 준공식 성료</a> <span class="news-meta">— AP신문 · 2025.11.12</span></li>
+          <li><a href="https://www.yna.co.kr/view/AKR20260618063700002" target="_blank" rel="noopener">신한은행 &quot;2천410억 규모 전남 영광 태양광 발전 PF 약정&quot;</a> <span class="news-meta">— 연합뉴스 · 2026.06.18</span></li>
+          <li><a href="https://www.sedaily.com/NewsView/2GZD7GONLX" target="_blank" rel="noopener">IMM인베, 3000억 인수금융 조달…보령LNG터미널, 연내 주식매매계약 체결 속도</a> <span class="news-meta">— 서울경제 · 2025.10.30</span></li>
+          <li><a href="https://www.etnews.com/20261214000086" target="_blank" rel="noopener">SK이노 E&amp;amp;S, 금융권과 전남 해상풍력 2·3단지 MOU</a> <span class="news-meta">— 전자신문 · 2026.12.14</span></li>
+          <li><a href="http://www.fntimes.com/html/view.php?ud=202603131032135315e6e69892f_18" target="_blank" rel="noopener">정상혁號 신한은행, GTX·재생에너지 등 &#x27;인프라금융&#x27; 강자…수익 질 개선</a> <span class="news-meta">— 한국금융신문 · 2026.03.13</span></li>
+        </ol>
+      </div>
+    </div>
+    <div id="player-meritz" class="player-sub-panel" style="display:none;">
+      <div class="panel-card">
+        <div class="chart-header" style="margin-bottom:10px;">
+          <div>
+            <h3 class="chart-title" style="font-size:18px;">메리츠증권</h3>
+          </div>
+          <span class="career-sector-badge">주선+직접투자 2 · 직접투자 5</span>
+        </div>
+        <p class="player-summary">SK이노베이션 LNG 유동화(<strong>PRS 2조 + CPS 3조</strong>)를 총액인수·후순위 인수로 구조화한 대표 사례. 선순위는 은행·기관에 셀다운하고 후순위(합계 1조 2,000억 원)를 직접 인수하는 게 기본 구조다.<br>최근에는 고려아연 태양광·BESS PRS, 국내 태양광 블라인드펀드, 수소기업 미코파워 등 <strong>태양광·수소 자산 직접투자</strong>를 늘리는 중이다. 데이터센터 PF 지원 실적은 없음(아시아투데이 2026.10.26).</p>
+        <div class="data-table-wrap">
+          <table class="data-table players-table">
+            <thead>
+              <tr><th class="col-deal">딜명 · 시기</th><th class="col-sector">섹터 · 규모</th><th class="col-role">역할</th><th class="col-sum">요약</th><th class="col-news">반영 뉴스</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="col-deal"><strong>SK이노베이션 SK온 PRS 2조</strong><br><span class="deal-date">2025.07~08</span></td>
+                <td class="col-sector"><span class="career-sector-badge">배터리·에너지 유동화 (PRS)</span><div class="deal-size">2조 원 (선순위 1.4조 · 후순위 6,000억)</div></td>
+                <td class="col-role"><span class="role-badge both">주선+직접투자</span></td>
+                <td class="col-sum">PRS 총액인수·구조화. 선순위 1.4조 원(4.30%)은 기관에 셀다운, 후순위 6,000억 원(7.80%)은 메리츠 직접 인수.</td>
+                <td class="col-news"><a href="https://dealsite.co.kr/articles/145727" target="_blank" rel="noopener">딜사이트 2025.08.07</a><br><a href="https://www.investchosun.com/site/data/html_dir/2025/08/07/2025080780207.html" target="_blank" rel="noopener">인베스트조선 2025.08.07</a></td>
+              </tr>
+              <tr>
+                <td class="col-deal"><strong>SK이노베이션 LNG 발전자회사 CPS 3조</strong><br><span class="deal-date">2025.09</span></td>
+                <td class="col-sector"><span class="career-sector-badge">LNG·집단에너지 (CPS)</span><div class="deal-size">3조 원 (선순위 2.4조 · 후순위 6,000억)</div></td>
+                <td class="col-role"><span class="role-badge both">주선+직접투자</span></td>
+                <td class="col-sum">나래·여주에너지서비스 CPS. 우리은행이 선순위 인수금융 2.4조 원을 주선하고 메리츠가 후순위 6,000억 원 인수.</td>
+                <td class="col-news"><a href="https://dealsite.co.kr/articles/147604" target="_blank" rel="noopener">딜사이트 2025.09.09</a><br><a href="https://dealsite.co.kr/articles/144782" target="_blank" rel="noopener">딜사이트 2025.07.18</a></td>
+              </tr>
+              <tr>
+                <td class="col-deal"><strong>SK에코플랜트 자회사 TES CPS</strong><br><span class="deal-date">2025.08 조건 재조정</span></td>
+                <td class="col-sector"><span class="career-sector-badge">환경 (배터리 리사이클)</span><div class="deal-size">3,600억 원</div></td>
+                <td class="col-role"><span class="role-badge direct">직접투자</span></td>
+                <td class="col-sum">3년 만기 CPS(배당률 6~7%)로 투자. 만기 도래 후 배당률 인하·만기 연장으로 재연장 협의.</td>
+                <td class="col-news"><a href="https://www.investchosun.com/site/data/html_dir/2025/08/06/2025080680123.html" target="_blank" rel="noopener">인베스트조선 2025.08.06</a></td>
+              </tr>
+              <tr>
+                <td class="col-deal"><strong>AES 몽즈엉Ⅱ 석탄화력 30% (베트남)</strong><br><span class="deal-date">2025.03</span></td>
+                <td class="col-sector"><span class="career-sector-badge">해외 발전 (석탄화력)</span><div class="deal-size">1,896억 원 (지분 30%)</div></td>
+                <td class="col-role"><span class="role-badge direct">직접투자</span></td>
+                <td class="col-sum">포스코인터내셔널 보유 지분 인수. 2040년까지 베트남 전력공사와 장기 PPA.</td>
+                <td class="col-news"><a href="https://www.bloter.net/news/articleView.html?idxno=659757" target="_blank" rel="noopener">블로터 2026.04.17</a></td>
+              </tr>
+              <tr>
+                <td class="col-deal"><strong>고려아연 호주 태양광·BESS PRS</strong><br><span class="deal-date">2026.07.21</span></td>
+                <td class="col-sector"><span class="career-sector-badge">태양광·BESS</span><div class="deal-size">4,000억 원 (3년)</div></td>
+                <td class="col-role"><span class="role-badge direct">직접투자</span></td>
+                <td class="col-sum">고려아연 호주 법인의 태양광·BESS 투자 재원을 PRS로 조달, 금리 5%대.</td>
+                <td class="col-news"><a href="https://www.sedaily.com/article/20070157" target="_blank" rel="noopener">서울경제 2026.07.21</a><br><a href="https://biz.chosun.com/stock/stock_general/2026/07/21/WOT5GIVRMZDBNMIESDN7625QFQ/" target="_blank" rel="noopener">조선비즈 2026.07.21</a></td>
+              </tr>
+              <tr>
+                <td class="col-deal"><strong>국내 태양광 자산 블라인드펀드</strong><br><span class="deal-date">2026.11</span></td>
+                <td class="col-sector"><span class="career-sector-badge">태양광</span><div class="deal-size">목표 5,000억 원</div></td>
+                <td class="col-role"><span class="role-badge direct">직접투자</span></td>
+                <td class="col-sum">메리츠금융 계열사와 함께 'iM에셋태양광RE100 일반사모투자신탁 1호'에 투자 약정. 국내 자본 태양광 플랫폼 육성.</td>
+                <td class="col-news"><a href="https://www.m-economynews.com/news/article.html?no=72420" target="_blank" rel="noopener">M이코노미뉴스 2026.11.02</a></td>
+              </tr>
+              <tr>
+                <td class="col-deal"><strong>미코파워 (수소 연료전지)</strong><br><span class="deal-date">2026.02.25</span></td>
+                <td class="col-sector"><span class="career-sector-badge">수소·연료전지</span><div class="deal-size">400억 원</div></td>
+                <td class="col-role"><span class="role-badge direct">직접투자</span></td>
+                <td class="col-sum">올해 첫 모험자본 투자. 수소 전문기업 미코파워에 400억 원 출자.</td>
+                <td class="col-news"><a href="https://www.sedaily.com/article/20012346" target="_blank" rel="noopener">서울경제 2026.02.25</a></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="news-box">
+        <h4>반영 뉴스 목록 — 메리츠증권</h4>
+        <ol>
+          <li><a href="https://dealsite.co.kr/articles/145727" target="_blank" rel="noopener">[SK이노 LNG발전소 유동화] 메리츠 PRS 선순위 1.4조 안팔리자…4.2→4.3%</a> <span class="news-meta">— 딜사이트 · 2025.08.07</span></li>
+          <li><a href="https://www.investchosun.com/site/data/html_dir/2025/08/07/2025080780207.html" target="_blank" rel="noopener">[Invest] 1.4조 SK온 PRS, 금리 우려에도 &#x27;완판&#x27;…국민연금·새마을금고 참여</a> <span class="news-meta">— 인베스트조선 · 2025.08.07</span></li>
+          <li><a href="https://www.sedaily.com/NewsView/2GVDFTXYDF" target="_blank" rel="noopener">정영채 첫 작품…‘5조’ SK이노 LNG 유동화, 메리츠가 따냈다</a> <span class="news-meta">— 서울경제 · 2025.07.16</span></li>
+          <li><a href="https://dealsite.co.kr/articles/147604" target="_blank" rel="noopener">[SK이노 LNG발전소 유동화] 메리츠 CPS 2.4조 우리은행이 주선…비결은 바터</a> <span class="news-meta">— 딜사이트 · 2025.09.09</span></li>
+          <li><a href="https://dealsite.co.kr/articles/144782" target="_blank" rel="noopener">[SK이노 LNG발전소 유동화] 정영채·김종민의 승부수…SK &#x27;1석4조&#x27; 효과</a> <span class="news-meta">— 딜사이트 · 2025.07.18</span></li>
+          <li><a href="https://www.investchosun.com/site/data/html_dir/2025/08/06/2025080680123.html" target="_blank" rel="noopener">[Invest] 메리츠증권, SK에코 자회사 TES 재투자 추진…SK와 동행 지속</a> <span class="news-meta">— 인베스트조선 · 2025.08.06</span></li>
+          <li><a href="https://www.bloter.net/news/articleView.html?idxno=659757" target="_blank" rel="noopener">[증권사 지분투자]⑥ 메리츠, 사모딜에 발전소까지 &#x27;광폭 행보&#x27;</a> <span class="news-meta">— 블로터 · 2026.04.17</span></li>
+          <li><a href="https://www.sedaily.com/article/20070157" target="_blank" rel="noopener">고려아연, 호주 법인에 4000억 투입…메리츠證과 3년 PRS 계약 체결</a> <span class="news-meta">— 서울경제 · 2026.07.21</span></li>
+          <li><a href="https://biz.chosun.com/stock/stock_general/2026/07/21/WOT5GIVRMZDBNMIESDN7625QFQ/" target="_blank" rel="noopener">고려아연, 호주 태양광·BESS에 4000억 투입…메리츠와 3년 PRS 계약</a> <span class="news-meta">— 조선비즈 · 2026.07.21</span></li>
+          <li><a href="https://www.m-economynews.com/news/article.html?no=72420" target="_blank" rel="noopener">메리츠증권, 태양광 투자 본격화...5000억원 규모 자산 확보 추진</a> <span class="news-meta">— M이코노미뉴스 · 2026.11.02</span></li>
+          <li><a href="https://www.sedaily.com/article/20012346" target="_blank" rel="noopener">메리츠증권, 올해 첫 모험자본 투자…수소 기업 미코파워에 400억원 투자</a> <span class="news-meta">— 서울경제 · 2026.02.25</span></li>
+          <li><a href="https://www.asiatoday.co.kr/kn/view.php?key=20261026010008854" target="_blank" rel="noopener">[단독] 생산적금융 늘리라는데…메리츠금융 데이터센터 금융지원 &#x27;제로&#x27;</a> <span class="news-meta">— 아시아투데이 · 2026.10.26</span></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
   <!-- ==================== 10. 제도 ==================== -->
   <section id="view-system" class="view-panel">
     <div class="section-head">
@@ -9080,6 +9596,30 @@ rcpsSubBtns.forEach(btn => {
   });
 });
 
+
+
+// 3d. 시장참여자 Sub-tabs (KKR / KB은행 / 신한은행 / 메리츠증권)
+const playerSubBtns = document.querySelectorAll(".players-sub-btn");
+const playerSubPanels = document.querySelectorAll(".player-sub-panel");
+playerSubBtns.forEach(btn => {
+  btn.addEventListener("click", () => {
+    const target = btn.dataset.playerview;
+    playerSubBtns.forEach(b => {
+      const active = b.dataset.playerview === target;
+      b.classList.toggle("active", active);
+      b.setAttribute("aria-selected", active ? "true" : "false");
+    });
+    playerSubPanels.forEach(panel => {
+      panel.style.display = panel.id === "player-" + target ? "block" : "none";
+    });
+  });
+});
+document.querySelectorAll(".player-card").forEach(card => {
+  card.addEventListener("click", () => {
+    const b = document.querySelector('.players-sub-btn[data-playerview="' + card.dataset.playercard + '"]');
+    if (b) b.click();
+  });
+});
 
 // 4. Render 11차 전기본 연도별 전력수요(2024~2038) SVG 그래프
 (function renderP11DemandChart() {
