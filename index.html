@@ -4768,24 +4768,24 @@ svg.svg-chart {
       <div class="panel-card">
         <div class="chart-header">
           <div>
-            <h3 class="chart-title">발전 방식 구분 — 기력 · 복합 · 집단</h3>
+            <h3 class="chart-title">발전 방식 구분</h3>
           </div>
         </div>
         <div class="data-table-wrap" style="margin-top:0;">
           <table class="data-table">
             <thead>
-              <tr><th style="width:72px;">구분</th><th>원리</th><th>특징 · 예시</th></tr>
+              <tr><th style="width:72px;">구분</th><th>원리</th><th>특징</th></tr>
             </thead>
             <tbody>
               <tr>
                 <td><strong>기력</strong></td>
                 <td>보일러로 만든 증기로 증기터빈 1단만 돌려 <strong>전기만</strong> 생산</td>
-                <td>일반 석탄화력 (예: 당진#1-10, 태안#2-10)</td>
+                <td>일반 석탄화력</td>
               </tr>
               <tr>
                 <td><strong>복합</strong></td>
                 <td>가스터빈 1차 발전 후 남은 폐열로 증기터빈을 한 번 더 돌려 <strong>전기만</strong> 생산</td>
-                <td>효율이 높고 기동이 빠름 · LNG 복합화력 (예: 포스코 복합, 당진복합)</td>
+                <td>효율이 높고 기동이 빠름 · LNG 복합화력</td>
               </tr>
               <tr>
                 <td><strong>집단</strong></td>
@@ -4794,6 +4794,156 @@ svg.svg-chart {
               </tr>
             </tbody>
           </table>
+        </div>
+
+        <div style="display:grid; gap:10px; margin-top:14px;">
+          <!-- ① 기력 -->
+          <svg class="svg-chart" viewBox="0 0 600 148" role="img" aria-label="기력 발전 도식: 연료 → 보일러 → 증기터빈 → 발전기 → 전기">
+            <rect x="0" y="0" width="600" height="148" rx="10" fill="var(--surface-alt)"/>
+            <text x="18" y="27" fill="var(--accent)" font-size="19" font-weight="800">① 기력</text>
+            <text x="96" y="27" fill="var(--ink-muted)" font-size="13.5">보일러 증기로 증기터빈 1단만 회전 — 전기만 생산</text>
+
+            <rect x="16" y="52" width="68" height="66" rx="8" fill="var(--surface)" stroke="var(--slate-gray)" stroke-width="2"/>
+            <text x="50" y="91" text-anchor="middle" fill="var(--ink)" font-size="19" font-weight="700">연료</text>
+
+            <line x1="84" y1="85" x2="98" y2="85" stroke="var(--line-strong)" stroke-width="2.2"/>
+            <polygon points="108,85 98,80 98,90" fill="var(--line-strong)"/>
+
+            <rect x="108" y="52" width="112" height="66" rx="8" fill="var(--surface)" stroke="var(--accent)" stroke-width="2"/>
+            <text x="164" y="82" text-anchor="middle" fill="var(--ink)" font-size="19" font-weight="700">보일러</text>
+            <text x="164" y="103" text-anchor="middle" fill="var(--ink-muted)" font-size="13.5">증기 생성</text>
+
+            <line x1="220" y1="85" x2="234" y2="85" stroke="var(--line-strong)" stroke-width="2.2"/>
+            <polygon points="244,85 234,80 234,90" fill="var(--line-strong)"/>
+
+            <rect x="244" y="52" width="112" height="66" rx="8" fill="var(--surface)" stroke="var(--accent)" stroke-width="2"/>
+            <text x="300" y="82" text-anchor="middle" fill="var(--ink)" font-size="19" font-weight="700">증기터빈</text>
+            <text x="300" y="103" text-anchor="middle" fill="var(--ink-muted)" font-size="13.5">1단 팽창</text>
+
+            <line x1="356" y1="85" x2="370" y2="85" stroke="var(--line-strong)" stroke-width="2.2"/>
+            <polygon points="380,85 370,80 370,90" fill="var(--line-strong)"/>
+
+            <rect x="380" y="52" width="104" height="66" rx="8" fill="var(--surface)" stroke="var(--accent)" stroke-width="2"/>
+            <text x="432" y="82" text-anchor="middle" fill="var(--ink)" font-size="19" font-weight="700">발전기</text>
+            <text x="432" y="103" text-anchor="middle" fill="var(--ink-muted)" font-size="13.5">전기 생산</text>
+
+            <line x1="484" y1="85" x2="498" y2="85" stroke="var(--line-strong)" stroke-width="2.2"/>
+            <polygon points="508,85 498,80 498,90" fill="var(--line-strong)"/>
+
+            <rect x="508" y="52" width="76" height="66" rx="8" fill="var(--brass-soft)" stroke="var(--brass)" stroke-width="2.2"/>
+            <text x="546" y="93" text-anchor="middle" fill="var(--ink)" font-size="21" font-weight="800">전기</text>
+          </svg>
+
+          <!-- ② 복합 -->
+          <svg class="svg-chart" viewBox="0 0 600 204" role="img" aria-label="복합 발전 도식: 연료 → 가스터빈 → 발전기 → 전기, 폐열 → 배열회수보일러(HRSG) → 증기터빈 → 발전기 → 전기">
+            <rect x="0" y="0" width="600" height="204" rx="10" fill="var(--surface-alt)"/>
+            <text x="18" y="27" fill="var(--accent)" font-size="19" font-weight="800">② 복합</text>
+            <text x="96" y="27" fill="var(--ink-muted)" font-size="13.5">가스터빈 1차 발전 후 폐열로 증기터빈 2차 — 전기만 생산</text>
+
+            <!-- 1차 -->
+            <rect x="16" y="44" width="68" height="56" rx="8" fill="var(--surface)" stroke="var(--slate-gray)" stroke-width="2"/>
+            <text x="50" y="79" text-anchor="middle" fill="var(--ink)" font-size="19" font-weight="700">연료</text>
+
+            <line x1="84" y1="72" x2="98" y2="72" stroke="var(--line-strong)" stroke-width="2.2"/>
+            <polygon points="108,72 98,67 98,77" fill="var(--line-strong)"/>
+
+            <rect x="108" y="44" width="114" height="56" rx="8" fill="var(--surface)" stroke="var(--accent)" stroke-width="2"/>
+            <text x="165" y="70" text-anchor="middle" fill="var(--ink)" font-size="19" font-weight="700">가스터빈</text>
+            <text x="165" y="89" text-anchor="middle" fill="var(--ink-muted)" font-size="13.5">1차 발전</text>
+
+            <line x1="222" y1="72" x2="236" y2="72" stroke="var(--line-strong)" stroke-width="2.2"/>
+            <polygon points="246,72 236,67 236,77" fill="var(--line-strong)"/>
+
+            <rect x="246" y="44" width="108" height="56" rx="8" fill="var(--surface)" stroke="var(--accent)" stroke-width="2"/>
+            <text x="300" y="70" text-anchor="middle" fill="var(--ink)" font-size="19" font-weight="700">발전기</text>
+            <text x="300" y="89" text-anchor="middle" fill="var(--ink-muted)" font-size="13.5">전기 생산</text>
+
+            <line x1="354" y1="72" x2="368" y2="72" stroke="var(--line-strong)" stroke-width="2.2"/>
+            <polygon points="378,72 368,67 368,77" fill="var(--line-strong)"/>
+
+            <rect x="378" y="44" width="76" height="56" rx="8" fill="var(--brass-soft)" stroke="var(--brass)" stroke-width="2.2"/>
+            <text x="416" y="79" text-anchor="middle" fill="var(--ink)" font-size="21" font-weight="800">전기</text>
+
+            <!-- 폐열 -->
+            <line x1="165" y1="100" x2="165" y2="126" stroke="var(--amber)" stroke-width="2.4"/>
+            <polygon points="165,136 160,126 170,126" fill="var(--amber)"/>
+            <text x="176" y="122" fill="var(--amber)" font-size="14" font-weight="700">폐열</text>
+
+            <!-- 2차 -->
+            <rect x="84" y="136" width="148" height="56" rx="8" fill="var(--surface)" stroke="var(--accent)" stroke-width="2"/>
+            <text x="158" y="162" text-anchor="middle" fill="var(--ink)" font-size="19" font-weight="700">배열회수보일러</text>
+            <text x="158" y="181" text-anchor="middle" fill="var(--ink-muted)" font-size="13.5" font-family="JetBrains Mono, monospace">HRSG</text>
+
+            <line x1="232" y1="164" x2="246" y2="164" stroke="var(--line-strong)" stroke-width="2.2"/>
+            <polygon points="256,164 246,159 246,169" fill="var(--line-strong)"/>
+
+            <rect x="256" y="136" width="108" height="56" rx="8" fill="var(--surface)" stroke="var(--accent)" stroke-width="2"/>
+            <text x="310" y="162" text-anchor="middle" fill="var(--ink)" font-size="19" font-weight="700">증기터빈</text>
+            <text x="310" y="181" text-anchor="middle" fill="var(--ink-muted)" font-size="13.5">2차 발전</text>
+
+            <line x1="364" y1="164" x2="378" y2="164" stroke="var(--line-strong)" stroke-width="2.2"/>
+            <polygon points="388,164 378,159 378,169" fill="var(--line-strong)"/>
+
+            <rect x="388" y="136" width="104" height="56" rx="8" fill="var(--surface)" stroke="var(--accent)" stroke-width="2"/>
+            <text x="440" y="162" text-anchor="middle" fill="var(--ink)" font-size="19" font-weight="700">발전기</text>
+            <text x="440" y="181" text-anchor="middle" fill="var(--ink-muted)" font-size="13.5">전기 생산</text>
+
+            <line x1="492" y1="164" x2="506" y2="164" stroke="var(--line-strong)" stroke-width="2.2"/>
+            <polygon points="516,164 506,159 506,169" fill="var(--line-strong)"/>
+
+            <rect x="516" y="136" width="68" height="56" rx="8" fill="var(--brass-soft)" stroke="var(--brass)" stroke-width="2.2"/>
+            <text x="550" y="171" text-anchor="middle" fill="var(--ink)" font-size="21" font-weight="800">전기</text>
+          </svg>
+
+          <!-- ③ 집단 (열병합 · CHP) -->
+          <svg class="svg-chart" viewBox="0 0 600 210" role="img" aria-label="집단에너지(열병합) 도식: 연료 → 터빈·보일러 → 발전기 → 전기, 열교환기 → 열(증기·온수)">
+            <rect x="0" y="0" width="600" height="210" rx="10" fill="var(--surface-alt)"/>
+            <text x="18" y="27" fill="var(--accent)" font-size="19" font-weight="800">③ 집단</text>
+            <text x="96" y="27" fill="var(--ink-muted)" font-size="13.5">열병합(CHP) — 전기와 열(증기·온수)을 동시에 생산</text>
+
+            <rect x="16" y="70" width="68" height="56" rx="8" fill="var(--surface)" stroke="var(--slate-gray)" stroke-width="2"/>
+            <text x="50" y="105" text-anchor="middle" fill="var(--ink)" font-size="19" font-weight="700">연료</text>
+
+            <line x1="84" y1="98" x2="98" y2="98" stroke="var(--line-strong)" stroke-width="2.2"/>
+            <polygon points="108,98 98,93 98,103" fill="var(--line-strong)"/>
+
+            <rect x="108" y="64" width="136" height="68" rx="8" fill="var(--surface)" stroke="var(--accent)" stroke-width="2"/>
+            <text x="176" y="94" text-anchor="middle" fill="var(--ink)" font-size="19" font-weight="700">터빈 / 보일러</text>
+            <text x="176" y="115" text-anchor="middle" fill="var(--ink-muted)" font-size="13.5">증기 생산</text>
+
+            <!-- 분기 -->
+            <line x1="244" y1="98" x2="262" y2="98" stroke="var(--line-strong)" stroke-width="2.2"/>
+            <line x1="262" y1="70" x2="262" y2="166" stroke="var(--line-strong)" stroke-width="2.2"/>
+            <circle cx="262" cy="98" r="3.4" fill="var(--line-strong)"/>
+
+            <!-- 상단: 전기 -->
+            <line x1="262" y1="70" x2="284" y2="70" stroke="var(--line-strong)" stroke-width="2.2"/>
+            <polygon points="294,70 284,65 284,75" fill="var(--line-strong)"/>
+
+            <rect x="294" y="42" width="108" height="56" rx="8" fill="var(--surface)" stroke="var(--accent)" stroke-width="2"/>
+            <text x="348" y="68" text-anchor="middle" fill="var(--ink)" font-size="19" font-weight="700">발전기</text>
+            <text x="348" y="87" text-anchor="middle" fill="var(--ink-muted)" font-size="13.5">전기 생산</text>
+
+            <line x1="402" y1="70" x2="416" y2="70" stroke="var(--line-strong)" stroke-width="2.2"/>
+            <polygon points="426,70 416,65 416,75" fill="var(--line-strong)"/>
+
+            <rect x="426" y="42" width="144" height="56" rx="8" fill="var(--brass-soft)" stroke="var(--brass)" stroke-width="2.2"/>
+            <text x="498" y="77" text-anchor="middle" fill="var(--ink)" font-size="21" font-weight="800">전기</text>
+
+            <!-- 하단: 열 -->
+            <line x1="262" y1="166" x2="284" y2="166" stroke="var(--line-strong)" stroke-width="2.2"/>
+            <polygon points="294,166 284,161 284,171" fill="var(--line-strong)"/>
+
+            <rect x="294" y="138" width="108" height="56" rx="8" fill="var(--surface)" stroke="var(--teal)" stroke-width="2"/>
+            <text x="348" y="164" text-anchor="middle" fill="var(--ink)" font-size="19" font-weight="700">열교환기</text>
+            <text x="348" y="183" text-anchor="middle" fill="var(--ink-muted)" font-size="13.5">열 생산</text>
+
+            <line x1="402" y1="166" x2="416" y2="166" stroke="var(--line-strong)" stroke-width="2.2"/>
+            <polygon points="426,166 416,161 416,171" fill="var(--line-strong)"/>
+
+            <rect x="426" y="138" width="144" height="56" rx="8" fill="var(--teal-soft)" stroke="var(--teal)" stroke-width="2.2"/>
+            <text x="498" y="172" text-anchor="middle" fill="var(--ink)" font-size="18" font-weight="800">열 (증기·온수)</text>
+          </svg>
         </div>
       </div>
     </div>
