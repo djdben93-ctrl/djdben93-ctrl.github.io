@@ -4646,7 +4646,7 @@ svg.svg-chart {
             <tbody>
               <tr><td><strong>석탄</strong></td><td class="num">39,509</td><td class="num">165,656</td><td class="num"><strong>47.9%</strong></td><td class="num"><strong>11.5시간</strong></td></tr>
               <tr><td><strong>신재생</strong></td><td class="num">38,747</td><td class="num">66,020</td><td class="num"><strong>19.5%</strong></td><td class="num"><strong>4.7시간</strong></td></tr>
-              <tr><td><strong>LNG</strong></td><td class="num">35,656</td><td class="num">118,668</td><td class="num"><strong>38.0%</strong></td><td class="num"><strong>9.1시간</strong></td></tr>
+              <tr><td><strong>LNG(복합)</strong></td><td class="num">35,656</td><td class="num">118,668</td><td class="num"><strong>38.0%</strong></td><td class="num"><strong>9.1시간</strong></td></tr>
               <tr><td><strong>원자력</strong></td><td class="num">26,050</td><td class="num">184,693</td><td class="num"><strong>80.9%</strong></td><td class="num"><strong>19.4시간</strong></td></tr>
               <tr><td><strong>집단</strong></td><td class="num">10,959</td><td class="num">53,601</td><td class="num"><strong>55.8%</strong></td><td class="num"><strong>13.4시간</strong></td></tr>
               <tr><td><strong>양수</strong></td><td class="num">4,700</td><td class="num">4,424</td><td class="num"><strong>10.7%</strong></td><td class="num"><strong>2.6시간</strong></td></tr>
@@ -4665,7 +4665,7 @@ svg.svg-chart {
             <span class="chart-unit">계 156,563 MW (156.6 GW)</span>
           </div>
           <svg class="svg-chart" viewBox="0 0 420 272" role="img" aria-label="2025년 말 발전원별 발전설비용량 비중">
-            <text x="8" y="28" fill="var(--ink)" font-size="11.5" font-weight="600">석탄</text>
+            <text x="8" y="28" fill="var(--ink)" font-size="11.5" font-weight="600">석탄(기력)</text>
             <rect x="86" y="15" width="170" height="16" rx="3" fill="var(--slate-gray)"/>
             <text x="263" y="27" fill="var(--ink)" font-size="11" font-weight="700" font-family="JetBrains Mono">39,509 MW (25.2%)</text>
 
@@ -4673,7 +4673,7 @@ svg.svg-chart {
             <rect x="86" y="47" width="167" height="16" rx="3" fill="var(--teal)"/>
             <text x="260" y="59" fill="var(--ink)" font-size="11" font-weight="700" font-family="JetBrains Mono">38,747 MW (24.7%)</text>
 
-            <text x="8" y="92" fill="var(--ink)" font-size="11.5" font-weight="600">LNG</text>
+            <text x="8" y="92" fill="var(--ink)" font-size="11.5" font-weight="600">LNG(복합)</text>
             <rect x="86" y="79" width="153" height="16" rx="3" fill="var(--brass)"/>
             <text x="246" y="91" fill="var(--ink)" font-size="11" font-weight="700" font-family="JetBrains Mono">35,656 MW (22.8%)</text>
 
@@ -4709,11 +4709,11 @@ svg.svg-chart {
             <rect x="86" y="15" width="175" height="16" rx="3" fill="var(--accent)"/>
             <text x="268" y="27" fill="var(--ink)" font-size="11" font-weight="700" font-family="JetBrains Mono">184,693 GWh (31.0%)</text>
 
-            <text x="8" y="60" fill="var(--ink)" font-size="11.5" font-weight="600">석탄</text>
+            <text x="8" y="60" fill="var(--ink)" font-size="11.5" font-weight="600">석탄(기력)</text>
             <rect x="86" y="47" width="157" height="16" rx="3" fill="var(--slate-gray)"/>
             <text x="250" y="59" fill="var(--ink)" font-size="11" font-weight="700" font-family="JetBrains Mono">165,656 GWh (27.8%)</text>
 
-            <text x="8" y="92" fill="var(--ink)" font-size="11.5" font-weight="600">LNG</text>
+            <text x="8" y="92" fill="var(--ink)" font-size="11.5" font-weight="600">LNG(복합)</text>
             <rect x="86" y="79" width="112" height="16" rx="3" fill="var(--brass)"/>
             <text x="205" y="91" fill="var(--ink)" font-size="11" font-weight="700" font-family="JetBrains Mono">118,668 GWh (19.9%)</text>
 
@@ -4892,7 +4892,7 @@ svg.svg-chart {
                 <td class="num">81.1%</td>
               </tr>
               <tr>
-                <td>민간(타 발전회사)</td>
+                <td>민간</td>
                 <td class="num">4개소</td>
                 <td class="num">8대</td>
                 <td class="num">7,450 MW</td>
@@ -10115,21 +10115,21 @@ document.querySelectorAll(".player-card").forEach(card => {
   const coalG = "var(--accent)";
   const coalP = "var(--brass)";
   const coalItems = [
-    {name:"당진#1-10", mw:6040, meta:"발전자회사 · 충남 당진 석문면 · 10대 · '99~'16", x:140.0, y:136.2, color:coalG},
-    {name:"태안#2-10", mw:5600, meta:"발전자회사 · 충남 태안 원북면 · 9대 · '95~'17", x:116.2, y:150.1, color:coalG},
-    {name:"영흥#1-6", mw:5080, meta:"발전자회사 · 인천 옹진 영흥면 · 6대 · '04~'14", x:130.5, y:121.0, color:coalG},
-    {name:"하동#1-8", mw:4000, meta:"발전자회사 · 경남 하동 금성면 · 8대 · '97~'09", x:203.2, y:267.2, color:coalG},
-    {name:"보령#3-8", mw:3050, meta:"발전자회사 · 충남 보령 · 6대 · '93~'08", x:136.1, y:179.7, color:coalG},
-    {name:"삼천포#3-6", mw:2120, meta:"발전자회사 · 경남 고성 하이면 · 4대 · '93~'98", x:221.5, y:268.0, color:coalG},
-    {name:"삼척#1~2", mw:2100, meta:"민간 · 강원 삼척 적노동 · 2대 · '24~'25", x:272.0, y:121.0, color:coalP},
-    {name:"강릉안인#1,2", mw:2080, meta:"민간 · 강원 강릉 강동면 · 2대 · '22~'23", x:267.0, y:86.5, color:coalP},
-    {name:"고성#1,2", mw:2080, meta:"민간 · 경남 고성 하이면 · 2대 · '21", x:231.0, y:261.5, color:coalP},
-    {name:"삼척그린#1,2", mw:2044, meta:"발전자회사 · 강원 삼척 원덕읍 · 2대 · '16~'17", x:286.0, y:124.1, color:coalG},
-    {name:"신보령#1,2", mw:2038, meta:"발전자회사 · 충남 보령 · 2대 · '17", x:144.5, y:171.0, color:coalG},
-    {name:"북평#1-2", mw:1190, meta:"민간 · 강원 동해 북평산단 · 2대 · '17", x:278.0, y:106.5, color:coalP},
-    {name:"신서천#1", mw:1018, meta:"발전자회사 · 충남 서천 · 1대 · '21", x:142.4, y:196.3, color:coalG},
-    {name:"여수#1-2", mw:669, meta:"발전자회사 · 전남 여수 · 2대 · '11·'16", x:196.6, y:277.1, color:coalG},
-    {name:"동해#1,2", mw:400, meta:"발전자회사 · 강원 동해 · 2대(무연탄) · '98~'99", x:272.0, y:97.0, color:coalG}
+    {name:"당진#1-10", mw:6040, meta:"발전자회사 · 충남 당진 석문면 · 10대 · '99~'16", x:140.0, y:136.2, color:coalG, label:"당진", lx:148.2, ly:139.3, anchor:"start"},
+    {name:"태안#2-10", mw:5600, meta:"발전자회사 · 충남 태안 원북면 · 9대 · '95~'17", x:116.2, y:150.1, color:coalG, label:"태안", lx:108.0, ly:153.2, anchor:"end"},
+    {name:"영흥#1-6", mw:5080, meta:"발전자회사 · 인천 옹진 영흥면 · 6대 · '04~'14", x:130.5, y:121.0, color:coalG, label:"영흥", lx:121.4, ly:124.1, anchor:"end"},
+    {name:"하동#1-8", mw:4000, meta:"발전자회사 · 경남 하동 금성면 · 8대 · '97~'09", x:203.2, y:267.2, color:coalG, label:"하동", lx:195.0, ly:266.4, anchor:"end"},
+    {name:"보령#3-8", mw:3050, meta:"발전자회사 · 충남 보령 · 6대 · '93~'08", x:136.1, y:179.7, color:coalG, label:"보령", lx:128.0, ly:182.8, anchor:"end"},
+    {name:"삼천포#3-6", mw:2120, meta:"발전자회사 · 경남 고성 하이면 · 4대 · '93~'98", x:221.5, y:268.0, color:coalG, label:"삼천포", lx:221.5, ly:283.5, anchor:"middle"},
+    {name:"삼척#1~2", mw:2100, meta:"민간 · 강원 삼척 적노동 · 2대 · '24~'25", x:272.0, y:121.0, color:coalP, label:"삼척", lx:264.0, ly:124.1, anchor:"end"},
+    {name:"강릉안인#1,2", mw:2080, meta:"민간 · 강원 강릉 강동면 · 2대 · '22~'23", x:267.0, y:86.5, color:coalP, label:"강릉안인", lx:258.8, ly:89.2, anchor:"end"},
+    {name:"고성#1,2", mw:2080, meta:"민간 · 경남 고성 하이면 · 2대 · '21", x:231.0, y:261.5, color:coalP, label:"고성", lx:239.2, ly:264.6, anchor:"start"},
+    {name:"삼척그린#1,2", mw:2044, meta:"발전자회사 · 강원 삼척 원덕읍 · 2대 · '16~'17", x:286.0, y:124.1, color:coalG, label:"삼척그린", lx:286.0, ly:140.0, anchor:"middle"},
+    {name:"신보령#1,2", mw:2038, meta:"발전자회사 · 충남 보령 · 2대 · '17", x:144.5, y:171.0, color:coalG, label:"신보령", lx:152.6, ly:174.1, anchor:"start"},
+    {name:"북평#1-2", mw:1190, meta:"민간 · 강원 동해 북평산단 · 2대 · '17", x:278.0, y:106.5, color:coalP, label:"북평", lx:269.8, ly:111.2, anchor:"end"},
+    {name:"신서천#1", mw:1018, meta:"발전자회사 · 충남 서천 · 1대 · '21", x:142.4, y:196.3, color:coalG, label:"신서천", lx:150.6, ly:199.4, anchor:"start"},
+    {name:"여수#1-2", mw:669, meta:"발전자회사 · 전남 여수 · 2대 · '11·'16", x:196.6, y:277.1, color:coalG, label:"여수", lx:188.4, ly:280.2, anchor:"end"},
+    {name:"동해#1,2", mw:400, meta:"발전자회사 · 강원 동해 · 2대(무연탄) · '98~'99", x:272.0, y:97.0, color:coalG, label:"동해", lx:264.0, ly:99.8, anchor:"end"}
   ];
   const coalSorted = [...coalItems].sort((a, b) => b.mw - a.mw);
   const circled = (n) => {
@@ -10185,6 +10185,13 @@ document.querySelectorAll(".player-card").forEach(card => {
             else { x = cx + hx; y = cy + fsTry * 0.36; }
             pick = { x, y, anchor: anchor, fs: fsTry, box: textBox(x, y, anchor, measure(name, fsTry), fsTry) };
           }
+        } else if (opt && opt.manualLabels) {
+          // 고정 좌표 라벨(밀집 지도): lx/ly(뷰박스 좌표)로 발전소명 배치
+          if (it.lx !== undefined) {
+            const fsTry = opt.fs || 8.6;
+            const anchor = (it.anchor) || "start";
+            pick = { x: it.lx, y: it.ly, anchor: anchor, fs: fsTry, box: textBox(it.lx, it.ly, anchor, measure(name, fsTry), fsTry) };
+          }
         } else {
           for (const fsTry of sizes) {
             for (const [anchor, hx, hy] of dirs) {
@@ -10234,7 +10241,7 @@ document.querySelectorAll(".player-card").forEach(card => {
           tl.setAttribute("text-anchor", pick.anchor);
           tl.setAttribute("fill", "var(--ink)");
           tl.setAttribute("stroke", "var(--surface-alt)");
-          tl.setAttribute("stroke-width", String(Math.max(2, R * 0.3)));
+          tl.setAttribute("stroke-width", String((opt && opt.haloW) || Math.max(2, R * 0.3)));
           tl.setAttribute("paint-order", "stroke");
           tl.setAttribute("font-size", String(pick.fs));
           tl.setAttribute("font-weight", "600");
@@ -10257,7 +10264,7 @@ document.querySelectorAll(".player-card").forEach(card => {
 
   drawNumberedPins({ sorted: chpSorted, natId: "chp-pins-national", metId: "chp-pins-metro", infoId: "chp-pin-info", tabsId: "chp-project-tabs", btnClass: "chp-proj-btn", pinAttr: "chp-pin" });
   drawNumberedPins({ sorted: chpetcSorted, natId: "chpetc-pins-national", metId: "chpetc-pins-metro", infoId: "chpetc-pin-info", tabsId: "chpetc-project-tabs", btnClass: "chpetc-proj-btn", pinAttr: "chpetc-pin", natOpt: { labels: false } });
-  drawNumberedPins({ sorted: coalSorted, natId: "coal-pins", infoId: "coal-pin-info", tabsId: "coal-project-tabs", btnClass: "coal-proj-btn", pinAttr: "coal-pin", natOpt: { labels: false, R: 5.4, numFs: 6.0 } });
+  drawNumberedPins({ sorted: coalSorted, natId: "coal-pins", infoId: "coal-pin-info", tabsId: "coal-project-tabs", btnClass: "coal-proj-btn", pinAttr: "coal-pin", natOpt: { manualLabels: true, R: 5.4, numFs: 6.0, fs: 8.6, haloW: 3 } });
 
 })();
 
