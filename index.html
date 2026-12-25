@@ -725,6 +725,24 @@ img.chart-img {
   overflow: hidden;
 }
 
+/* 파마리서치 매출 구성 — 누적 막대 */
+.mix-s1 { fill: #1D7A72; }
+.mix-s2 { fill: #1B365D; }
+.mix-s3 { fill: #86692F; }
+.mix-s4 { fill: #6B7785; }
+.mix-s5 { fill: #5A6673; }
+.mix-s6 { fill: #A85E16; }
+.mix-in { fill: #FFFFFF; }
+@media (prefers-color-scheme: dark) {
+  .mix-s1 { fill: #49B6AC; }
+  .mix-s2 { fill: #7BA4D9; }
+  .mix-s3 { fill: #D4A853; }
+  .mix-s4 { fill: #8C99A8; }
+  .mix-s5 { fill: #8C99A8; }
+  .mix-s6 { fill: #E5984B; }
+  .mix-in { fill: #0B1118; }
+}
+
 .policy-note {
   margin-top: 14px;
   padding: 14px 16px;
@@ -2192,7 +2210,7 @@ svg.svg-chart {
       <div class="chart-head" style="margin-bottom:8px;">
         <div>
           <h3 class="chart-title">2. 데이터센터 · 전력 거점 배치도</h3>
-          <p class="chart-sub">자체 IDC · 수도권 임차 상면 · 재생에너지 PPA 발전원 연계 (탭하여 확대)</p>
+          <p class="chart-sub">자체 IDC · 수도권 임차 상면 · 재생에너지 PPA 발전원 연계</p>
         </div>
       </div>
       <div class="legend legend-center">
@@ -2450,7 +2468,7 @@ svg.svg-chart {
       <div class="chart-header" style="margin-bottom:12px;">
         <div>
           <h3 class="chart-title" style="font-size:18px;">1. 연도별 매출 · 영업이익</h3>
-          <p class="chart-sub">DART 사업보고서 · 연결 · 단위: 억 원 (탭하여 확대)</p>
+          <p class="chart-sub">DART 사업보고서 · 연결 · 단위: 억 원</p>
         </div>
         <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
           <span class="career-sector-badge">2025년 영업이익률 40.0%</span>
@@ -2666,11 +2684,124 @@ svg.svg-chart {
       </p>
     </div>
 
-    <!-- 2. 2026년 분기 실적 · 전망 -->
+    <!-- 2. 매출 구성 -->
     <div class="panel-card">
       <div class="chart-header" style="margin-bottom:12px;">
         <div>
-          <h3 class="chart-title" style="font-size:18px;">2. 분기 실적 · 전망</h3>
+          <h3 class="chart-title" style="font-size:18px;">2. 매출 구성</h3>
+          <p class="chart-sub">DART 사업보고서 · 연결 · 단위: 억 원</p>
+        </div>
+      </div>
+
+      <div style="font-size:13px; font-weight:700; color:var(--ink); margin-bottom:8px;">① 부문별 매출 비중</div>
+      <svg class="svg-chart" viewBox="0 0 600 196" role="img" aria-label="파마리서치 2024~2026년 3분기 누적 부문별 매출 구성 비중 누적 막대그래프">
+        <rect x="0" y="0" width="600" height="196" rx="8" fill="var(--surface-alt)"/>
+        <text x="588" y="16" text-anchor="end" fill="var(--ink-muted)" font-size="9">단위: 억 원</text>
+        <defs>
+          <clipPath id="mix-clip-a1"><rect x="68" y="26" width="448" height="40" rx="5"/></clipPath>
+          <clipPath id="mix-clip-a2"><rect x="68" y="84" width="448" height="40" rx="5"/></clipPath>
+          <clipPath id="mix-clip-a3"><rect x="68" y="142" width="448" height="40" rx="5"/></clipPath>
+        </defs>
+
+        <text x="12" y="45" fill="var(--ink)" font-size="11.5" font-weight="700">2024</text>
+        <text x="12" y="58" fill="var(--ink-muted)" font-size="9.5">3,501억</text>
+        <g clip-path="url(#mix-clip-a1)">
+          <rect x="68" y="26" width="247.7" height="40" class="mix-s1"/>
+          <rect x="315.7" y="26" width="99.5" height="40" class="mix-s2"/>
+          <rect x="415.2" y="26" width="82.4" height="40" class="mix-s3"/>
+          <rect x="497.6" y="26" width="18.4" height="40" class="mix-s4"/>
+        </g>
+        <text x="191.9" y="42" text-anchor="middle" class="mix-in" font-size="10" font-weight="600">의료기기</text>
+        <text x="191.9" y="58" text-anchor="middle" class="mix-in" font-size="12.5" font-weight="800">55.3%</text>
+        <text x="365.4" y="42" text-anchor="middle" class="mix-in" font-size="10" font-weight="600">화장품</text>
+        <text x="365.4" y="58" text-anchor="middle" class="mix-in" font-size="12.5" font-weight="800">22.2%</text>
+        <text x="456.4" y="42" text-anchor="middle" class="mix-in" font-size="10" font-weight="600">의약품</text>
+        <text x="456.4" y="58" text-anchor="middle" class="mix-in" font-size="12.5" font-weight="800">18.4%</text>
+        <rect x="522" y="41.5" width="9" height="9" rx="1.5" class="mix-s4"/>
+        <text x="535" y="49.2" fill="var(--ink-muted)" font-size="9.5">기타 4.1%</text>
+
+        <text x="12" y="103" fill="var(--ink)" font-size="11.5" font-weight="700">2025</text>
+        <text x="12" y="116" fill="var(--ink-muted)" font-size="9.5">5,363억</text>
+        <g clip-path="url(#mix-clip-a2)">
+          <rect x="68" y="84" width="262.5" height="40" class="mix-s1"/>
+          <rect x="330.5" y="84" width="110.2" height="40" class="mix-s2"/>
+          <rect x="440.7" y="84" width="69" height="40" class="mix-s3"/>
+          <rect x="509.7" y="84" width="6.3" height="40" class="mix-s4"/>
+        </g>
+        <text x="199.3" y="100" text-anchor="middle" class="mix-in" font-size="10" font-weight="600">의료기기</text>
+        <text x="199.3" y="116" text-anchor="middle" class="mix-in" font-size="12.5" font-weight="800">58.6%</text>
+        <text x="385.6" y="100" text-anchor="middle" class="mix-in" font-size="10" font-weight="600">화장품</text>
+        <text x="385.6" y="116" text-anchor="middle" class="mix-in" font-size="12.5" font-weight="800">24.6%</text>
+        <text x="475.2" y="100" text-anchor="middle" class="mix-in" font-size="10" font-weight="600">의약품</text>
+        <text x="475.2" y="116" text-anchor="middle" class="mix-in" font-size="12.5" font-weight="800">15.4%</text>
+        <rect x="522" y="99.5" width="9" height="9" rx="1.5" class="mix-s4"/>
+        <text x="535" y="107.2" fill="var(--ink-muted)" font-size="9.5">기타 1.4%</text>
+
+        <text x="12" y="161" fill="var(--ink)" font-size="11.5" font-weight="700">2026 3Q</text>
+        <text x="12" y="174" fill="var(--ink-muted)" font-size="9.5">4,963억</text>
+        <g clip-path="url(#mix-clip-a3)">
+          <rect x="68" y="142" width="237.9" height="40" class="mix-s1"/>
+          <rect x="305.9" y="142" width="148.3" height="40" class="mix-s2"/>
+          <rect x="454.2" y="142" width="53.3" height="40" class="mix-s3"/>
+          <rect x="507.5" y="142" width="8.5" height="40" class="mix-s4"/>
+        </g>
+        <text x="186.9" y="158" text-anchor="middle" class="mix-in" font-size="10" font-weight="600">의료기기</text>
+        <text x="186.9" y="174" text-anchor="middle" class="mix-in" font-size="12.5" font-weight="800">53.1%</text>
+        <text x="380.0" y="158" text-anchor="middle" class="mix-in" font-size="10" font-weight="600">화장품</text>
+        <text x="380.0" y="174" text-anchor="middle" class="mix-in" font-size="12.5" font-weight="800">33.1%</text>
+        <text x="480.9" y="158" text-anchor="middle" class="mix-in" font-size="10" font-weight="600">의약품</text>
+        <text x="480.9" y="174" text-anchor="middle" class="mix-in" font-size="12.5" font-weight="800">11.9%</text>
+        <rect x="522" y="157.5" width="9" height="9" rx="1.5" class="mix-s4"/>
+        <text x="535" y="165.2" fill="var(--ink-muted)" font-size="9.5">기타 1.9%</text>
+      </svg>
+
+      <div style="margin-top:22px; padding-top:16px; border-top:1px solid var(--line);">
+        <div style="font-size:13px; font-weight:700; color:var(--ink); margin-bottom:8px;">② 내수 · 수출 비중</div>
+        <svg class="svg-chart" viewBox="0 0 600 158" role="img" aria-label="파마리서치 2024~2026년 3분기 누적 내수·수출 매출 비중 누적 막대그래프">
+          <rect x="0" y="0" width="600" height="158" rx="8" fill="var(--surface-alt)"/>
+          <text x="588" y="15" text-anchor="end" fill="var(--ink-muted)" font-size="9">단위: 억 원</text>
+          <defs>
+            <clipPath id="mix-clip-b1"><rect x="68" y="24" width="448" height="30" rx="5"/></clipPath>
+            <clipPath id="mix-clip-b2"><rect x="68" y="70" width="448" height="30" rx="5"/></clipPath>
+            <clipPath id="mix-clip-b3"><rect x="68" y="116" width="448" height="30" rx="5"/></clipPath>
+          </defs>
+
+          <text x="12" y="42.8" fill="var(--ink)" font-size="11" font-weight="700">2024</text>
+          <g clip-path="url(#mix-clip-b1)">
+            <rect x="68" y="24" width="282.7" height="30" class="mix-s5"/>
+            <rect x="350.7" y="24" width="165.3" height="30" class="mix-s6"/>
+          </g>
+          <text x="209.3" y="43" text-anchor="middle" class="mix-in" font-size="11" font-weight="700">내수 2,210 · 63.1%</text>
+          <text x="433.4" y="43" text-anchor="middle" class="mix-in" font-size="11" font-weight="700">수출 1,291 · 36.9%</text>
+
+          <text x="12" y="88.8" fill="var(--ink)" font-size="11" font-weight="700">2025</text>
+          <g clip-path="url(#mix-clip-b2)">
+            <rect x="68" y="70" width="275.1" height="30" class="mix-s5"/>
+            <rect x="343.1" y="70" width="172.9" height="30" class="mix-s6"/>
+          </g>
+          <text x="205.5" y="89" text-anchor="middle" class="mix-in" font-size="11" font-weight="700">내수 3,293 · 61.4%</text>
+          <text x="429.5" y="89" text-anchor="middle" class="mix-in" font-size="11" font-weight="700">수출 2,069 · 38.6%</text>
+
+          <text x="12" y="134.8" fill="var(--ink)" font-size="11" font-weight="700">2026 3Q</text>
+          <g clip-path="url(#mix-clip-b3)">
+            <rect x="68" y="116" width="245.5" height="30" class="mix-s5"/>
+            <rect x="313.5" y="116" width="202.5" height="30" class="mix-s6"/>
+          </g>
+          <text x="190.8" y="135" text-anchor="middle" class="mix-in" font-size="11" font-weight="700">내수 2,719 · 54.8%</text>
+          <text x="414.8" y="135" text-anchor="middle" class="mix-in" font-size="11" font-weight="700">수출 2,244 · 45.2%</text>
+        </svg>
+      </div>
+
+      <p style="font-size:11px; color:var(--ink-muted); line-height:1.6; margin:8px 0 0;">
+        출처: DART 2025년 제25기 사업보고서(<a href="https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260319001417" target="_blank" rel="noopener" style="color:var(--teal);">rcpNo 20260319001417</a>) · 2026년 3분기보고서(<a href="https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261113001686" target="_blank" rel="noopener" style="color:var(--teal);">rcpNo 20261113001686</a>)
+      </p>
+    </div>
+
+    <!-- 3. 분기 실적 · 전망 -->
+    <div class="panel-card">
+      <div class="chart-header" style="margin-bottom:12px;">
+        <div>
+          <h3 class="chart-title" style="font-size:18px;">3. 분기 실적 · 전망</h3>
           <p class="chart-sub">2026.3Q 누적 잠정 실적 기준</p>
         </div>
         <span class="career-sector-badge">2026.11.06 3Q 잠정공시</span>
@@ -2746,38 +2877,38 @@ svg.svg-chart {
       </div>
     </div>
 
-    <!-- 3. 투자포인트 -->
+    <!-- 4. 투자포인트 -->
     <div class="panel-card">
       <div class="chart-header" style="margin-bottom:12px;">
         <div>
-          <h3 class="chart-title" style="font-size:18px;">3. 투자포인트</h3>
+          <h3 class="chart-title" style="font-size:18px;">4. 투자포인트</h3>
         </div>
       </div>
 
       <div style="display:grid; gap:10px;">
         <div style="border:1px solid var(--line); border-radius:10px; padding:12px 14px;">
           <div style="font-size:13.5px; font-weight:700; color:var(--ink); margin-bottom:4px;">① 리쥬란 글로벌 확장 — 유럽 22개국 → 브라질 → 중국 → 미국</div>
-          <div style="font-size:12.5px; color:var(--ink-muted); line-height:1.7;">2024.12 리쥬란 · 리쥬란 i · 리쥬란 s 유럽 CE MDR 인증 → 2025.08 프랑스 비바시(VIVACY)와 5년 880억 원 이상 유통계약 → 2026년 유럽 22개국 판매. 비바시향 수출은 2026년 약 170억 원 추정(분기 50억 내외). 2027년 상반기 브라질 품목허가 후 하반기 출시, 2028년 중국 진출을 전망. 미국은 리쥬란 FDA 승인(2032년 목표) 전까지 화장품 · 클리닉 채널로 브랜드를 선행 구축.</div>
+          <div style="font-size:12.5px; color:var(--ink-muted); line-height:1.7;">유럽 CE MDR 인증 → 비바시 5년 880억 원 계약 → 2026년 22개국 판매. 2027년 브라질 · 2028년 중국, 미국은 화장품 선행.</div>
         </div>
         <div style="border:1px solid var(--line); border-radius:10px; padding:12px 14px;">
           <div style="font-size:13.5px; font-weight:700; color:var(--ink); margin-bottom:4px;">② 고마진 PDRN · PN 원천기술(DOT) — 영업이익률 40%</div>
-          <div style="font-size:12.5px; color:var(--ink-muted); line-height:1.7;">연어 유래 DNA를 정제 · 가공하는 특허 기술 DOT(DNA Optimizing Technology)로 리쥬란 · 콘쥬란(의료기기), 리쥬비넥스(의약품), 리쥬란 코스메틱까지 전 품목에 적용. 2025년 매출총이익률 약 77%(매출원가 1,251억 / 매출 5,363억), 영업이익률 40.0%. 2025년 영업활동현금흐름 1,832억 · 유형자산 취득 297억 → FCF 1,534억.</div>
+          <div style="font-size:12.5px; color:var(--ink-muted); line-height:1.7;">특허 DOT를 전 품목에 적용 — 2025년 매출총이익률 77% · 영업이익률 40.0% · FCF 1,534억.</div>
         </div>
         <div style="border:1px solid var(--line); border-radius:10px; padding:12px 14px;">
           <div style="font-size:13.5px; font-weight:700; color:var(--ink); margin-bottom:4px;">③ 의료기기 → 더마코스메틱 크로스셀 — 화장품이 성장 견인</div>
-          <div style="font-size:12.5px; color:var(--ink-muted); line-height:1.7;">화장품 매출 2023년 600억 → 2024년 777억 → 2025년 1,316억(+69%) → 2026년 1~9월 1,643억(+75% YoY). 3Q26 화장품 620억 중 수출 421억(+92%) — 말레이시아 · 필리핀 등 동남아가 직전 분기 대비 50%대 성장, 미국은 세포라 입점 380 → 550개 매장 · 코스트코 · 아마존 · 틱톡숍, 4분기 홍콩 매닝스(250개 매장) · 대만 코스메드(600개 매장) 진출. 국내는 올리브영 채널이 성장 견인(3Q 내수 199억, +50%).</div>
+          <div style="font-size:12.5px; color:var(--ink-muted); line-height:1.7;">화장품 매출 2025년 1,316억(+69%) → 2026년 3Q 누적 1,643억(+75%) · 수출 +92%.</div>
         </div>
         <div style="border:1px solid var(--line); border-radius:10px; padding:12px 14px;">
           <div style="font-size:13.5px; font-weight:700; color:var(--ink); margin-bottom:4px;">④ 생산능력 확충 · 밸류체인 내재화</div>
-          <div style="font-size:12.5px; color:var(--ink-muted); line-height:1.7;">강릉 제5공장(2025.12 강원도 · 강릉시와 1,002억 원 투자협약, 2026.05.22 착공, 대지 3.07만㎡ · 연면적 4.02만㎡ · 지상 4층) — 2027년 의약품 · 의료기기 원료, 2028년 화장품 시설 완공 목표. 완공 시 원료 생산능력은 의약품 8배 · 의료기기 5배 · 화장품 10배 이상. 2026.07 미국 캘리포니아 화장품 ODM 'CG USA' 인수로 현지 생산 거점 확보. PDRN · PN 원료는 자사 API 제조소에서 직접 생산.</div>
+          <div style="font-size:12.5px; color:var(--ink-muted); line-height:1.7;">강릉 제5공장(2027~28년 준공) 원료 5~10배 증설 · CG USA 인수 · PDRN 원료 자체 생산.</div>
         </div>
         <div style="border:1px solid var(--line); border-radius:10px; padding:12px 14px;">
           <div style="font-size:13.5px; font-weight:700; color:var(--ink); margin-bottom:4px;">⑤ 포트폴리오 확장 — '토탈 에스테틱'</div>
-          <div style="font-size:12.5px; color:var(--ink-muted); line-height:1.7;">스킨부스터(리쥬란) 중심에서 HA 필러(리쥬비엘 · 클레비엘), 보툴리눔 톡신(리엔톡스, 2025.4 국내 판매 개시 · 2026.04 태국 론칭), PLLA 바이오스티뮬레이터(에버클, 2025.7 출시 후 5개월 만에 국내 누적 1만 개), 에너지 기반 의료기기(리:이넥스, 2026.12.03 식약처 허가 → 2027년 초 출시)까지 확장. 리:이넥스는 마이크로니들 고주파(RF)와 약액 주입을 한 팁에 구현한 2 · 6.78MHz 듀얼 주파수 장비로 리쥬란 병용 시술을 겨냥.</div>
+          <div style="font-size:12.5px; color:var(--ink-muted); line-height:1.7;">리쥬란 스킨부스터 축에 HA 필러 · 톡신(리엔톡스) · PLLA(에버클) · RF 장비(리:이넥스) 확장.</div>
         </div>
         <div style="border:1px solid var(--line); border-radius:10px; padding:12px 14px;">
           <div style="font-size:13.5px; font-weight:700; color:var(--ink); margin-bottom:4px;">⑥ 재무체력 · 주주환원 — 순현금 2,901억, 배당성향 25% 이상</div>
-          <div style="font-size:12.5px; color:var(--ink-muted); line-height:1.7;">2025년 말 차입금 2,116억(이 중 은행 차입금 4.8억, CVC RCPS 2,032억 · 전환사채 80억) 대비 현금성자산 + 금융상품 5,018억 → 순차입금 -2,901억. 부채비율 44.2%, 유동비율 687.5%. 2025년 결산배당 주당 3,700원(총 428억, 전년 1,100원 대비 +236%), 배당성향 25.9%. 2026년부터 배당성향 25% 이상 유지 목표(기업가치 제고 계획, 2026.03.30). 현금성 · 유동금융자산 6,144억을 바탕으로 '의미 있는 규모의 M&amp;A' 검토.</div>
+          <div style="font-size:12.5px; color:var(--ink-muted); line-height:1.7;">순현금 2,901억 · 부채비율 44.2% · 2025년 주당 배당 3,700원(배당성향 25.9%).</div>
         </div>
       </div>
       <p style="font-size:11px; color:var(--ink-muted); line-height:1.6; margin:10px 0 0;">
@@ -2785,11 +2916,11 @@ svg.svg-chart {
       </p>
     </div>
 
-    <!-- 4. 최근 현황 -->
+    <!-- 5. 최근 현황 -->
     <div class="panel-card">
       <div class="chart-header" style="margin-bottom:12px;">
         <div>
-          <h3 class="chart-title" style="font-size:18px;">4. 최근 현황</h3>
+          <h3 class="chart-title" style="font-size:18px;">5. 최근 현황</h3>
         </div>
       </div>
 
@@ -2869,11 +3000,11 @@ svg.svg-chart {
       </div>
     </div>
 
-    <!-- 5. 주력제품 -->
+    <!-- 6. 주력제품 -->
     <div class="panel-card">
       <div class="chart-header" style="margin-bottom:12px;">
         <div>
-          <h3 class="chart-title" style="font-size:18px;">5. 주력제품</h3>
+          <h3 class="chart-title" style="font-size:18px;">6. 주력제품</h3>
           <p class="chart-sub">사업부문별 매출 · DART 사업보고서</p>
         </div>
       </div>
@@ -2944,11 +3075,11 @@ svg.svg-chart {
       </p>
     </div>
 
-    <!-- 6. 사업전략 -->
+    <!-- 7. 사업전략 -->
     <div class="panel-card">
       <div class="chart-header" style="margin-bottom:12px;">
         <div>
-          <h3 class="chart-title" style="font-size:18px;">6. 사업전략</h3>
+          <h3 class="chart-title" style="font-size:18px;">7. 사업전략</h3>
         </div>
       </div>
 
@@ -9931,7 +10062,6 @@ svg.svg-chart {
           <div>
             <h3 class="chart-title" style="font-size:18px;">2. 거래구조 도식화</h3>
           </div>
-          <span class="career-sector-badge">클릭하면 확대</span>
         </div>
 
         <div class="legend legend-center" style="margin-bottom:10px;">
