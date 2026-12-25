@@ -4741,54 +4741,25 @@ svg.svg-chart {
       </div>
       <div class="panel-card">
         <div class="chart-header">
-          <h3 class="chart-title">집단에너지 분리 ↔ 에너지원 기준 대조 (2025년)</h3>
-          <span class="chart-unit">한전 원본 분류 · 집단에너지 별도 분리</span>
+          <h3 class="chart-title">집단에너지 연료별 구성 (2025년)</h3>
+          <span class="chart-unit">한전 원본 분류 · 총 47개소</span>
         </div>
 
-        <div class="chart-header" style="margin-bottom:6px;">
-          <h3 class="chart-title" style="font-size:15px;">설비용량 (MW)</h3>
-        </div>
         <div class="data-table-wrap" style="margin-top:0;">
           <table class="data-table">
             <thead>
-              <tr><th>구분</th><th class="num">발전원 기준 (집단 분리)</th><th class="num">집단에너지 포함분</th><th class="num">에너지원 기준 (합산)</th></tr>
+              <tr><th>연료</th><th class="num">설비용량 (MW)</th><th class="num">연간 발전량 (GWh)</th></tr>
             </thead>
             <tbody>
-              <tr><td><strong>석탄</strong></td><td class="num">39,509</td><td class="num">+1,258</td><td class="num"><strong>40,767</strong></td></tr>
-              <tr><td><strong>신재생</strong></td><td class="num">38,747</td><td class="num">-</td><td class="num">38,747</td></tr>
-              <tr><td><strong>LNG</strong></td><td class="num">35,656</td><td class="num">+9,548</td><td class="num"><strong>45,204</strong></td></tr>
-              <tr><td><strong>원자력</strong></td><td class="num">26,050</td><td class="num">-</td><td class="num">26,050</td></tr>
-              <tr><td><strong>집단</strong></td><td class="num">10,959</td><td class="num">-10,959</td><td class="num">-</td></tr>
-              <tr><td><strong>양수</strong></td><td class="num">4,700</td><td class="num">-</td><td class="num">4,700</td></tr>
-              <tr><td><strong>유류</strong></td><td class="num">563</td><td class="num">+65</td><td class="num"><strong>628</strong></td></tr>
-              <tr><td><strong>기타</strong></td><td class="num">379</td><td class="num">+88</td><td class="num"><strong>467</strong></td></tr>
-              <tr class="total-row"><td>합계</td><td class="num">156,563</td><td class="num">0</td><td class="num">156,563</td></tr>
+              <tr><td><strong>LNG</strong></td><td class="num">9,548</td><td class="num">44,443</td></tr>
+              <tr><td><strong>석탄</strong></td><td class="num">1,258</td><td class="num">8,337</td></tr>
+              <tr><td><strong>기타</strong></td><td class="num">88</td><td class="num">718</td></tr>
+              <tr><td><strong>유류</strong></td><td class="num">65</td><td class="num">103</td></tr>
+              <tr class="total-row"><td>합계</td><td class="num">10,959</td><td class="num">53,601</td></tr>
             </tbody>
           </table>
         </div>
-
-        <div class="chart-header" style="margin:18px 0 6px;">
-          <h3 class="chart-title" style="font-size:15px;">연간 발전량 (GWh)</h3>
-        </div>
-        <div class="data-table-wrap" style="margin-top:0;">
-          <table class="data-table">
-            <thead>
-              <tr><th>구분</th><th class="num">발전원 기준 (집단 분리)</th><th class="num">집단에너지 포함분</th><th class="num">기력 계 내 타 연료</th><th class="num">에너지원 기준 (합산)</th></tr>
-            </thead>
-            <tbody>
-              <tr><td><strong>석탄</strong></td><td class="num">165,656</td><td class="num">+6,948</td><td class="num">-1,776</td><td class="num"><strong>170,828</strong></td></tr>
-              <tr><td><strong>신재생</strong></td><td class="num">66,020</td><td class="num">+1,389</td><td class="num">+709</td><td class="num"><strong>68,118</strong></td></tr>
-              <tr><td><strong>LNG</strong></td><td class="num">118,668</td><td class="num">+44,443</td><td class="num">-</td><td class="num"><strong>163,111</strong></td></tr>
-              <tr><td><strong>원자력</strong></td><td class="num">184,693</td><td class="num">-</td><td class="num">-</td><td class="num">184,693</td></tr>
-              <tr><td><strong>집단</strong></td><td class="num">53,601</td><td class="num">-53,601</td><td class="num">-</td><td class="num">-</td></tr>
-              <tr><td><strong>양수</strong></td><td class="num">4,424</td><td class="num">-</td><td class="num">-</td><td class="num">4,424</td></tr>
-              <tr><td><strong>유류</strong></td><td class="num">388</td><td class="num">+103</td><td class="num">+647</td><td class="num"><strong>1,138</strong></td></tr>
-              <tr><td><strong>기타</strong></td><td class="num">2,199</td><td class="num">+718</td><td class="num">+420</td><td class="num"><strong>3,337</strong></td></tr>
-              <tr class="total-row"><td>합계</td><td class="num">595,649</td><td class="num">0</td><td class="num">0</td><td class="num">595,649</td></tr>
-            </tbody>
-          </table>
-        </div>
-        <div style="font-size:11.5px; color:var(--ink-muted); margin-top:10px; line-height:1.6;">※ 기력 계 내 타 연료: 기력 계(석탄)에 혼재 집계된 바이오·유류·기타 발전량을 각 연료로 재분류(반올림 차이 포함). LNG · 기타에는 상용자가발전 중 한전구입분(1,056 + 1,021 GWh) 포함.</div>
+        <div style="font-size:11.5px; color:var(--ink-muted); margin-top:10px; line-height:1.6;">※ 석탄은 바이오 혼소 포함(유연탄 6,948 + 바이오 1,389 GWh).</div>
         <div style="font-size:11.5px; color:var(--ink-muted); margin-top:4px; line-height:1.6;">출처: <a href="https://www.kepco.co.kr/home/customer/library/electricity-statistics/kepco-stats/boardList.do" target="_blank" rel="noopener" style="color:var(--teal);">한국전력통계 제95호</a> 8-1 · 1-1 · 월보 제566호 2-1</div>
       </div>
     </div>
