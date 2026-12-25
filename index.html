@@ -418,14 +418,16 @@ html, body {
 }
 
 /* 2단 세부 탭 (Deal Case › RCPS) */
-.sub-tabs.rcps-sub-tabs {
+.sub-tabs.rcps-sub-tabs,
+.sub-tabs.p25-chp-sub-tabs {
   margin-bottom: 16px;
   padding: 2px 0 6px 12px;
   border-left: 2px solid var(--line-strong);
   gap: 6px;
 }
 
-.sub-tabs.rcps-sub-tabs .tab-btn {
+.sub-tabs.rcps-sub-tabs .tab-btn,
+.sub-tabs.p25-chp-sub-tabs .tab-btn {
   padding: 0 13px;
   font-size: 13px;
   background: var(--surface-alt);
@@ -433,7 +435,8 @@ html, body {
   color: var(--ink-muted);
 }
 
-.sub-tabs.rcps-sub-tabs .tab-btn.active {
+.sub-tabs.rcps-sub-tabs .tab-btn.active,
+.sub-tabs.p25-chp-sub-tabs .tab-btn.active {
   background: var(--accent-soft);
   border-color: var(--accent);
   color: var(--accent);
@@ -4624,8 +4627,7 @@ svg.svg-chart {
       <button class="tab-btn p25-sub-btn" role="tab" aria-selected="false" data-p25view="coal">1.석탄(기력)</button>
       <button class="tab-btn p25-sub-btn" role="tab" aria-selected="false" data-p25view="lngcc">2.LNG(복합)</button>
       <button class="tab-btn p25-sub-btn" role="tab" aria-selected="false" data-p25view="nuclear">3.원전</button>
-      <button class="tab-btn p25-sub-btn" role="tab" aria-selected="false" data-p25view="lngchp">집단에너지(LNG)</button>
-      <button class="tab-btn p25-sub-btn" role="tab" aria-selected="false" data-p25view="chpetc">집단에너지(기타)</button>
+      <button class="tab-btn p25-sub-btn" role="tab" aria-selected="false" data-p25view="chp">4.집단에너지</button>
     </div>
 
     <!-- SUBTAB: 총괄 현황 (한국전력통계 제95호 · 전력통계월보 제566호 원본 분류) -->
@@ -5176,8 +5178,15 @@ svg.svg-chart {
       <div id="lngcc-detail-panel"></div>
     </div>
 
-    <!-- SUBTAB: 집단에너지(LNG) (한전 2025년 12월 월보 2-2 집단(LNG) 32개소) -->
-    <div id="p25-lngchp" class="p25-sub-panel" style="display:none;">
+    <!-- SUBTAB: 4.집단에너지 (하위 탭: LNG · 기타) -->
+    <div id="p25-chp" class="p25-sub-panel" style="display:none;">
+      <div class="sub-tabs rcps-sub-tabs p25-chp-sub-tabs" role="tablist" aria-label="4.집단에너지 하위 탭">
+        <button class="tab-btn p25-chp-sub-btn active" role="tab" aria-selected="true" data-p25chpview="lngchp">LNG</button>
+        <button class="tab-btn p25-chp-sub-btn" role="tab" aria-selected="false" data-p25chpview="chpetc">기타</button>
+      </div>
+
+    <!-- 하위 SUBTAB: 집단에너지(LNG) (한전 2025년 12월 월보 2-2 집단(LNG) 32개소) -->
+    <div id="p25-lngchp" class="p25-chp-panel">
       <div class="panel-card" style="margin-bottom:14px;">
         <div class="chart-header">
           <div>
@@ -5386,8 +5395,8 @@ svg.svg-chart {
       <div id="chp-detail-panel"></div>
     </div>
 
-    <!-- SUBTAB: 집단에너지(기타) (한전 2025년 12월 월보 2-2 집단(석탄·유류·기타) 15개소) -->
-    <div id="p25-chpetc" class="p25-sub-panel" style="display:none;">
+    <!-- 하위 SUBTAB: 집단에너지(기타) (한전 2025년 12월 월보 2-2 집단(석탄·유류·기타) 15개소) -->
+    <div id="p25-chpetc" class="p25-chp-panel" style="display:none;">
       <div class="panel-card" style="margin-bottom:14px;">
         <div class="chart-header">
           <div>
@@ -5602,6 +5611,7 @@ svg.svg-chart {
 
       <div id="chpetc-detail-panel"></div>
     </div>
+    </div><!-- /p25-chp -->
   </section>
 
   <!-- VIEW 6: AUCTION (입찰시장) -->
@@ -9436,7 +9446,7 @@ document.querySelectorAll(".auc-sub-btn").forEach(btn => {
   });
 });
 
-// 25년 전력현황 세부 탭 전환 (총괄 현황 · 원전)
+// 25년 전력현황 세부 탭 전환 (총괄 현황 · 원전 · 4.집단에너지)
 document.querySelectorAll(".p25-sub-btn").forEach(btn => {
   btn.addEventListener("click", () => {
     document.querySelectorAll(".p25-sub-btn").forEach(b => {
@@ -9450,6 +9460,21 @@ document.querySelectorAll(".p25-sub-btn").forEach(btn => {
     btn.setAttribute("aria-selected", "true");
     const target = document.getElementById("p25-" + btn.dataset.p25view);
     if (target) target.style.display = "block";
+  });
+});
+
+// 25년 전력현황 › 4.집단에너지 하위 탭 전환 (LNG ↔ 기타)
+document.querySelectorAll(".p25-chp-sub-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    const target = btn.dataset.p25chpview;
+    document.querySelectorAll(".p25-chp-sub-btn").forEach(b => {
+      const active = b.dataset.p25chpview === target;
+      b.classList.toggle("active", active);
+      b.setAttribute("aria-selected", active ? "true" : "false");
+    });
+    document.querySelectorAll(".p25-chp-panel").forEach(panel => {
+      panel.style.display = panel.id === "p25-" + target ? "block" : "none";
+    });
   });
 });
 
