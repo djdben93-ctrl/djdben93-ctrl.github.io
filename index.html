@@ -4643,21 +4643,22 @@ svg.svg-chart {
         <div class="data-table-wrap" style="margin-top:0;">
           <table class="data-table">
             <thead>
-              <tr><th>발전원</th><th class="num">설비용량(MW)</th><th class="num">발전량(GWh)</th><th class="num">설비이용률</th><th class="num">하루 평균 발전시간</th></tr>
+              <tr><th>발전원</th><th class="num">개소</th><th class="num">설비용량(MW)</th><th class="num">발전량(GWh)</th><th class="num">설비이용률</th><th class="num">하루 평균 발전시간</th></tr>
             </thead>
             <tbody>
-              <tr><td><strong>석탄(기력)</strong></td><td class="num">39,509</td><td class="num">165,656</td><td class="num"><strong>47.9%</strong></td><td class="num"><strong>11.5시간</strong></td></tr>
-              <tr><td><strong>신재생</strong></td><td class="num">38,747</td><td class="num">66,020</td><td class="num"><strong>19.5%</strong></td><td class="num"><strong>4.7시간</strong></td></tr>
-              <tr><td><strong>LNG(복합)</strong></td><td class="num">35,656</td><td class="num">118,668</td><td class="num"><strong>38.0%</strong></td><td class="num"><strong>9.1시간</strong></td></tr>
-              <tr><td><strong>원자력</strong></td><td class="num">26,050</td><td class="num">184,693</td><td class="num"><strong>80.9%</strong></td><td class="num"><strong>19.4시간</strong></td></tr>
-              <tr><td><strong>집단</strong></td><td class="num">10,959</td><td class="num">53,601</td><td class="num"><strong>55.8%</strong></td><td class="num"><strong>13.4시간</strong></td></tr>
-              <tr><td><strong>양수</strong></td><td class="num">4,700</td><td class="num">4,424</td><td class="num"><strong>10.7%</strong></td><td class="num"><strong>2.6시간</strong></td></tr>
-              <tr><td><strong>유류</strong></td><td class="num">563</td><td class="num">388</td><td class="num"><strong>7.9%</strong></td><td class="num"><strong>1.9시간</strong></td></tr>
-              <tr><td><strong>기타</strong></td><td class="num">379</td><td class="num">2,199</td><td class="num"><strong>66.2%</strong></td><td class="num"><strong>15.9시간</strong></td></tr>
-              <tr class="total-row"><td>전체 평균</td><td class="num">156,563</td><td class="num">595,649</td><td class="num">43.4%</td><td class="num">10.4시간</td></tr>
+              <tr><td><strong>석탄(기력)</strong></td><td class="num">15</td><td class="num">39,509</td><td class="num">165,656</td><td class="num"><strong>47.9%</strong></td><td class="num"><strong>11.5시간</strong></td></tr>
+              <tr><td><strong>신재생</strong></td><td class="num">-</td><td class="num">38,747</td><td class="num">66,020</td><td class="num"><strong>19.5%</strong></td><td class="num"><strong>4.7시간</strong></td></tr>
+              <tr><td><strong>LNG(복합)</strong></td><td class="num">31</td><td class="num">35,656</td><td class="num">118,668</td><td class="num"><strong>38.0%</strong></td><td class="num"><strong>9.1시간</strong></td></tr>
+              <tr><td><strong>원자력</strong></td><td class="num">5</td><td class="num">26,050</td><td class="num">184,693</td><td class="num"><strong>80.9%</strong></td><td class="num"><strong>19.4시간</strong></td></tr>
+              <tr><td><strong>집단</strong></td><td class="num">47</td><td class="num">10,959</td><td class="num">53,601</td><td class="num"><strong>55.8%</strong></td><td class="num"><strong>13.4시간</strong></td></tr>
+              <tr><td><strong>양수</strong></td><td class="num">7</td><td class="num">4,700</td><td class="num">4,424</td><td class="num"><strong>10.7%</strong></td><td class="num"><strong>2.6시간</strong></td></tr>
+              <tr><td><strong>유류</strong></td><td class="num">2</td><td class="num">563</td><td class="num">388</td><td class="num"><strong>7.9%</strong></td><td class="num"><strong>1.9시간</strong></td></tr>
+              <tr><td><strong>기타</strong></td><td class="num">8</td><td class="num">379</td><td class="num">2,199</td><td class="num"><strong>66.2%</strong></td><td class="num"><strong>15.9시간</strong></td></tr>
+              <tr class="total-row"><td>전체 평균</td><td class="num">115</td><td class="num">156,563</td><td class="num">595,649</td><td class="num">43.4%</td><td class="num">10.4시간</td></tr>
             </tbody>
           </table>
         </div>
+        <div style="font-size:11.5px; color:var(--ink-muted); margin-top:10px; line-height:1.6;">※ 개소 합계 115개소는 신재생 제외(원자력은 단지 기준 5개소 · 가동 26기).</div>
       </div>
 
       <div class="grid-2">
@@ -4798,101 +4799,101 @@ svg.svg-chart {
 
         <div style="display:grid; gap:10px; margin-top:14px;">
           <!-- ① 기력 -->
-          <svg class="svg-chart" viewBox="0 0 600 148" role="img" aria-label="기력 발전 도식: 연료 → 보일러 → 증기터빈 → 발전기 → 전기">
+          <svg class="svg-chart" viewBox="0 0 600 148" role="img" aria-label="기력 발전 도식: 연료 → 보일러 → 증기터빈 (ST) → 발전기 → 전기">
             <rect x="0" y="0" width="600" height="148" rx="10" fill="var(--surface-alt)"/>
             <text x="18" y="27" fill="var(--accent)" font-size="19" font-weight="800">① 기력</text>
             <text x="96" y="27" fill="var(--ink-muted)" font-size="13.5">보일러 증기로 증기터빈 1단만 회전 — 전기만 생산</text>
 
-            <rect x="16" y="52" width="68" height="66" rx="8" fill="var(--surface)" stroke="var(--slate-gray)" stroke-width="2"/>
-            <text x="50" y="91" text-anchor="middle" fill="var(--ink)" font-size="19" font-weight="700">연료</text>
+            <rect x="16" y="52" width="66" height="66" rx="8" fill="var(--surface)" stroke="var(--slate-gray)" stroke-width="2"/>
+            <text x="49" y="91" text-anchor="middle" fill="var(--ink)" font-size="19" font-weight="700">연료</text>
 
-            <line x1="84" y1="85" x2="98" y2="85" stroke="var(--line-strong)" stroke-width="2.2"/>
-            <polygon points="108,85 98,80 98,90" fill="var(--line-strong)"/>
+            <line x1="82" y1="85" x2="96" y2="85" stroke="var(--line-strong)" stroke-width="2.2"/>
+            <polygon points="106,85 96,80 96,90" fill="var(--line-strong)"/>
 
-            <rect x="108" y="52" width="112" height="66" rx="8" fill="var(--surface)" stroke="var(--accent)" stroke-width="2"/>
-            <text x="164" y="82" text-anchor="middle" fill="var(--ink)" font-size="19" font-weight="700">보일러</text>
-            <text x="164" y="103" text-anchor="middle" fill="var(--ink-muted)" font-size="13.5">증기 생성</text>
+            <rect x="106" y="52" width="100" height="66" rx="8" fill="var(--surface)" stroke="var(--accent)" stroke-width="2"/>
+            <text x="156" y="82" text-anchor="middle" fill="var(--ink)" font-size="19" font-weight="700">보일러</text>
+            <text x="156" y="103" text-anchor="middle" fill="var(--ink-muted)" font-size="13.5">증기 생성</text>
 
-            <line x1="220" y1="85" x2="234" y2="85" stroke="var(--line-strong)" stroke-width="2.2"/>
-            <polygon points="244,85 234,80 234,90" fill="var(--line-strong)"/>
+            <line x1="206" y1="85" x2="220" y2="85" stroke="var(--line-strong)" stroke-width="2.2"/>
+            <polygon points="230,85 220,80 220,90" fill="var(--line-strong)"/>
 
-            <rect x="244" y="52" width="112" height="66" rx="8" fill="var(--surface)" stroke="var(--accent)" stroke-width="2"/>
-            <text x="300" y="82" text-anchor="middle" fill="var(--ink)" font-size="19" font-weight="700">증기터빈</text>
-            <text x="300" y="103" text-anchor="middle" fill="var(--ink-muted)" font-size="13.5">1단 팽창</text>
+            <rect x="230" y="52" width="144" height="66" rx="8" fill="var(--surface)" stroke="var(--accent)" stroke-width="2"/>
+            <text x="302" y="82" text-anchor="middle" fill="var(--ink)" font-size="19" font-weight="700">증기터빈 (ST)</text>
+            <text x="302" y="103" text-anchor="middle" fill="var(--ink-muted)" font-size="13.5">1단 팽창</text>
 
-            <line x1="356" y1="85" x2="370" y2="85" stroke="var(--line-strong)" stroke-width="2.2"/>
-            <polygon points="380,85 370,80 370,90" fill="var(--line-strong)"/>
+            <line x1="374" y1="85" x2="388" y2="85" stroke="var(--line-strong)" stroke-width="2.2"/>
+            <polygon points="398,85 388,80 388,90" fill="var(--line-strong)"/>
 
-            <rect x="380" y="52" width="104" height="66" rx="8" fill="var(--surface)" stroke="var(--accent)" stroke-width="2"/>
-            <text x="432" y="82" text-anchor="middle" fill="var(--ink)" font-size="19" font-weight="700">발전기</text>
-            <text x="432" y="103" text-anchor="middle" fill="var(--ink-muted)" font-size="13.5">전기 생산</text>
+            <rect x="398" y="52" width="96" height="66" rx="8" fill="var(--surface)" stroke="var(--accent)" stroke-width="2"/>
+            <text x="446" y="82" text-anchor="middle" fill="var(--ink)" font-size="19" font-weight="700">발전기</text>
+            <text x="446" y="103" text-anchor="middle" fill="var(--ink-muted)" font-size="13.5">전기 생산</text>
 
-            <line x1="484" y1="85" x2="498" y2="85" stroke="var(--line-strong)" stroke-width="2.2"/>
-            <polygon points="508,85 498,80 498,90" fill="var(--line-strong)"/>
+            <line x1="494" y1="85" x2="508" y2="85" stroke="var(--line-strong)" stroke-width="2.2"/>
+            <polygon points="518,85 508,80 508,90" fill="var(--line-strong)"/>
 
-            <rect x="508" y="52" width="76" height="66" rx="8" fill="var(--brass-soft)" stroke="var(--brass)" stroke-width="2.2"/>
-            <text x="546" y="93" text-anchor="middle" fill="var(--ink)" font-size="21" font-weight="800">전기</text>
+            <rect x="518" y="52" width="66" height="66" rx="8" fill="var(--brass-soft)" stroke="var(--brass)" stroke-width="2.2"/>
+            <text x="551" y="93" text-anchor="middle" fill="var(--ink)" font-size="21" font-weight="800">전기</text>
           </svg>
 
           <!-- ② 복합 -->
-          <svg class="svg-chart" viewBox="0 0 600 204" role="img" aria-label="복합 발전 도식: 연료 → 가스터빈 → 발전기 → 전기, 폐열 → 배열회수보일러(HRSG) → 증기터빈 → 발전기 → 전기">
+          <svg class="svg-chart" viewBox="0 0 600 204" role="img" aria-label="복합 발전 도식: 연료 → 가스터빈 (GT) → 발전기 → 전기, 폐열 → 배열회수보일러(HRSG) → 증기터빈 (ST) → 발전기 → 전기">
             <rect x="0" y="0" width="600" height="204" rx="10" fill="var(--surface-alt)"/>
             <text x="18" y="27" fill="var(--accent)" font-size="19" font-weight="800">② 복합</text>
             <text x="96" y="27" fill="var(--ink-muted)" font-size="13.5">가스터빈 1차 발전 후 폐열로 증기터빈 2차 — 전기만 생산</text>
 
             <!-- 1차 -->
-            <rect x="16" y="44" width="68" height="56" rx="8" fill="var(--surface)" stroke="var(--slate-gray)" stroke-width="2"/>
-            <text x="50" y="79" text-anchor="middle" fill="var(--ink)" font-size="19" font-weight="700">연료</text>
+            <rect x="16" y="44" width="66" height="56" rx="8" fill="var(--surface)" stroke="var(--slate-gray)" stroke-width="2"/>
+            <text x="49" y="79" text-anchor="middle" fill="var(--ink)" font-size="19" font-weight="700">연료</text>
 
-            <line x1="84" y1="72" x2="98" y2="72" stroke="var(--line-strong)" stroke-width="2.2"/>
-            <polygon points="108,72 98,67 98,77" fill="var(--line-strong)"/>
+            <line x1="82" y1="72" x2="92" y2="72" stroke="var(--line-strong)" stroke-width="2.2"/>
+            <polygon points="102,72 92,67 92,77" fill="var(--line-strong)"/>
 
-            <rect x="108" y="44" width="114" height="56" rx="8" fill="var(--surface)" stroke="var(--accent)" stroke-width="2"/>
-            <text x="165" y="70" text-anchor="middle" fill="var(--ink)" font-size="19" font-weight="700">가스터빈</text>
-            <text x="165" y="89" text-anchor="middle" fill="var(--ink-muted)" font-size="13.5">1차 발전</text>
+            <rect x="102" y="44" width="146" height="56" rx="8" fill="var(--surface)" stroke="var(--accent)" stroke-width="2"/>
+            <text x="175" y="70" text-anchor="middle" fill="var(--ink)" font-size="19" font-weight="700">가스터빈 (GT)</text>
+            <text x="175" y="89" text-anchor="middle" fill="var(--ink-muted)" font-size="13.5">1차 발전</text>
 
-            <line x1="222" y1="72" x2="236" y2="72" stroke="var(--line-strong)" stroke-width="2.2"/>
-            <polygon points="246,72 236,67 236,77" fill="var(--line-strong)"/>
+            <line x1="248" y1="72" x2="258" y2="72" stroke="var(--line-strong)" stroke-width="2.2"/>
+            <polygon points="268,72 258,67 258,77" fill="var(--line-strong)"/>
 
-            <rect x="246" y="44" width="108" height="56" rx="8" fill="var(--surface)" stroke="var(--accent)" stroke-width="2"/>
-            <text x="300" y="70" text-anchor="middle" fill="var(--ink)" font-size="19" font-weight="700">발전기</text>
-            <text x="300" y="89" text-anchor="middle" fill="var(--ink-muted)" font-size="13.5">전기 생산</text>
+            <rect x="268" y="44" width="86" height="56" rx="8" fill="var(--surface)" stroke="var(--accent)" stroke-width="2"/>
+            <text x="311" y="70" text-anchor="middle" fill="var(--ink)" font-size="19" font-weight="700">발전기</text>
+            <text x="311" y="89" text-anchor="middle" fill="var(--ink-muted)" font-size="13.5">전기 생산</text>
 
-            <line x1="354" y1="72" x2="368" y2="72" stroke="var(--line-strong)" stroke-width="2.2"/>
-            <polygon points="378,72 368,67 368,77" fill="var(--line-strong)"/>
+            <line x1="354" y1="72" x2="364" y2="72" stroke="var(--line-strong)" stroke-width="2.2"/>
+            <polygon points="374,72 364,67 364,77" fill="var(--line-strong)"/>
 
-            <rect x="378" y="44" width="76" height="56" rx="8" fill="var(--brass-soft)" stroke="var(--brass)" stroke-width="2.2"/>
-            <text x="416" y="79" text-anchor="middle" fill="var(--ink)" font-size="21" font-weight="800">전기</text>
+            <rect x="374" y="44" width="76" height="56" rx="8" fill="var(--brass-soft)" stroke="var(--brass)" stroke-width="2.2"/>
+            <text x="412" y="79" text-anchor="middle" fill="var(--ink)" font-size="21" font-weight="800">전기</text>
 
             <!-- 폐열 -->
-            <line x1="165" y1="100" x2="165" y2="126" stroke="var(--amber)" stroke-width="2.4"/>
-            <polygon points="165,136 160,126 170,126" fill="var(--amber)"/>
-            <text x="176" y="122" fill="var(--amber)" font-size="14" font-weight="700">폐열</text>
+            <line x1="175" y1="100" x2="175" y2="126" stroke="var(--amber)" stroke-width="2.4"/>
+            <polygon points="175,136 170,126 180,126" fill="var(--amber)"/>
+            <text x="186" y="122" fill="var(--amber)" font-size="14" font-weight="700">폐열</text>
 
             <!-- 2차 -->
-            <rect x="84" y="136" width="148" height="56" rx="8" fill="var(--surface)" stroke="var(--accent)" stroke-width="2"/>
-            <text x="158" y="162" text-anchor="middle" fill="var(--ink)" font-size="19" font-weight="700">배열회수보일러</text>
-            <text x="158" y="181" text-anchor="middle" fill="var(--ink-muted)" font-size="13.5" font-family="JetBrains Mono, monospace">HRSG</text>
+            <rect x="102" y="136" width="146" height="56" rx="8" fill="var(--surface)" stroke="var(--accent)" stroke-width="2"/>
+            <text x="175" y="162" text-anchor="middle" fill="var(--ink)" font-size="19" font-weight="700">배열회수보일러</text>
+            <text x="175" y="181" text-anchor="middle" fill="var(--ink-muted)" font-size="13.5" font-family="JetBrains Mono, monospace">HRSG</text>
 
-            <line x1="232" y1="164" x2="246" y2="164" stroke="var(--line-strong)" stroke-width="2.2"/>
-            <polygon points="256,164 246,159 246,169" fill="var(--line-strong)"/>
+            <line x1="248" y1="164" x2="258" y2="164" stroke="var(--line-strong)" stroke-width="2.2"/>
+            <polygon points="268,164 258,159 258,169" fill="var(--line-strong)"/>
 
-            <rect x="256" y="136" width="108" height="56" rx="8" fill="var(--surface)" stroke="var(--accent)" stroke-width="2"/>
-            <text x="310" y="162" text-anchor="middle" fill="var(--ink)" font-size="19" font-weight="700">증기터빈</text>
-            <text x="310" y="181" text-anchor="middle" fill="var(--ink-muted)" font-size="13.5">2차 발전</text>
+            <rect x="268" y="136" width="136" height="56" rx="8" fill="var(--surface)" stroke="var(--accent)" stroke-width="2"/>
+            <text x="336" y="162" text-anchor="middle" fill="var(--ink)" font-size="19" font-weight="700">증기터빈 (ST)</text>
+            <text x="336" y="181" text-anchor="middle" fill="var(--ink-muted)" font-size="13.5">2차 발전</text>
 
-            <line x1="364" y1="164" x2="378" y2="164" stroke="var(--line-strong)" stroke-width="2.2"/>
-            <polygon points="388,164 378,159 378,169" fill="var(--line-strong)"/>
+            <line x1="404" y1="164" x2="414" y2="164" stroke="var(--line-strong)" stroke-width="2.2"/>
+            <polygon points="424,164 414,159 414,169" fill="var(--line-strong)"/>
 
-            <rect x="388" y="136" width="104" height="56" rx="8" fill="var(--surface)" stroke="var(--accent)" stroke-width="2"/>
-            <text x="440" y="162" text-anchor="middle" fill="var(--ink)" font-size="19" font-weight="700">발전기</text>
-            <text x="440" y="181" text-anchor="middle" fill="var(--ink-muted)" font-size="13.5">전기 생산</text>
+            <rect x="424" y="136" width="76" height="56" rx="8" fill="var(--surface)" stroke="var(--accent)" stroke-width="2"/>
+            <text x="462" y="162" text-anchor="middle" fill="var(--ink)" font-size="19" font-weight="700">발전기</text>
+            <text x="462" y="181" text-anchor="middle" fill="var(--ink-muted)" font-size="13.5">전기 생산</text>
 
-            <line x1="492" y1="164" x2="506" y2="164" stroke="var(--line-strong)" stroke-width="2.2"/>
-            <polygon points="516,164 506,159 506,169" fill="var(--line-strong)"/>
+            <line x1="500" y1="164" x2="510" y2="164" stroke="var(--line-strong)" stroke-width="2.2"/>
+            <polygon points="520,164 510,159 510,169" fill="var(--line-strong)"/>
 
-            <rect x="516" y="136" width="68" height="56" rx="8" fill="var(--brass-soft)" stroke="var(--brass)" stroke-width="2.2"/>
-            <text x="550" y="171" text-anchor="middle" fill="var(--ink)" font-size="21" font-weight="800">전기</text>
+            <rect x="520" y="136" width="64" height="56" rx="8" fill="var(--brass-soft)" stroke="var(--brass)" stroke-width="2.2"/>
+            <text x="552" y="171" text-anchor="middle" fill="var(--ink)" font-size="21" font-weight="800">전기</text>
           </svg>
 
           <!-- ③ 집단 (열병합 · CHP) -->
