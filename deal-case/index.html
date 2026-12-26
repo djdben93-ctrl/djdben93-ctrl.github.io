@@ -1262,7 +1262,7 @@ svg.svg-chart {
       <button class="tab-btn deals-sub-btn" role="tab" aria-selected="false" data-dealview="boryeong">보령LNG터미널</button>
       <button class="tab-btn deals-sub-btn" role="tab" aria-selected="false" data-dealview="ulsangps">울산GPS</button>
       <button class="tab-btn deals-sub-btn" role="tab" aria-selected="false" data-dealview="rcps">RCPS</button>
-      <button class="tab-btn deals-sub-btn" role="tab" aria-selected="false" data-dealview="holdco">재생에너지 통합법인 (HoldCo)</button>
+      <button class="tab-btn deals-sub-btn" role="tab" aria-selected="false" data-dealview="holdco">이클립스</button>
     </div>
 
     <div id="deal-sk" class="deal-sub-panel">
@@ -2382,12 +2382,22 @@ svg.svg-chart {
   </div><!-- /deal-rcps -->
 
     <div id="deal-holdco" class="deal-sub-panel" style="display:none;">
+      <div class="sub-tabs rcps-sub-tabs" role="tablist" aria-label="재생에너지 통합법인 (HoldCo) 세부 탭" style="flex-wrap:wrap; gap:6px;">
+        <button class="tab-btn holdco-sub-btn active" role="tab" aria-selected="true" data-holdcoview="sketernix">1. 계약 · SK이터닉스</button>
+        <button class="tab-btn holdco-sub-btn" role="tab" aria-selected="false" data-holdcoview="transfer">2. E&amp;S · 에코플랜트 이관</button>
+        <button class="tab-btn holdco-sub-btn" role="tab" aria-selected="false" data-holdcoview="platform">3. 통합법인 (HoldCo)</button>
+      </div>
+      <div class="section-head">
+        <h2 class="section-title">재생에너지 통합법인 (가칭 HoldCo)</h2>
+        <span class="section-num">약 2조 원 · KKR 51% : SK㈜ 49%</span>
+      </div>
+      <div id="holdco-sketernix" class="holdco-sub-panel">
       <div class="panel-card">
         <div class="chart-header" style="margin-bottom:12px;">
           <div>
-            <h3 class="chart-title" style="font-size:18px;">재생에너지 통합법인 (가칭 HoldCo)</h3>
+            <h3 class="chart-title" style="font-size:18px;">계약 · SK이터닉스 — 이클립스㈜ 지분 43.10% 인수</h3>
           </div>
-          <span class="career-sector-badge">약 2조 원 · KKR 51% : SK㈜ 49%</span>
+          <span class="career-sector-badge">2026.02~08 · 약 3,516억 원 + 조건부 최대 221억 원</span>
         </div>
 
         <p style="font-size:12.5px; color:var(--ink); line-height:1.6; margin:0 0 12px;">
@@ -2395,63 +2405,432 @@ svg.svg-chart {
           2026.12.26 기준으로는 SK이터닉스 지분 거래만 종결(2026.08.11)됐고, SK이노베이션 E&amp;S 영업양도 종결·공정위 기업결합 심사 결과·통합법인 공식 출범은 공시·보도로 확인되지 않았습니다.
         </p>
 
-        <div style="font-size:12px; font-weight:700; color:var(--ink); margin:18px 0 8px;">거래 구조</div>
-        <svg class="svg-chart" viewBox="0 0 600 250" role="img" aria-label="SK 계열사 재생에너지 자산이 KKR의 이클립스를 거쳐 KKR 51% SK㈜ 49% 통합법인 HoldCo로 모이는 거래 구조">
-          <rect x="0" y="0" width="600" height="250" rx="8" fill="var(--surface-alt)"/>
+        <div style="font-size:12px; font-weight:700; color:var(--ink); margin:0 0 8px;">1. 타임라인</div>
+        <div style="padding:6px 4px; margin-bottom:16px;">
+          <div style="position:relative; padding-left:22px; padding-bottom:12px; border-left:2px solid var(--line-strong); margin-left:6px;">
+            <span style="position:absolute; left:-6px; top:3px; width:10px; height:10px; border-radius:50%; background:var(--slate-gray); border:2px solid var(--surface);"></span>
+            <div style="font-size:11.5px; font-weight:700; color:var(--teal); font-family:'JetBrains Mono', monospace;">2026.02.12</div>
+            <div style="font-size:13.5px; font-weight:700; color:var(--ink);">우선협상대상자로 KKR 선정</div>
+            <div style="font-size:12.5px; color:var(--ink-muted); line-height:1.55;">SK디스커버리가 SK이터닉스 경영권 지분 30.98% 매각 우협으로 KKR을 선정해 공시. 패키지 대상은 SK디스커버리 보유 SK이터닉스 지분, SK이노베이션 E&amp;S 신재생 사업, SK에코플랜트 신재생 사업. 패키지 규모 1조 8,000억 원 안팎, 주관은 딜로이트안진.</div>
+          </div>
+          <div style="position:relative; padding-left:22px; padding-bottom:12px; border-left:2px solid var(--line-strong); margin-left:6px;">
+            <span style="position:absolute; left:-6px; top:3px; width:10px; height:10px; border-radius:50%; background:var(--slate-gray); border:2px solid var(--surface);"></span>
+            <div style="font-size:11.5px; font-weight:700; color:var(--teal); font-family:'JetBrains Mono', monospace;">2026.02.27 · 03.10</div>
+            <div style="font-size:13.5px; font-weight:700; color:var(--ink);">KKR 측 인수 법인 — Eclipse Holdco L.P. · 이클립스㈜</div>
+            <div style="font-size:12.5px; color:var(--ink-muted); line-height:1.55;">캐나다 LP Eclipse Holdco L.P.(공시 기준일 2026.02.27 · 업무집행사원 Eclipse Holdco GP LLC, 미국 델라웨어 · 최대출자자 Eclipse Aggregator L.P. 100%) 아래 국내 이클립스 주식회사(Eclipse Co. Ltd.)를 2026.03.10 설립. Eclipse Holdco L.P. 100% 자회사.</div>
+          </div>
+          <div style="position:relative; padding-left:22px; padding-bottom:12px; border-left:2px solid var(--line-strong); margin-left:6px;">
+            <span style="position:absolute; left:-6px; top:3px; width:10px; height:10px; border-radius:50%; background:var(--teal); border:2px solid var(--surface);"></span>
+            <div style="font-size:11.5px; font-weight:700; color:var(--teal); font-family:'JetBrains Mono', monospace;">2026.03.06</div>
+            <div style="font-size:13.5px; font-weight:700; color:var(--ink);">SK이터닉스 지분 주식매매계약 (43.09%)</div>
+            <div style="font-size:12.5px; color:var(--ink-muted); line-height:1.55;">SK디스커버리 30.98%(2,478억 원) + 한앤컴퍼니 12.52%(1,001억 원) → KKR SPC Eclipse Holdco L.P. 합산 3,479억 원. 종결 예정일 2026.06.30.</div>
+          </div>
+          <div style="position:relative; padding-left:22px; padding-bottom:12px; border-left:2px solid var(--line-strong); margin-left:6px;">
+            <span style="position:absolute; left:-6px; top:3px; width:10px; height:10px; border-radius:50%; background:var(--slate-gray); border:2px solid var(--surface);"></span>
+            <div style="font-size:11.5px; font-weight:700; color:var(--teal); font-family:'JetBrains Mono', monospace;">2026.03.31</div>
+            <div style="font-size:13.5px; font-weight:700; color:var(--ink);">매수인 지위 이전 — Eclipse Holdco L.P. → 이클립스㈜</div>
+            <div style="font-size:12.5px; color:var(--ink-muted); line-height:1.55;">Eclipse Holdco L.P.가 주식매매계약상 매수인 지위와 권리·의무 일체를 이클립스㈜에 이전하는 계약이전합의서 체결. 이클립스㈜가 대표보고자로 주식등 대량보유상황보고서 제출(2026.04.07 · 14,681,280주 43.10%).</div>
+          </div>
+          <div style="position:relative; padding-left:22px; padding-bottom:12px; border-left:2px solid var(--line-strong); margin-left:6px;">
+            <span style="position:absolute; left:-6px; top:3px; width:10px; height:10px; border-radius:50%; background:var(--teal); border:2px solid var(--surface);"></span>
+            <div style="font-size:11.5px; font-weight:700; color:var(--teal); font-family:'JetBrains Mono', monospace;">2026.07.01</div>
+            <div style="font-size:13.5px; font-weight:700; color:var(--ink);">SK㈜–KKR 통합법인 지분투자 계약</div>
+            <div style="font-size:12.5px; color:var(--ink-muted); line-height:1.55;">지분 KKR 51% · SK㈜ 49%. 초기 경영권 KKR, SK㈜는 지분투자자로 참여하고 추후 협상을 통한 경영권 확보 가능성은 열어둠. 수소 제외한 태양광·해상·육상풍력·연료전지·ESS 포괄. 운영 1.7GW → 2031년 10GW. 규모 약 2조 원(13억 달러), 2026년 말 출범 목표.</div>
+          </div>
+          <div style="position:relative; padding-left:22px; padding-bottom:12px; border-left:2px solid var(--line-strong); margin-left:6px;">
+            <span style="position:absolute; left:-6px; top:3px; width:10px; height:10px; border-radius:50%; background:var(--slate-gray); border:2px solid var(--surface);"></span>
+            <div style="font-size:11.5px; font-weight:700; color:var(--teal); font-family:'JetBrains Mono', monospace;">2026.07</div>
+            <div style="font-size:13.5px; font-weight:700; color:var(--ink);">기후에너지부 전기위원회, 조건부 승인</div>
+            <div style="font-size:12.5px; color:var(--ink-muted); line-height:1.55;">SK디스커버리·한앤컴퍼니 보유 SK이터닉스 지분 43.09%의 이클립스 홀드코 처분 안건. 1차 보완 요구 후 재심의 끝에 승인하며 공정위 기업결합 신고 수리 단서 부착.</div>
+          </div>
+          <div style="position:relative; padding-left:22px; padding-bottom:12px; border-left:2px solid var(--line-strong); margin-left:6px;">
+            <span style="position:absolute; left:-6px; top:3px; width:10px; height:10px; border-radius:50%; background:var(--teal); border:2px solid var(--surface);"></span>
+            <div style="font-size:11.5px; font-weight:700; color:var(--teal); font-family:'JetBrains Mono', monospace;">2026.07.28</div>
+            <div style="font-size:13.5px; font-weight:700; color:var(--ink);">SK이터닉스 임시주총 — 기타비상무이사 2명 선임</div>
+            <div style="font-size:12.5px; color:var(--ink-muted); line-height:1.55;">마사히코 가토 · 아비셰크 샤르마 선임, 거래종결일(8.11) 효력 발생. 기존 남기중 · 김재민 사임.</div>
+          </div>
+          <div style="position:relative; padding-left:22px; padding-bottom:12px; border-left:2px solid var(--line-strong); margin-left:6px;">
+            <span style="position:absolute; left:-6px; top:3px; width:10px; height:10px; border-radius:50%; background:var(--accent); border:2px solid var(--surface);"></span>
+            <div style="font-size:11.5px; font-weight:700; color:var(--teal); font-family:'JetBrains Mono', monospace;">2026.08.11</div>
+            <div style="font-size:13.5px; font-weight:700; color:var(--ink);">SK이터닉스 최대주주 변경 — 이클립스㈜ 43.10%</div>
+            <div style="font-size:12.5px; color:var(--ink-muted); line-height:1.55;">이클립스㈜가 SK디스커버리 10,455,825주와 한앤코WP 4,225,455주 취득 완료. 최대주주 측 지분 43.15%(김해중 대표 0.05% 포함). SK디스커버리 기본 매매대금 2,514.9억 원(주당 24,052원)으로 종결 조정, 경영성과 연동 조건부 대가 최대 221억 원. 김해중 대표 재신임.</div>
+          </div>
+          <div style="position:relative; padding-left:22px; padding-bottom:0px; border-left:2px solid var(--line-strong); margin-left:6px;">
+            <span style="position:absolute; left:-6px; top:3px; width:10px; height:10px; border-radius:50%; background:var(--slate-gray); border:2px solid var(--surface);"></span>
+            <div style="font-size:11.5px; font-weight:700; color:var(--teal); font-family:'JetBrains Mono', monospace;">2026.08.12</div>
+            <div style="font-size:13.5px; font-weight:700; color:var(--ink);">나이스신평, SK이터닉스 단기등급 A3 → A3-</div>
+            <div style="font-size:12.5px; color:var(--ink-muted); line-height:1.55;">SK디스커버리 계열 지원 가능성 반영 1노치 상향이 제거.</div>
+          </div>
+        </div>
 
-          <text x="12" y="28" fill="var(--ink-muted)" font-size="10" font-weight="700">매도자 (SK 계열)</text>
-          <text x="234" y="28" fill="var(--ink-muted)" font-size="10" font-weight="700">KKR 인수 · 합작 플랫폼</text>
-          <text x="420" y="28" fill="var(--ink-muted)" font-size="10" font-weight="700">통합법인 주주</text>
+        <div style="font-size:12px; font-weight:700; color:var(--ink); margin:0 0 8px;">2. 거래구조</div>
+        <svg class="svg-chart" viewBox="0 0 760 258" role="img" aria-label="SK이터닉스 지분 인수 거래구조 — SK디스커버리 30.98%·한앤코WP 12.52%가 이클립스㈜에 양도, Eclipse Holdco L.P.가 이클립스㈜ 100% 보유, 이클립스㈜가 SK이터닉스 43.10% 취득">
+          <rect x="0" y="0" width="760" height="258" rx="8" fill="var(--surface-alt)"/>
+          <text x="14" y="22" fill="var(--ink-muted)" font-size="10" font-weight="700">매도인 (매각 전 보유)</text>
+          <text x="292" y="22" fill="var(--ink-muted)" font-size="10" font-weight="700">KKR 인수 법인</text>
+          <text x="548" y="22" fill="var(--ink-muted)" font-size="10" font-weight="700">대상 회사</text>
 
-          <rect x="12" y="44" width="156" height="48" rx="4" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.3"/>
-          <text x="90" y="65" text-anchor="middle" fill="var(--ink)" font-size="10" font-weight="700">SK디스커버리 · 한앤컴퍼니</text>
-          <text x="90" y="81" text-anchor="middle" fill="var(--ink-muted)" font-size="9">SK이터닉스 43.10%</text>
+          <rect x="292" y="34" width="186" height="46" rx="4" fill="var(--surface)" stroke="var(--brass)" stroke-width="1.4"/>
+          <text x="385" y="49" text-anchor="middle" fill="var(--ink)" font-size="10" font-weight="700">Eclipse Holdco L.P.</text>
+          <text x="385" y="61" text-anchor="middle" fill="var(--ink-muted)" font-size="8">캐나다 LP · GP Eclipse Holdco GP LLC</text>
+          <text x="385" y="72" text-anchor="middle" fill="var(--ink-muted)" font-size="7.8">최대출자자 Eclipse Aggregator L.P. 100%</text>
+          <line x1="385" y1="80" x2="385" y2="104" stroke="var(--line-strong)" stroke-width="1.5"/>
+          <polygon points="385,112 380,103 390,103" fill="var(--line-strong)"/>
+          <text x="393" y="98" fill="var(--brass)" font-size="8.5" font-weight="700">100%</text>
 
-          <rect x="12" y="98" width="156" height="48" rx="4" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.3"/>
-          <text x="90" y="119" text-anchor="middle" fill="var(--ink)" font-size="10" font-weight="700">SK이노베이션 E&amp;S</text>
-          <text x="90" y="135" text-anchor="middle" fill="var(--ink-muted)" font-size="9">태양광 · 풍력 (5.5GW)</text>
+          <rect x="292" y="112" width="186" height="68" rx="6" fill="var(--surface)" stroke="var(--accent)" stroke-width="1.8"/>
+          <text x="385" y="130" text-anchor="middle" fill="var(--ink)" font-size="10.5" font-weight="700">이클립스㈜ (Eclipse Co. Ltd.)</text>
+          <text x="385" y="145" text-anchor="middle" fill="var(--ink-muted)" font-size="8.3">KKR 인수 SPC · 2026.03.10 설립</text>
+          <text x="385" y="158" text-anchor="middle" fill="var(--ink-muted)" font-size="8.3">Eclipse Holdco L.P. 100% 자회사</text>
+          <text x="385" y="171" text-anchor="middle" fill="var(--ink-muted)" font-size="8.3">매수인 지위 승계 2026.03.31</text>
 
-          <rect x="12" y="152" width="156" height="48" rx="4" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.3"/>
-          <text x="90" y="173" text-anchor="middle" fill="var(--ink)" font-size="10" font-weight="700">SK에코플랜트</text>
-          <text x="90" y="189" text-anchor="middle" fill="var(--ink-muted)" font-size="9">신재생 사업부 · 연료전지 지분</text>
+          <rect x="548" y="112" width="198" height="68" rx="6" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.6"/>
+          <text x="647" y="130" text-anchor="middle" fill="var(--ink)" font-size="10.5" font-weight="700">SK이터닉스 (KOSPI 475150)</text>
+          <text x="647" y="145" text-anchor="middle" fill="var(--ink-muted)" font-size="8.3">태양광·풍력·연료전지·ESS</text>
+          <text x="647" y="159" text-anchor="middle" fill="var(--accent)" font-size="10.5" font-weight="700">이클립스㈜ 43.10%</text>
+          <text x="647" y="173" text-anchor="middle" fill="var(--ink-muted)" font-size="8.3">최대주주 측 합산 43.15%</text>
 
-          <path d="M168 68 H204 V176 H168 M168 122 H204" fill="none" stroke="var(--line-strong)" stroke-width="1.5"/>
-          <line x1="204" y1="122" x2="228" y2="122" stroke="var(--line-strong)" stroke-width="1.5"/>
-          <polygon points="233,122 223,117 223,127" fill="var(--line-strong)"/>
-          <text x="200" y="92" text-anchor="end" fill="var(--ink-muted)" font-size="8.5" font-weight="700">양도</text>
+          <line x1="478" y1="146" x2="540" y2="146" stroke="var(--accent)" stroke-width="1.8"/>
+          <polygon points="548,146 539,141 539,151" fill="var(--accent)"/>
+          <text x="513" y="137" text-anchor="middle" fill="var(--accent)" font-size="9" font-weight="700">43.10%</text>
+          <text x="513" y="160" text-anchor="middle" fill="var(--ink-muted)" font-size="8">14,681,280주</text>
 
-          <rect x="234" y="44" width="132" height="172" rx="6" fill="var(--surface)" stroke="var(--accent)" stroke-width="1.8"/>
-          <text x="300" y="64" text-anchor="middle" fill="var(--ink)" font-size="10.5" font-weight="700">재생에너지 통합법인</text>
-          <text x="300" y="79" text-anchor="middle" fill="var(--ink)" font-size="11" font-weight="700">HoldCo (가칭)</text>
-          <line x1="244" y1="88" x2="356" y2="88" stroke="var(--line)" stroke-width="1"/>
-          <text x="300" y="104" text-anchor="middle" fill="var(--accent)" font-size="11" font-weight="700">이클립스㈜</text>
-          <text x="300" y="118" text-anchor="middle" fill="var(--ink-muted)" font-size="8.5">Eclipse Holdco L.P.</text>
-          <text x="300" y="130" text-anchor="middle" fill="var(--ink-muted)" font-size="8.5">KKR 설립 인수 SPC</text>
-          <line x1="244" y1="138" x2="356" y2="138" stroke="var(--line)" stroke-width="1"/>
-          <text x="300" y="155" text-anchor="middle" fill="var(--ink)" font-size="10.5" font-weight="700">운영 1.7GW</text>
-          <text x="300" y="169" text-anchor="middle" fill="var(--teal)" font-size="10.5" font-weight="700">→ 2031년 10GW</text>
-          <text x="300" y="186" text-anchor="middle" fill="var(--ink-muted)" font-size="8.5">출범 목표 2026년 말</text>
-          <text x="300" y="201" text-anchor="middle" fill="var(--ink-muted)" font-size="8.5">수소 제외</text>
+          <rect x="14" y="60" width="196" height="68" rx="4" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.3"/>
+          <text x="22" y="78" fill="var(--ink)" font-size="10.5" font-weight="700">SK디스커버리</text>
+          <text x="22" y="92" fill="var(--ink-muted)" font-size="8.6">SK이터닉스 30.98%</text>
+          <text x="22" y="105" fill="var(--ink-muted)" font-size="8.3">10,455,825주 · 주당 24,052원</text>
+          <text x="22" y="119" fill="var(--brass)" font-size="8.2">기본 2,514.9억 원 + 조건부 최대 221억</text>
 
-          <rect x="420" y="44" width="168" height="70" rx="4" fill="var(--surface)" stroke="var(--brass)" stroke-width="1.4"/>
-          <text x="504" y="68" text-anchor="middle" fill="var(--brass)" font-size="13" font-weight="700">KKR 51%</text>
-          <text x="504" y="86" text-anchor="middle" fill="var(--ink-muted)" font-size="9">초기 경영권 · 이사회 주도</text>
-          <text x="504" y="100" text-anchor="middle" fill="var(--ink-muted)" font-size="9">이클립스 통해 지분 취득</text>
+          <rect x="14" y="138" width="196" height="46" rx="4" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.3"/>
+          <text x="22" y="156" fill="var(--ink)" font-size="10.5" font-weight="700">한앤코WP (한앤컴퍼니)</text>
+          <text x="22" y="171" fill="var(--ink-muted)" font-size="8.6">SK이터닉스 12.52% · 1,001억 원</text>
 
-          <rect x="420" y="146" width="168" height="70" rx="4" fill="var(--surface)" stroke="var(--teal)" stroke-width="1.4"/>
-          <text x="504" y="170" text-anchor="middle" fill="var(--teal)" font-size="13" font-weight="700">SK㈜ 49%</text>
-          <text x="504" y="188" text-anchor="middle" fill="var(--ink-muted)" font-size="9">지분투자 참여</text>
-          <text x="504" y="202" text-anchor="middle" fill="var(--ink-muted)" font-size="9">추후 협상으로 경영권 확보 여지</text>
+          <path d="M210 94 H252 M210 161 H252 M252 94 V161 M252 146 H284" fill="none" stroke="var(--line-strong)" stroke-width="1.5"/>
+          <polygon points="292,146 282,141 282,151" fill="var(--line-strong)"/>
+          <text x="252" y="88" text-anchor="middle" fill="var(--ink-muted)" font-size="8.6" font-weight="700">지분 양도</text>
 
-          <path d="M420 79 H390 V96 H370" fill="none" stroke="var(--brass)" stroke-width="1.5"/>
-          <polygon points="366,96 376,91 376,101" fill="var(--brass)"/>
-          <text x="395" y="72" text-anchor="middle" fill="var(--brass)" font-size="9" font-weight="700">51%</text>
+          <text x="14" y="202" fill="var(--ink-muted)" font-size="8.5">SK디스커버리 지분 취득자금 전액 자기자금(공시) · 한앤코WP 동반매도청구권 행사 · 2026.08.11 거래 종결</text>
+          <text x="14" y="216" fill="var(--ink-muted)" font-size="8.5">최대주주 변경 전 SK디스커버리 외 1인 30.74% → 변경 후 이클립스㈜ 외 1인 43.15% (대표 김해중 0.05% 포함)</text>
+          <text x="14" y="230" fill="var(--ink-muted)" font-size="8.5">종결일(2026.08.11) 효력 — 기타비상무이사 2명 신임(마사히코 가토·아비셰크 샤르마), 기존 남기중·김재민 사임 · 김해중 대표 재신임</text>
+          <text x="14" y="244" fill="var(--ink-muted)" font-size="8.5">결손금 없는 KOSPI 상장사 지분 취득 — 경영참여 목적 · 인수자금 자기자금</text>
+        </svg>
 
-          <path d="M420 181 H390 V148 H370" fill="none" stroke="var(--teal)" stroke-width="1.5"/>
-          <polygon points="366,148 376,143 376,153" fill="var(--teal)"/>
-          <text x="412" y="174" text-anchor="end" fill="var(--teal)" font-size="9" font-weight="700">49%</text>
+        <div style="font-size:12px; font-weight:700; color:var(--ink); margin:16px 0 8px;">3. 핵심 거래 조건</div>
+        <div class="data-table-wrap" style="margin-bottom:16px;">
+          <table class="data-table">
+            <thead>
+              <tr><th>구분</th><th>내용</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>대상 회사</strong></td><td>SK이터닉스 (KOSPI 475150) — 태양광·풍력·연료전지·ESS 개발·운영</td></tr>
+              <tr><td><strong>매도인</strong></td><td>SK디스커버리 30.98% (10,455,825주) · 한앤코WP(한앤컴퍼니) 12.52% (4,225,455주)</td></tr>
+              <tr><td><strong>매수인</strong></td><td><strong>이클립스㈜</strong> (Eclipse Co. Ltd., 2026.03.10 설립) — Eclipse Holdco L.P.(KKR 운용 펀드 · 캐나다 LP) 100% 자회사. 2026.03.31 Eclipse Holdco L.P.의 주식매매계약상 매수인 지위를 이전받음</td></tr>
+              <tr><td><strong>주식수 · 지분율</strong></td><td>합산 14,681,280주 (계약 43.09% → 종결 43.10%). 대표이사 김해중 0.05%(17,518주) 포함 최대주주 측 43.15%</td></tr>
+              <tr><td><strong>매각대가</strong></td><td>SK디스커버리 기본 2,514.9억 원 (주당 24,052원 · 계약 2,478억 원 → 종결 조정) + 경영성과 연동 조건부 최대 221억 원 · 한앤코WP 1,001억 원 → <strong>합산 약 3,516억 원</strong></td></tr>
+              <tr><td><strong>자금조달</strong></td><td>SK디스커버리 지분 취득자금 전액 <strong>자기자금</strong>(공시)</td></tr>
+              <tr><td><strong>승인 · 규제</strong></td><td>기후에너지부 전기위원회 조건부 승인(2026.07 · 1차 보완 요구 후 재심의) — 공정위 기업결합 신고 수리 단서 부착</td></tr>
+              <tr><td><strong>거버넌스</strong></td><td>2026.07.28 임시주총에서 기타비상무이사 2명 선임(마사히코 가토 · 아비셰크 샤르마, 거래종결일 효력) · 기존 남기중 · 김재민 사임 · 김해중 대표 재신임</td></tr>
+              <tr><td><strong>종결일</strong></td><td>2026.08.11 최대주주 변경 (이클립스㈜ 외 1인 43.15%)</td></tr>
+              <tr><td><strong>신용도</strong></td><td>나이스신평 SK이터닉스 단기등급 A3 → A3- (2026.08.12) — SK디스커버리 계열 지원 가능성 1노치 상향 제거</td></tr>
+            </tbody>
+          </table>
+        </div>
 
-          <text x="300" y="236" text-anchor="middle" fill="var(--ink-muted)" font-size="8.5">SK이노 E&amp;S·SK에코플랜트 이관 종결 및 통합법인 공식 출범 공시·보도 미확인 (2026.12.26)</text>
+        <div style="font-size:12px; font-weight:700; color:var(--ink); margin:0 0 8px;">4. 편입 자산 현황 (SK이터닉스)</div>
+        <div class="data-table-wrap" style="margin-bottom:16px;">
+          <table class="data-table">
+            <thead>
+              <tr><th>축</th><th>매각 주체</th><th>주요 자산</th><th>규모 · 현황 (2026년 3분기 기준)</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>SK이터닉스</strong></td><td>SK디스커버리 · 한앤컴퍼니<br>(지분 43.10%)</td><td>태양광 36곳 · 풍력 6곳 · 연료전지 5곳 · ESS 28곳</td><td>3Q26 누적 매출 4,964억 원 · 영업이익 59억 원 · 순손실 203억 원. 태양광 매입 420MW(9월말), 풍력 군위풍백 75MW·의성 황학산 99MW 가동, 해상풍력 신안우이 390MW·굴업도 750MW, 연료전지 200MW, ESS 국내 약 200MW·미국 텍사스 100MW. 파이프라인 3.0GW · 수주잔고 약 4,500억 원</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div style="margin-top:12px; padding-top:10px; border-top:1px solid var(--line); font-size:11px; color:var(--ink-muted); line-height:1.8;">
+          출처:
+          <a href="https://www.sedaily.com/article/20077345" target="_blank" rel="noopener" style="color:var(--teal);">서울경제 2026.08.09</a> ·
+          <a href="https://www.yna.co.kr/view/AKR20260306032900003" target="_blank" rel="noopener" style="color:var(--teal);">연합뉴스 2026.03.06</a> ·
+          <a href="https://www.digitaltoday.co.kr/news/articleView.html?idxno=692180" target="_blank" rel="noopener" style="color:var(--teal);">디지털투데이 2026.08.11</a> ·
+          <a href="https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260811800670" target="_blank" rel="noopener" style="color:var(--teal);">SK디스커버리 처분 공시 2026.08.11</a> ·
+          <a href="https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260811800737" target="_blank" rel="noopener" style="color:var(--teal);">SK이터닉스 최대주주변경 2026.08.11</a> ·
+          <a href="https://kind.krx.co.kr/external/2026/04/07/000474/20260407001268/00636.htm" target="_blank" rel="noopener" style="color:var(--teal);">이클립스㈜ 대량보유상황보고서 2026.04.07</a> ·
+          <a href="https://exa.ai/library/legal/entity/6snwvnhrxql" target="_blank" rel="noopener" style="color:var(--teal);">이클립스㈜ 법인 등록 정보 (FINS·Open DART)</a> ·
+          <a href="https://www.fnnews.com/news/202608121531328434" target="_blank" rel="noopener" style="color:var(--teal);">파이낸셜뉴스 2026.08.12</a> ·
+          <a href="https://www.hankyung.com/article/202608187193G" target="_blank" rel="noopener" style="color:var(--teal);">한국경제 2026.09.03</a> ·
+          <a href="https://samara.kr/disclosure/20261113001043" target="_blank" rel="noopener" style="color:var(--teal);">SK이터닉스 분기보고서 2026.09</a> ·
+          <a href="https://www.dealbook.co.kr/tag/skiteonigseu/" target="_blank" rel="noopener" style="color:var(--teal);">딜북뉴스 SK이터닉스</a> ·
+          <a href="https://fractalpartners.co.kr/ko/blog/news/sk-renewables-kkr" target="_blank" rel="noopener" style="color:var(--teal);">프렉탈파트너스 타임라인</a>
+        </div>
+      </div>
+      </div>
+
+      <div id="holdco-transfer" class="holdco-sub-panel" style="display:none;">
+      <div class="panel-card">
+        <div class="chart-header" style="margin-bottom:12px;">
+          <div>
+            <h3 class="chart-title" style="font-size:18px;">E&amp;S · 에코플랜트 이관 — 잔여 재생에너지 자산</h3>
+          </div>
+          <span class="career-sector-badge">미종결 · 진행 중 · SK이노 E&amp;S · 엔솔브 · SK에코플랜트</span>
+        </div>
+
+        <div style="font-size:12px; font-weight:700; color:var(--ink); margin:0 0 8px;">1. 타임라인</div>
+        <div style="padding:6px 4px; margin-bottom:16px;">
+          <div style="position:relative; padding-left:22px; padding-bottom:12px; border-left:2px solid var(--line-strong); margin-left:6px;">
+            <span style="position:absolute; left:-6px; top:3px; width:10px; height:10px; border-radius:50%; background:var(--brass); border:2px solid var(--surface);"></span>
+            <div style="font-size:11.5px; font-weight:700; color:var(--teal); font-family:'JetBrains Mono', monospace;">2026.06.08</div>
+            <div style="font-size:13.5px; font-weight:700; color:var(--ink);">SK이노베이션 이사회 — 재생에너지사업 영업양수도계약 체결 결의</div>
+          </div>
+          <div style="position:relative; padding-left:22px; padding-bottom:12px; border-left:2px solid var(--line-strong); margin-left:6px;">
+            <span style="position:absolute; left:-6px; top:3px; width:10px; height:10px; border-radius:50%; background:var(--brass); border:2px solid var(--surface);"></span>
+            <div style="font-size:11.5px; font-weight:700; color:var(--teal); font-family:'JetBrains Mono', monospace;">2026.06.09~10</div>
+            <div style="font-size:13.5px; font-weight:700; color:var(--ink);">SK·KKR 신재생 패키지 사업양수도 계약 보도</div>
+            <div style="font-size:12.5px; color:var(--ink-muted); line-height:1.55;">전체 1조 8,000억 원 안팎. SK이노베이션 E&amp;S 재생에너지 사업은 태양광·풍력 파이프라인 5.5GW, 금액은 1조 원 안팎으로 보도.</div>
+          </div>
+          <div style="position:relative; padding-left:22px; padding-bottom:12px; border-left:2px solid var(--line-strong); margin-left:6px;">
+            <span style="position:absolute; left:-6px; top:3px; width:10px; height:10px; border-radius:50%; background:var(--brass); border:2px solid var(--surface);"></span>
+            <div style="font-size:11.5px; font-weight:700; color:var(--teal); font-family:'JetBrains Mono', monospace;">2026.06.10</div>
+            <div style="font-size:13.5px; font-weight:700; color:var(--ink);">엔솔브, PV·ESS 운영사업 726.3억 원에 이클립스㈜ 양도 결정</div>
+            <div style="font-size:12.5px; color:var(--ink-muted); line-height:1.55;">영업양도 목적은 사업구조 개편 · 양도예정일 2026.10.31.</div>
+          </div>
+          <div style="position:relative; padding-left:22px; padding-bottom:12px; border-left:2px solid var(--line-strong); margin-left:6px;">
+            <span style="position:absolute; left:-6px; top:3px; width:10px; height:10px; border-radius:50%; background:var(--slate-gray); border:2px solid var(--surface);"></span>
+            <div style="font-size:11.5px; font-weight:700; color:var(--teal); font-family:'JetBrains Mono', monospace;">2026.08.26</div>
+            <div style="font-size:13.5px; font-weight:700; color:var(--ink);">SK이노베이션, 해쌀태양광 지배력 상실 공시</div>
+            <div style="font-size:12.5px; color:var(--ink-muted); line-height:1.55;">의결권 감소·보유주식 일부 양도에 따른 자회사 탈퇴. 재생에너지 SPC 정리가 이어지는 흐름.</div>
+          </div>
+          <div style="position:relative; padding-left:22px; padding-bottom:12px; border-left:2px solid var(--line-strong); margin-left:6px;">
+            <span style="position:absolute; left:-6px; top:3px; width:10px; height:10px; border-radius:50%; background:var(--slate-gray); border:2px solid var(--surface);"></span>
+            <div style="font-size:11.5px; font-weight:700; color:var(--teal); font-family:'JetBrains Mono', monospace;">2026.09.23</div>
+            <div style="font-size:13.5px; font-weight:700; color:var(--ink);">SK에코플랜트 신재생 사업부 매각가 430억 원 확인 (딜사이트)</div>
+            <div style="font-size:12.5px; color:var(--ink-muted); line-height:1.55;">패키지 1조 8,000억 원 중 약 2.4%. 블룸SK퓨얼셀 지분은 매각 대상에서 제외.</div>
+          </div>
+          <div style="position:relative; padding-left:22px; padding-bottom:0px; border-left:2px solid var(--line-strong); margin-left:6px;">
+            <span style="position:absolute; left:-6px; top:3px; width:10px; height:10px; border-radius:50%; background:var(--accent); border:2px solid var(--surface);"></span>
+            <div style="font-size:11.5px; font-weight:700; color:var(--accent); font-family:'JetBrains Mono', monospace;">2026.12.26</div>
+            <div style="font-size:13.5px; font-weight:700; color:var(--ink);">현재 — 잔여 자산 이관 종결 · 공정위 심사 결과 공시 미확인</div>
+            <div style="font-size:12.5px; color:var(--ink-muted); line-height:1.55;">SK이노베이션 E&amp;S·SK에코플랜트 사업 이관과 공정위 기업결합 심사 결과는 공시·보도로 확인되지 않음. 엔솔브 양도예정일(2026.10.31) 종결 여부도 공시 미확인.</div>
+          </div>
+        </div>
+
+        <div style="font-size:12px; font-weight:700; color:var(--ink); margin:0 0 8px;">2. 거래구조</div>
+        <svg class="svg-chart" viewBox="0 0 760 276" role="img" aria-label="SK이노베이션 E&amp;S·엔솔브·SK에코플랜트의 재생에너지 사업이 이클립스㈜(HoldCo 가칭)로 이관되는 거래구조 — 엔솔브만 공시 확인, SK이노 E&amp;S·SK에코플랜트는 공시 미확인">
+          <rect x="0" y="0" width="760" height="276" rx="8" fill="var(--surface-alt)"/>
+          <text x="14" y="22" fill="var(--ink-muted)" font-size="10" font-weight="700">매각 주체 · 자산 사업</text>
+          <text x="300" y="22" fill="var(--ink-muted)" font-size="10" font-weight="700">KKR 인수 법인</text>
+          <text x="516" y="22" fill="var(--ink-muted)" font-size="10" font-weight="700">진행 상태 (2026.12.26)</text>
+
+          <rect x="14" y="36" width="232" height="64" rx="4" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.3"/>
+          <text x="22" y="54" fill="var(--ink)" font-size="10.5" font-weight="700">SK이노베이션 E&amp;S</text>
+          <text x="22" y="68" fill="var(--ink-muted)" font-size="8.3">태양광 3.5GW 운영·개발 · 육상·해상풍력</text>
+          <text x="22" y="81" fill="var(--ink-muted)" font-size="8.3">파이프라인 5.5GW · 영업양도</text>
+          <text x="22" y="94" fill="var(--brass)" font-size="8.3" font-weight="700">2026.06.08 이사회 결의</text>
+
+          <rect x="14" y="108" width="232" height="50" rx="4" fill="var(--surface)" stroke="var(--teal)" stroke-width="1.4"/>
+          <text x="22" y="126" fill="var(--ink)" font-size="10.5" font-weight="700">엔솔브 (SK이노 E&amp;S 자회사)</text>
+          <text x="22" y="140" fill="var(--ink-muted)" font-size="8.3">PV · ESS 운영사업 (토지·건물·기계장치)</text>
+          <text x="22" y="152" fill="var(--teal)" font-size="8.4" font-weight="700">726.3억 원 · 2026.06.10 공시</text>
+
+          <rect x="14" y="166" width="232" height="64" rx="4" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.3"/>
+          <text x="22" y="184" fill="var(--ink)" font-size="10.5" font-weight="700">SK에코플랜트</text>
+          <text x="22" y="198" fill="var(--ink-muted)" font-size="8.3">고덕·강릉·춘천 연료전지 발전소 지분</text>
+          <text x="22" y="211" fill="var(--ink-muted)" font-size="8.3">430억 원 (기사 기준) · 공시 금액 미확인</text>
+          <text x="22" y="224" fill="var(--ink-muted)" font-size="8.3">블룸SK퓨얼셀 지분 제외</text>
+
+          <rect x="300" y="96" width="176" height="100" rx="6" fill="var(--surface)" stroke="var(--accent)" stroke-width="1.8"/>
+          <text x="388" y="116" text-anchor="middle" fill="var(--ink)" font-size="11" font-weight="700">이클립스㈜</text>
+          <text x="388" y="131" text-anchor="middle" fill="var(--ink-muted)" font-size="8.8">재생에너지 통합법인</text>
+          <text x="388" y="145" text-anchor="middle" fill="var(--ink)" font-size="9.5" font-weight="700">HoldCo (가칭)</text>
+          <text x="388" y="162" text-anchor="middle" fill="var(--accent)" font-size="9" font-weight="700">KKR 51% · SK㈜ 49%</text>
+          <text x="388" y="178" text-anchor="middle" fill="var(--ink-muted)" font-size="8">Eclipse Holdco L.P.</text>
+          <text x="388" y="190" text-anchor="middle" fill="var(--ink-muted)" font-size="8">100% 자회사</text>
+
+          <path d="M246 68 H272 V112 H294" fill="none" stroke="var(--line-strong)" stroke-width="1.5" stroke-dasharray="4 3"/>
+          <polygon points="300,112 290,107 290,117" fill="var(--line-strong)"/>
+          <text x="276" y="62" text-anchor="middle" fill="var(--ink-muted)" font-size="8.5" font-weight="700">양도</text>
+
+          <line x1="246" y1="133" x2="294" y2="133" stroke="var(--teal)" stroke-width="1.8"/>
+          <polygon points="300,133 290,128 290,138" fill="var(--teal)"/>
+          <text x="272" y="126" text-anchor="middle" fill="var(--teal)" font-size="8" font-weight="700">공시 확인</text>
+
+          <path d="M246 198 H272 V160 H294" fill="none" stroke="var(--line-strong)" stroke-width="1.5" stroke-dasharray="4 3"/>
+          <polygon points="300,160 290,155 290,165" fill="var(--line-strong)"/>
+          <text x="276" y="192" text-anchor="middle" fill="var(--ink-muted)" font-size="8.5" font-weight="700">양도</text>
+
+          <rect x="516" y="36" width="230" height="194" rx="6" fill="var(--surface)" stroke="var(--line-strong)" stroke-width="1.2"/>
+          <text x="526" y="54" fill="var(--ink)" font-size="10" font-weight="700">진행 상태 — 2026.12.26</text>
+          <text x="526" y="74" fill="var(--ink)" font-size="8.6" font-weight="700">· 엔솔브 — 2026.06.10 공시</text>
+          <text x="534" y="88" fill="var(--ink-muted)" font-size="8.4">726.3억 원 · 양도예정 2026.10.31</text>
+          <text x="534" y="102" fill="var(--ink-muted)" font-size="8.4">종결 공시 미확인</text>
+          <text x="526" y="120" fill="var(--ink)" font-size="8.6" font-weight="700">· SK이노 E&amp;S — 2026.06.08 결의</text>
+          <text x="534" y="134" fill="var(--ink-muted)" font-size="8.4">금액 공시 미확인 (기사 1조 원대)</text>
+          <text x="534" y="148" fill="var(--ink-muted)" font-size="8.4">종결 공시 미확인</text>
+          <text x="526" y="166" fill="var(--ink)" font-size="8.6" font-weight="700">· SK에코플랜트 — 430억 원 (기사)</text>
+          <text x="534" y="180" fill="var(--ink-muted)" font-size="8.4">공시 금액 미확인 · 블룸SK퓨얼셀 제외</text>
+          <text x="526" y="198" fill="var(--ink)" font-size="8.6" font-weight="700">· 공정위 기업결합 심사 — 공시 미확인</text>
+          <text x="526" y="212" fill="var(--ink)" font-size="8.6" font-weight="700">· 통합법인 공식 출범 — 공시 미확인</text>
+
+          <line x1="14" y1="250" x2="44" y2="250" stroke="var(--line-strong)" stroke-width="1.5"/>
+          <text x="52" y="253" fill="var(--ink-muted)" font-size="8.5">실선 — 공시 확인</text>
+          <line x1="180" y1="250" x2="210" y2="250" stroke="var(--line-strong)" stroke-width="1.5" stroke-dasharray="4 3"/>
+          <text x="218" y="253" fill="var(--ink-muted)" font-size="8.5">점선 — 공시·금액 미확인</text>
+          <text x="400" y="253" fill="var(--ink-muted)" font-size="8.5">공정위 심사 · 잔여 이관 종결 — 공시 미확인 (2026.12.26)</text>
+        </svg>
+
+        <div style="font-size:12px; font-weight:700; color:var(--ink); margin:16px 0 8px;">3. 핵심 거래 조건 · 자산 현황</div>
+        <div class="data-table-wrap" style="margin-bottom:16px;">
+          <table class="data-table">
+            <thead>
+              <tr><th>자산군</th><th>매각 주체</th><th>편입 범위 · 용량</th><th>거래금액</th><th>공시 · 종결 상태</th><th>비고</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>SK이노베이션 E&amp;S<br>재생에너지 사업</strong></td><td>SK이노베이션<br>(영업양도)</td><td>태양광 3.5GW 운영·개발, 육상풍력(전남 신안·강원 평창·경남 양산 등), 해상풍력(전남해상풍력 1단지) — 파이프라인 5.5GW</td><td>공시 미확인<br><span style="font-size:11px; color:var(--ink-muted);">기사 1조 원대</span></td><td>2026.06.08 이사회 결의 · 3분기말 매각예정자산 분류 · 종결 공시 미확인</td><td>전남해상풍력 1단지 2025.05 상업운전, 2·3단지(총사업비 7조 원 초과)는 2026.12 금융 협의 개시</td></tr>
+              <tr><td><strong>엔솔브 PV · ESS 운영사업</strong></td><td>엔솔브<br>(SK이노베이션 E&amp;S 자회사)</td><td>토지 16,660㎡ · 건물 700.08㎡ · 기계장치 등 (태양광(PV) · ESS 운영사업)</td><td>726.3억 원</td><td>2026.06.10 공시 · 양도예정일 2026.10.31 · 종결 공시 미확인</td><td>2025년 매출 229.8억 원 · 자산 798.4억 원 · 부채 121.4억 원</td></tr>
+              <tr><td><strong>SK에코플랜트 신재생 사업부</strong></td><td>SK에코플랜트</td><td>고덕 · 강릉 · 춘천 연료전지 발전소 지분</td><td>430억 원<br><span style="font-size:11px; color:var(--ink-muted);">기사 기준 · 공시 금액 미확인</span></td><td>공시 미확인 · 이관 종결 공시 미확인</td><td>블룸SK퓨얼셀 지분 제외 · 패키지 1조 8,000억 원 중 약 2.4%</td></tr>
+              <tr class="total-row"><td>패키지 합계</td><td>SK그룹 → KKR</td><td>3개사 재생에너지 자산<br>(SK이터닉스 43.10% + E&amp;S + 엔솔브 + SK에코플랜트)</td><td>약 1조 8,000억 원<br><span style="font-size:11px; color:var(--ink-muted);">회사 발표 약 2조 원</span></td><td>기사 추정 · 회사 발표 약 2조 원</td><td>기업가치 1조 8,000억 원 추정(기사)</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div style="margin-top:12px; padding-top:10px; border-top:1px solid var(--line); font-size:11px; color:var(--ink-muted); line-height:1.8;">
+          출처:
+          <a href="https://www.sedaily.com/article/20053944" target="_blank" rel="noopener" style="color:var(--teal);">서울경제 2026.06.10</a> ·
+          <a href="https://news.nate.com/view/20260609n29673" target="_blank" rel="noopener" style="color:var(--teal);">한국경제 2026.06.09</a> ·
+          <a href="https://www.investchosun.com/site/data/html_dir/2026/06/10/2026061080098.html" target="_blank" rel="noopener" style="color:var(--teal);">인베스트조선 2026.06.10</a> ·
+          <a href="https://www.digitaltoday.co.kr/news/articleView.html?idxno=673599" target="_blank" rel="noopener" style="color:var(--teal);">디지털투데이 2026.06.10</a> ·
+          <a href="https://dealsite.co.kr/articles/169237" target="_blank" rel="noopener" style="color:var(--teal);">딜사이트 2026.09.23</a> ·
+          <a href="https://www.sedaily.com/article/20077345" target="_blank" rel="noopener" style="color:var(--teal);">서울경제 2026.08.09</a>
+        </div>
+      </div>
+      </div>
+
+      <div id="holdco-platform" class="holdco-sub-panel" style="display:none;">
+      <div class="panel-card">
+        <div class="chart-header" style="margin-bottom:12px;">
+          <div>
+            <h3 class="chart-title" style="font-size:18px;">통합법인 (가칭 HoldCo) — 출범 후 지배구조 · 용량 목표</h3>
+          </div>
+          <span class="career-sector-badge">KKR 51% : SK㈜ 49% · 약 2조 원 · 2026년 말 출범 목표</span>
+        </div>
+
+        <div style="font-size:12px; font-weight:700; color:var(--ink); margin:0 0 8px;">1. 타임라인</div>
+        <div style="padding:2px 4px 6px; margin-bottom:12px;">
+          <div style="position:relative; padding-left:22px; padding-bottom:10px; border-left:2px solid var(--line-strong); margin-left:6px;">
+            <span style="position:absolute; left:-6px; top:3px; width:10px; height:10px; border-radius:50%; background:var(--teal); border:2px solid var(--surface);"></span>
+            <div style="font-size:11.5px; font-weight:700; color:var(--teal); font-family:'JetBrains Mono', monospace;">2026.07.01</div>
+            <div style="font-size:13px; font-weight:700; color:var(--ink);">SK㈜–KKR 통합법인 지분투자 계약</div>
+            <div style="font-size:12px; color:var(--ink-muted); line-height:1.55;">지분 KKR 51% · SK㈜ 49%. 초기 경영권 KKR, SK㈜는 지분투자자로 참여하고 추후 협상을 통한 경영권 확보 가능성은 열어둠. 수소 제외한 태양광·해상·육상풍력·연료전지·ESS 포괄. 운영 1.7GW → 2031년 10GW. 규모 약 2조 원(13억 달러), 2026년 말 출범 목표.</div>
+          </div>
+          <div style="position:relative; padding-left:22px; padding-bottom:10px; border-left:2px solid var(--line-strong); margin-left:6px;">
+            <span style="position:absolute; left:-6px; top:3px; width:10px; height:10px; border-radius:50%; background:var(--slate-gray); border:2px solid var(--surface);"></span>
+            <div style="font-size:11.5px; font-weight:700; color:var(--teal); font-family:'JetBrains Mono', monospace;">2026.10.13 · 12.08</div>
+            <div style="font-size:13px; font-weight:700; color:var(--ink);">SK이터닉스 태양광 구조화 — 솔라닉스 6호 · 7호</div>
+            <div style="font-size:12px; color:var(--ink-muted); line-height:1.55;">솔라닉스6호 3,203억 원 양도 · 개발용역 431억 원 수주, 솔라닉스7호 태양광 발전자원 113건 1,407억 원 양도. 자산유동화·개발용역 수익 모델.</div>
+          </div>
+          <div style="position:relative; padding-left:22px; padding-bottom:10px; border-left:2px solid var(--line-strong); margin-left:6px;">
+            <span style="position:absolute; left:-6px; top:3px; width:10px; height:10px; border-radius:50%; background:var(--slate-gray); border:2px solid var(--surface);"></span>
+            <div style="font-size:11.5px; font-weight:700; color:var(--teal); font-family:'JetBrains Mono', monospace;">2026.11.11</div>
+            <div style="font-size:13px; font-weight:700; color:var(--ink);">Infra Global Investor Awards 2026 — APAC '올해의 재생에너지 거래'</div>
+            <div style="font-size:12px; color:var(--ink-muted); line-height:1.55;">SK 측 자문 광장 · Davis Polk, KKR 측 자문 태평양.</div>
+          </div>
+          <div style="position:relative; padding-left:22px; padding-bottom:10px; border-left:2px solid var(--line-strong); margin-left:6px;">
+            <span style="position:absolute; left:-6px; top:3px; width:10px; height:10px; border-radius:50%; background:var(--brass); border:2px solid var(--surface);"></span>
+            <div style="font-size:11.5px; font-weight:700; color:var(--teal); font-family:'JetBrains Mono', monospace;">2026.11.17</div>
+            <div style="font-size:13px; font-weight:700; color:var(--ink);">SK이노베이션·KKR, 도시가스 RCPS 2.4조 원 상환 협의 2027년 1월 말로 연장</div>
+            <div style="font-size:12px; color:var(--ink-muted); line-height:1.55;">산업부 창구지도로 현물상환 보류. 양측의 10GW 신재생 합작사업이 협의 연장에 영향을 미친 것으로 전해짐.</div>
+          </div>
+          <div style="position:relative; padding-left:22px; padding-bottom:10px; border-left:2px solid var(--line-strong); margin-left:6px;">
+            <span style="position:absolute; left:-6px; top:3px; width:10px; height:10px; border-radius:50%; background:var(--accent); border:2px solid var(--surface);"></span>
+            <div style="font-size:11.5px; font-weight:700; color:var(--accent); font-family:'JetBrains Mono', monospace;">2026.12.26</div>
+            <div style="font-size:13px; font-weight:700; color:var(--ink);">현재 — 통합법인 공식 출범 · 잔여 자산 이관 종결 공시 미확인</div>
+            <div style="font-size:12px; color:var(--ink-muted); line-height:1.55;">SK이노베이션 E&amp;S·SK에코플랜트 사업 이관과 공정위 기업결합 심사 결과는 공시·보도로 확인되지 않음. 2026년 말 출범 목표 유지 여부 포함 확인 필요.</div>
+          </div>
+          <div style="position:relative; padding-left:22px; padding-bottom:0px; border-left:2px solid var(--line-strong); margin-left:6px;">
+            <span style="position:absolute; left:-6px; top:3px; width:10px; height:10px; border-radius:50%; background:var(--teal); border:2px solid var(--surface);"></span>
+            <div style="font-size:11.5px; font-weight:700; color:var(--teal); font-family:'JetBrains Mono', monospace;">2031년 (목표)</div>
+            <div style="font-size:13px; font-weight:700; color:var(--ink);">운영 용량 10GW 확대 목표</div>
+            <div style="font-size:12px; color:var(--ink-muted); line-height:1.55;">출범 시점 운영 1.7GW에서 2031년 10GW로 확대. 추가 8.3GW ≈ 1.4GW급 원전 6기 규모 · 100MW 데이터센터 100곳 동시 공급 규모.</div>
+          </div>
+        </div>
+
+        <div style="font-size:12px; font-weight:700; color:var(--ink); margin:16px 0 8px;">2. 거래구조</div>
+        <svg class="svg-chart" viewBox="0 0 760 428" role="img" aria-label="재생에너지 통합법인 HoldCo 지배·포트폴리오 구조 — KKR 51%·SK㈜ 49%가 통합법인을 소유하고 SK이터닉스·SK이노베이션 E&amp;S·SK에코플랜트 연료전지·엔솔브 자산을 편입해 AI 데이터센터(SK하이퍼)와 반도체 생산라인에 청정전력을 공급">
+          <rect x="0" y="0" width="760" height="428" rx="8" fill="var(--surface-alt)"/>
+
+          <rect x="90" y="30" width="270" height="58" rx="4" fill="var(--surface)" stroke="var(--brass)" stroke-width="1.4"/>
+          <text x="225" y="48" text-anchor="middle" fill="var(--brass)" font-size="12" font-weight="700">KKR 운용 펀드 · 51%</text>
+          <text x="225" y="63" text-anchor="middle" fill="var(--ink-muted)" font-size="8.6">Eclipse Holdco L.P. → 이클립스㈜</text>
+          <text x="225" y="77" text-anchor="middle" fill="var(--ink-muted)" font-size="9">초기 경영권 · 이사회 주도</text>
+
+          <rect x="400" y="30" width="270" height="58" rx="4" fill="var(--surface)" stroke="var(--teal)" stroke-width="1.4"/>
+          <text x="535" y="48" text-anchor="middle" fill="var(--teal)" font-size="12" font-weight="700">SK㈜ · 49%</text>
+          <text x="535" y="63" text-anchor="middle" fill="var(--ink-muted)" font-size="8.6">지분투자 참여 · 출자금액 비공개</text>
+          <text x="535" y="77" text-anchor="middle" fill="var(--ink-muted)" font-size="9">추후 협상으로 경영권 확보 여지</text>
+
+          <line x1="225" y1="88" x2="225" y2="120" stroke="var(--brass)" stroke-width="1.6"/>
+          <polygon points="225,128 220,119 230,119" fill="var(--brass)"/>
+          <text x="233" y="112" fill="var(--brass)" font-size="9" font-weight="700">51%</text>
+          <line x1="535" y1="88" x2="535" y2="120" stroke="var(--teal)" stroke-width="1.6"/>
+          <polygon points="535,128 530,119 540,119" fill="var(--teal)"/>
+          <text x="543" y="112" fill="var(--teal)" font-size="9" font-weight="700">49%</text>
+
+          <rect x="110" y="128" width="540" height="86" rx="6" fill="var(--surface)" stroke="var(--accent)" stroke-width="1.8"/>
+          <text x="380" y="152" text-anchor="middle" fill="var(--ink)" font-size="13" font-weight="700">재생에너지 통합법인 HoldCo (가칭) — 이클립스㈜</text>
+          <text x="380" y="170" text-anchor="middle" fill="var(--ink-muted)" font-size="8.8">약 2조 원 (미화 약 13억 달러) · 수소 제외 — 태양광 · 육상·해상풍력 · 연료전지 · ESS</text>
+          <text x="380" y="187" text-anchor="middle" fill="var(--accent)" font-size="9.8" font-weight="700">출범 시점 운영 1.7GW → 2031년 10GW 목표</text>
+          <text x="380" y="203" text-anchor="middle" fill="var(--ink-muted)" font-size="8.6">출범 목표 2026년 말 (공시 미확인)</text>
+
+          <line x1="380" y1="214" x2="380" y2="240" stroke="var(--line-strong)" stroke-width="1.5"/>
+          <line x1="104" y1="240" x2="656" y2="240" stroke="var(--line-strong)" stroke-width="1.5"/>
+          <line x1="104" y1="240" x2="104" y2="254" stroke="var(--line-strong)" stroke-width="1.5"/>
+          <polygon points="104,262 99,254 109,254" fill="var(--line-strong)"/>
+          <line x1="288" y1="240" x2="288" y2="254" stroke="var(--line-strong)" stroke-width="1.5"/>
+          <polygon points="288,262 283,254 293,254" fill="var(--line-strong)"/>
+          <line x1="472" y1="240" x2="472" y2="254" stroke="var(--line-strong)" stroke-width="1.5"/>
+          <polygon points="472,262 467,254 477,254" fill="var(--line-strong)"/>
+          <line x1="656" y1="240" x2="656" y2="254" stroke="var(--line-strong)" stroke-width="1.5"/>
+          <polygon points="656,262 651,254 661,254" fill="var(--line-strong)"/>
+
+          <rect x="18" y="262" width="172" height="88" rx="4" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.3"/>
+          <text x="104" y="282" text-anchor="middle" fill="var(--ink)" font-size="10.3" font-weight="700">SK이터닉스</text>
+          <text x="104" y="297" text-anchor="middle" fill="var(--accent)" font-size="8.8" font-weight="700">지분 43.10%</text>
+          <text x="104" y="311" text-anchor="middle" fill="var(--ink-muted)" font-size="8.2">태양광 36 · 풍력 6</text>
+          <text x="104" y="324" text-anchor="middle" fill="var(--ink-muted)" font-size="8.2">연료전지 5 · ESS 28곳</text>
+          <text x="104" y="338" text-anchor="middle" fill="var(--ink-muted)" font-size="8.2">파이프라인 3.0GW</text>
+
+          <rect x="202" y="262" width="172" height="88" rx="4" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.3"/>
+          <text x="288" y="282" text-anchor="middle" fill="var(--ink)" font-size="10.3" font-weight="700">SK이노베이션 E&amp;S</text>
+          <text x="288" y="297" text-anchor="middle" fill="var(--ink)" font-size="8.8" font-weight="700">태양광 3.5GW</text>
+          <text x="288" y="311" text-anchor="middle" fill="var(--ink-muted)" font-size="8.2">육상 · 해상풍력</text>
+          <text x="288" y="324" text-anchor="middle" fill="var(--ink-muted)" font-size="8.2">파이프라인 5.5GW</text>
+          <text x="288" y="338" text-anchor="middle" fill="var(--ink-muted)" font-size="8.2">전남해상풍력 1단지</text>
+
+          <rect x="386" y="262" width="172" height="88" rx="4" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.3"/>
+          <text x="472" y="282" text-anchor="middle" fill="var(--ink)" font-size="10.3" font-weight="700">SK에코플랜트</text>
+          <text x="472" y="297" text-anchor="middle" fill="var(--ink)" font-size="8.8" font-weight="700">연료전지 3곳 지분</text>
+          <text x="472" y="311" text-anchor="middle" fill="var(--ink-muted)" font-size="8.2">고덕 · 강릉 · 춘천</text>
+          <text x="472" y="324" text-anchor="middle" fill="var(--ink-muted)" font-size="8.2">430억 원 (기사)</text>
+          <text x="472" y="338" text-anchor="middle" fill="var(--ink-muted)" font-size="8.2">블룸SK퓨얼셀 제외</text>
+
+          <rect x="570" y="262" width="172" height="88" rx="4" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.3"/>
+          <text x="656" y="282" text-anchor="middle" fill="var(--ink)" font-size="10.3" font-weight="700">엔솔브</text>
+          <text x="656" y="297" text-anchor="middle" fill="var(--ink)" font-size="8.8" font-weight="700">PV · ESS 운영사업</text>
+          <text x="656" y="311" text-anchor="middle" fill="var(--ink-muted)" font-size="8.2">726.3억 원 (공시)</text>
+          <text x="656" y="324" text-anchor="middle" fill="var(--ink-muted)" font-size="8.2">양도예정 2026.10.31</text>
+          <text x="656" y="338" text-anchor="middle" fill="var(--ink-muted)" font-size="8.2">SK이노 E&amp;S 자회사</text>
+
+          <line x1="104" y1="350" x2="104" y2="360" stroke="var(--line-strong)" stroke-width="1.5"/>
+          <line x1="288" y1="350" x2="288" y2="360" stroke="var(--line-strong)" stroke-width="1.5"/>
+          <line x1="472" y1="350" x2="472" y2="360" stroke="var(--line-strong)" stroke-width="1.5"/>
+          <line x1="656" y1="350" x2="656" y2="360" stroke="var(--line-strong)" stroke-width="1.5"/>
+          <line x1="104" y1="360" x2="656" y2="360" stroke="var(--line-strong)" stroke-width="1.5"/>
+          <line x1="380" y1="360" x2="380" y2="364" stroke="var(--line-strong)" stroke-width="1.5"/>
+          <polygon points="380,370 375,362 385,362" fill="var(--line-strong)"/>
+
+          <rect x="18" y="370" width="724" height="48" rx="6" fill="var(--surface)" stroke="var(--brass)" stroke-width="1.3"/>
+          <text x="380" y="390" text-anchor="middle" fill="var(--ink)" font-size="9.2" font-weight="700">청정전력 공급 → AI 데이터센터 (SK하이퍼: 2029년까지 5GW · 2035년까지 15GW 계획) · 글로벌 반도체 생산라인 (PPA / RE100)</text>
+          <text x="380" y="406" text-anchor="middle" fill="var(--ink-muted)" font-size="8.4">수소 제외 · SK이노베이션 E&amp;S·SK에코플랜트 이관 및 통합법인 공식 출범 공시 미확인 (2026.12.26)</text>
         </svg>
 
         <div style="font-size:12px; font-weight:700; color:var(--ink); margin:18px 0 8px;">자금 · 회수 구조</div>
@@ -2503,41 +2882,59 @@ svg.svg-chart {
           <text x="300" y="204" text-anchor="middle" fill="var(--ink-muted)" font-size="8">SK디스커버리 지분 취득자금 전액 자기자금(공시) · 통합법인 차입조달·출자금액 공시 미확인</text>
         </svg>
 
-        <div style="font-size:12px; font-weight:700; color:var(--ink); margin:18px 0 8px;">1. 거래 구조 · 지분 및 자금조달</div>
-        <div class="data-table-wrap" style="margin-bottom:16px;">
-          <table class="data-table">
-            <thead>
-              <tr><th>구분</th><th>거래 상대방</th><th>대상 · 지분율</th><th class="num">금액</th><th>비고</th></tr>
-            </thead>
-            <tbody>
-              <tr><td><strong>통합법인 지분</strong></td><td>KKR 운용 펀드<br>(이클립스㈜ · Eclipse Holdco L.P.)</td><td>통합법인 HoldCo 51%</td><td class="num">비공개</td><td>초기 경영권 · 이사회 주도</td></tr>
-              <tr><td><strong>통합법인 지분</strong></td><td>SK㈜</td><td>통합법인 HoldCo 49%</td><td class="num">비공개</td><td>지분투자 참여 · 추후 협상으로 경영권 확보 여지</td></tr>
-              <tr><td><strong>SK이터닉스 지분</strong></td><td>SK디스커버리 → 이클립스㈜</td><td>10,455,825주 (30.98%)</td><td class="num">2,514.9억 원<br>+ 조건부 최대 221억</td><td>2026.03.06 계약 → 08.11 종결 · 주당 24,052원</td></tr>
-              <tr><td><strong>SK이터닉스 지분</strong></td><td>한앤컴퍼니(한앤코WP) → 이클립스㈜</td><td>4,225,455주 (12.52%)</td><td class="num">1,001억 원</td><td>동반매도청구권 행사 · 합산 43.10%(대표 포함 43.15%)</td></tr>
-              <tr><td><strong>SK이노베이션 E&amp;S<br>재생에너지 사업</strong></td><td>SK이노베이션 → KKR 측</td><td>태양광 · 육상·해상풍력<br>(파이프라인 5.5GW)</td><td class="num">공시 미확인<br><span style="font-size:11px; color:var(--ink-muted);">기사 1조 원대</span></td><td>2026.06.08 이사회 결의 · 3분기말 매각예정자산 분류</td></tr>
-              <tr><td><strong>엔솔브 PV · ESS 운영사업</strong></td><td>엔솔브 → 이클립스㈜</td><td>토지 16,660㎡ · 건물 700.08㎡ · 기계장치 등</td><td class="num">726.3억 원</td><td>2026.06.10 공시 · 양도예정일 2026.10.31</td></tr>
-              <tr><td><strong>SK에코플랜트<br>신재생 사업부</strong></td><td>SK에코플랜트 → KKR 측</td><td>고덕 · 강릉 · 춘천 연료전지 발전소 지분</td><td class="num">430억 원<br><span style="font-size:11px; color:var(--ink-muted);">기사 기준</span></td><td>블룸SK퓨얼셀 지분 제외 · 공시 금액 미확인</td></tr>
-              <tr class="total-row"><td>패키지 합계</td><td>SK그룹 → KKR</td><td>3개사 재생에너지 자산</td><td class="num">약 1조 8,000억 원<br><span style="font-size:11px; color:var(--ink-muted);">회사 발표 약 2조 원</span></td><td>기업가치 1조 8,000억 원 추정(기사)</td></tr>
-            </tbody>
-          </table>
-        </div>
+        <div style="font-size:12px; font-weight:700; color:var(--ink); margin:16px 0 8px;">3. 일정 · 용량 로드맵 — 2026 → 2031</div>
+        <svg class="svg-chart" viewBox="0 0 760 252" role="img" aria-label="재생에너지 통합법인 2026~2031 일정·용량 로드맵 간트 — SK이터닉스 지분 인수 2026.02~08 종결, E&amp;S·에코플랜트 이관 진행 중, 통합법인 출범 목표 2026년 말, 운영 용량 1.7GW에서 2031년 10GW로 확대">
+          <rect x="0" y="0" width="760" height="252" rx="8" fill="var(--surface-alt)"/>
+          <text x="150.0" y="15" text-anchor="middle" fill="var(--ink-muted)" font-size="10" font-family="JetBrains Mono">2026</text>
+          <line x1="246.7" y1="20" x2="246.7" y2="26" stroke="var(--line-strong)" stroke-width="1"/>
+          <text x="246.7" y="15" text-anchor="middle" fill="var(--ink-muted)" font-size="10" font-family="JetBrains Mono">2027</text>
+          <line x1="343.3" y1="20" x2="343.3" y2="26" stroke="var(--line-strong)" stroke-width="1"/>
+          <text x="343.3" y="15" text-anchor="middle" fill="var(--ink-muted)" font-size="10" font-family="JetBrains Mono">2028</text>
+          <line x1="440.0" y1="20" x2="440.0" y2="26" stroke="var(--line-strong)" stroke-width="1"/>
+          <text x="440.0" y="15" text-anchor="middle" fill="var(--ink-muted)" font-size="10" font-family="JetBrains Mono">2029</text>
+          <line x1="536.7" y1="20" x2="536.7" y2="26" stroke="var(--line-strong)" stroke-width="1"/>
+          <text x="536.7" y="15" text-anchor="middle" fill="var(--ink-muted)" font-size="10" font-family="JetBrains Mono">2030</text>
+          <line x1="633.3" y1="20" x2="633.3" y2="26" stroke="var(--line-strong)" stroke-width="1"/>
+          <text x="633.3" y="15" text-anchor="middle" fill="var(--ink-muted)" font-size="10" font-family="JetBrains Mono">2031</text>
+          <line x1="730" y1="20" x2="730" y2="26" stroke="var(--line-strong)" stroke-width="1"/>
+          <line x1="245.3" y1="22" x2="245.3" y2="228" stroke="var(--brass)" stroke-width="1.2" stroke-dasharray="3 2.5"/>
+          <circle cx="245.3" cy="22" r="3" fill="var(--brass)"/>
+          <text x="14" y="42" fill="var(--ink)" font-size="12.5" font-weight="700">SK이터닉스 지분 인수</text>
+          <text x="14" y="56" fill="var(--ink-muted)" font-size="9.4" font-family="JetBrains Mono">2026.02 ~ 2026.08</text>
+          <rect x="158.1" y="34" width="51.3" height="20" rx="4" fill="var(--teal)"/>
+          <polygon points="215,39 220,44 215,49 210,44" fill="var(--teal)"/>
+          <text x="256" y="40" fill="var(--ink)" font-size="10" font-weight="700">2026.08.11 거래 종결 — 이클립스㈜ 43.10%</text>
+          <text x="256" y="54" fill="var(--ink-muted)" font-size="9">기본 2,514.9억 + 조건부 최대 221억 · 한앤코WP 1,001억 (합산 약 3,516억)</text>
+          <line x1="12" y1="66" x2="730" y2="66" stroke="var(--line)" stroke-width="1"/>
+          <text x="14" y="82" fill="var(--ink)" font-size="12.5" font-weight="700">E&amp;S · 에코플랜트 이관</text>
+          <text x="14" y="96" fill="var(--ink-muted)" font-size="9.4" font-family="JetBrains Mono">2026.06 ~ 진행 중</text>
+          <rect x="190.3" y="74" width="56.4" height="20" rx="4" fill="var(--teal)" opacity="0.38" stroke="var(--teal)" stroke-width="1" stroke-dasharray="4 3"/>
+          <text x="256" y="80" fill="var(--ink)" font-size="10" font-weight="700">2026.06.10 엔솔브 PV·ESS 726.3억 원 공시 (양도예정 10.31)</text>
+          <text x="256" y="94" fill="var(--ink-muted)" font-size="9">SK이노베이션 E&amp;S · SK에코플랜트 이관 종결 · 공정위 심사 — 공시 미확인</text>
+          <line x1="12" y1="106" x2="730" y2="106" stroke="var(--line)" stroke-width="1"/>
+          <text x="14" y="122" fill="var(--ink)" font-size="12.5" font-weight="700">통합법인 출범</text>
+          <text x="14" y="136" fill="var(--ink-muted)" font-size="9.4" font-family="JetBrains Mono">2026.07 ~ 2026.12</text>
+          <rect x="198.3" y="114" width="48.3" height="20" rx="4" fill="var(--brass)"/>
+          <polygon points="252,119 257,124 252,129 247,124" fill="var(--brass)"/>
+          <text x="264" y="120" fill="var(--ink)" font-size="10" font-weight="700">출범 목표 2026년 말 (공시 미확인)</text>
+          <text x="264" y="134" fill="var(--ink-muted)" font-size="9">2026.07.01 SK㈜–KKR 지분투자 계약 — KKR 51% · SK㈜ 49% · 약 2조 원</text>
+          <line x1="12" y1="146" x2="730" y2="146" stroke="var(--line)" stroke-width="1"/>
+          <text x="14" y="162" fill="var(--ink)" font-size="12.5" font-weight="700">운영 용량 확대</text>
+          <text x="14" y="176" fill="var(--ink-muted)" font-size="9.4" font-family="JetBrains Mono">2026 1.7GW → 2031 10GW</text>
+          <rect x="150.0" y="154" width="580.0" height="20" rx="4" fill="var(--accent)"/>
+          <text x="162" y="168" fill="var(--surface)" font-size="9.5" font-weight="700">출범 1.7GW</text>
+          <text x="720" y="168" text-anchor="end" fill="var(--surface)" font-size="9.5" font-weight="700">2031 목표 10GW</text>
+          <line x1="12" y1="188" x2="730" y2="188" stroke="var(--line)" stroke-width="1"/>
+          <text x="14" y="204" fill="var(--ink)" font-size="12.5" font-weight="700">솔라닉스 6·7호 구조화</text>
+          <text x="14" y="218" fill="var(--ink-muted)" font-size="9.4" font-family="JetBrains Mono">2026.10 · 12</text>
+          <rect x="222.5" y="196" width="24.2" height="20" rx="4" fill="var(--teal)" opacity="0.7"/>
+          <text x="256" y="202" fill="var(--ink)" font-size="10" font-weight="700">2026.10.13 솔라닉스 6호 3,203억 원 양도 · 개발용역 431억 수주</text>
+          <text x="256" y="216" fill="var(--ink-muted)" font-size="9">2026.12.08 솔라닉스 7호 태양광 발전자원 113건 1,407억 원 양도</text>
+          <text x="245.3" y="242" text-anchor="middle" fill="var(--brass)" font-size="9.5" font-weight="700" font-family="JetBrains Mono">오늘 2026.12.26</text>
+          <text x="730" y="242" text-anchor="end" fill="var(--ink-muted)" font-size="9">2031년 목표 기준</text>
+        </svg>
 
-        <div style="font-size:12px; font-weight:700; color:var(--ink); margin:0 0 10px;">2. 편입 대상 자산 현황</div>
-        <div class="data-table-wrap" style="margin-bottom:16px;">
-          <table class="data-table">
-            <thead>
-              <tr><th>축</th><th>매각 주체</th><th>주요 자산</th><th>규모 · 현황 (2026년 3분기 기준)</th></tr>
-            </thead>
-            <tbody>
-              <tr><td><strong>SK이터닉스</strong></td><td>SK디스커버리 · 한앤컴퍼니<br>(지분 43.10%)</td><td>태양광 36곳 · 풍력 6곳 · 연료전지 5곳 · ESS 28곳</td><td>3Q26 누적 매출 4,964억 원 · 영업이익 59억 원 · 순손실 203억 원. 태양광 매입 420MW(9월말), 풍력 군위풍백 75MW·의성 황학산 99MW 가동, 해상풍력 신안우이 390MW·굴업도 750MW, 연료전지 200MW, ESS 국내 약 200MW·미국 텍사스 100MW. 파이프라인 3.0GW · 수주잔고 약 4,500억 원</td></tr>
-              <tr><td><strong>SK이노베이션 E&amp;S</strong></td><td>SK이노베이션<br>(영업양도)</td><td>태양광 3.5GW 운영·개발, 육상풍력(전남 신안·강원 평창·경남 양산 등), 해상풍력(전남해상풍력 1단지)</td><td>재생에너지 파이프라인 5.5GW. 전남해상풍력 1단지 2025.05 상업운전, 2·3단지(총사업비 7조 원 초과)는 2026.12 금융 협의 개시</td></tr>
-              <tr><td><strong>SK에코플랜트</strong></td><td>SK에코플랜트<br>(신재생 사업부)</td><td>고덕 · 강릉 · 춘천 연료전지 발전소 지분</td><td>매각가 430억 원(기사). 블룸SK퓨얼셀 지분은 매각 대상에서 제외</td></tr>
-              <tr><td><strong>엔솔브</strong></td><td>SK이노베이션 E&amp;S 자회사</td><td>태양광(PV) · ESS 운영사업 (토지 · 건물 · 기계장치)</td><td>726.3억 원. 2025년 매출 229.8억 원 · 자산 798.4억 원 · 부채 121.4억 원</td></tr>
-            </tbody>
-          </table>
-        </div>
-
-        <div style="font-size:12px; font-weight:700; color:var(--ink); margin:18px 0 8px;">발전 설비 용량 — 출범 1.7GW → 2031년 10GW</div>
+        <div style="font-size:12px; font-weight:700; color:var(--ink); margin:14px 0 8px;">발전 설비 용량 — 출범 1.7GW → 2031년 10GW</div>
         <svg class="svg-chart" viewBox="0 0 600 190" role="img" aria-label="재생에너지 통합법인 발전 설비 용량 2026년 출범 1.7GW에서 2031년 10GW로 확대 계획">
           <rect x="0" y="0" width="600" height="190" rx="8" fill="var(--surface-alt)"/>
           <text x="16" y="24" fill="var(--ink)" font-size="11.5" font-weight="700">발전 설비 용량 (GW) — 운영 1.7GW → 2031년 목표 10GW</text>
@@ -2568,127 +2965,115 @@ svg.svg-chart {
           <text x="16" y="178" fill="var(--ink-muted)" font-size="9">출처: SK㈜ 보도자료(2026.07.01) · 딜사이트(2026.09.28) · 계획 기준</text>
         </svg>
 
-        <div style="font-size:12px; font-weight:700; color:var(--ink); margin:22px 0 10px;">3. 딜 전개 타임라인</div>
-        <div style="padding:6px 4px;">
-          <div style="position:relative; padding-left:22px; padding-bottom:12px; border-left:2px solid var(--line-strong); margin-left:6px;">
-            <span style="position:absolute; left:-6px; top:3px; width:10px; height:10px; border-radius:50%; background:var(--slate-gray); border:2px solid var(--surface);"></span>
-            <div style="font-size:11.5px; font-weight:700; color:var(--teal); font-family:'JetBrains Mono', monospace;">2026.02.12</div>
-            <div style="font-size:13.5px; font-weight:700; color:var(--ink);">우선협상대상자로 KKR 선정</div>
-            <div style="font-size:12.5px; color:var(--ink-muted); line-height:1.55;">SK디스커버리가 SK이터닉스 경영권 지분 30.98% 매각 우협으로 KKR을 선정해 공시. 패키지 대상은 SK디스커버리 보유 SK이터닉스 지분, SK이노베이션 E&amp;S 신재생 사업, SK에코플랜트 신재생 사업. 패키지 규모 1조 8,000억 원 안팎, 주관은 딜로이트안진.</div>
-          </div>
-          <div style="position:relative; padding-left:22px; padding-bottom:12px; border-left:2px solid var(--line-strong); margin-left:6px;">
-            <span style="position:absolute; left:-6px; top:3px; width:10px; height:10px; border-radius:50%; background:var(--slate-gray); border:2px solid var(--surface);"></span>
-            <div style="font-size:11.5px; font-weight:700; color:var(--teal); font-family:'JetBrains Mono', monospace;">2026.03.06</div>
-            <div style="font-size:13.5px; font-weight:700; color:var(--ink);">SK이터닉스 지분 주식매매계약 (43.09%)</div>
-            <div style="font-size:12.5px; color:var(--ink-muted); line-height:1.55;">SK디스커버리 30.98%(2,478억 원) + 한앤컴퍼니 12.52%(1,001억 원) → KKR SPC Eclipse Holdco L.P. 합산 3,479억 원. 종결 예정일 2026.06.30.</div>
-          </div>
-          <div style="position:relative; padding-left:22px; padding-bottom:12px; border-left:2px solid var(--line-strong); margin-left:6px;">
-            <span style="position:absolute; left:-6px; top:3px; width:10px; height:10px; border-radius:50%; background:var(--brass); border:2px solid var(--surface);"></span>
-            <div style="font-size:11.5px; font-weight:700; color:var(--teal); font-family:'JetBrains Mono', monospace;">2026.06.08</div>
-            <div style="font-size:13.5px; font-weight:700; color:var(--ink);">SK이노베이션 이사회 — 재생에너지사업 영업양수도계약 체결 결의</div>
-          </div>
-          <div style="position:relative; padding-left:22px; padding-bottom:12px; border-left:2px solid var(--line-strong); margin-left:6px;">
-            <span style="position:absolute; left:-6px; top:3px; width:10px; height:10px; border-radius:50%; background:var(--brass); border:2px solid var(--surface);"></span>
-            <div style="font-size:11.5px; font-weight:700; color:var(--teal); font-family:'JetBrains Mono', monospace;">2026.06.09~10</div>
-            <div style="font-size:13.5px; font-weight:700; color:var(--ink);">SK·KKR 신재생 패키지 사업양수도 계약 보도</div>
-            <div style="font-size:12.5px; color:var(--ink-muted); line-height:1.55;">전체 1조 8,000억 원 안팎. SK이노베이션 E&amp;S 재생에너지 사업은 태양광·풍력 파이프라인 5.5GW, 금액은 1조 원 안팎으로 보도.</div>
-          </div>
-          <div style="position:relative; padding-left:22px; padding-bottom:12px; border-left:2px solid var(--line-strong); margin-left:6px;">
-            <span style="position:absolute; left:-6px; top:3px; width:10px; height:10px; border-radius:50%; background:var(--brass); border:2px solid var(--surface);"></span>
-            <div style="font-size:11.5px; font-weight:700; color:var(--teal); font-family:'JetBrains Mono', monospace;">2026.06.10</div>
-            <div style="font-size:13.5px; font-weight:700; color:var(--ink);">엔솔브, PV·ESS 운영사업 726.3억 원에 이클립스㈜ 양도 결정</div>
-            <div style="font-size:12.5px; color:var(--ink-muted); line-height:1.55;">영업양도 목적은 사업구조 개편 · 양도예정일 2026.10.31.</div>
-          </div>
-          <div style="position:relative; padding-left:22px; padding-bottom:12px; border-left:2px solid var(--line-strong); margin-left:6px;">
-            <span style="position:absolute; left:-6px; top:3px; width:10px; height:10px; border-radius:50%; background:var(--teal); border:2px solid var(--surface);"></span>
-            <div style="font-size:11.5px; font-weight:700; color:var(--teal); font-family:'JetBrains Mono', monospace;">2026.07.01</div>
-            <div style="font-size:13.5px; font-weight:700; color:var(--ink);">SK㈜–KKR 통합법인 지분투자 계약</div>
-            <div style="font-size:12.5px; color:var(--ink-muted); line-height:1.55;">지분 KKR 51% · SK㈜ 49%. 초기 경영권 KKR, SK㈜는 지분투자자로 참여하고 추후 협상을 통한 경영권 확보 가능성은 열어둠. 수소 제외한 태양광·해상·육상풍력·연료전지·ESS 포괄. 운영 1.7GW → 2031년 10GW. 규모 약 2조 원(13억 달러), 2026년 말 출범 목표.</div>
-          </div>
-          <div style="position:relative; padding-left:22px; padding-bottom:12px; border-left:2px solid var(--line-strong); margin-left:6px;">
-            <span style="position:absolute; left:-6px; top:3px; width:10px; height:10px; border-radius:50%; background:var(--slate-gray); border:2px solid var(--surface);"></span>
-            <div style="font-size:11.5px; font-weight:700; color:var(--teal); font-family:'JetBrains Mono', monospace;">2026.07</div>
-            <div style="font-size:13.5px; font-weight:700; color:var(--ink);">기후에너지부 전기위원회, 조건부 승인</div>
-            <div style="font-size:12.5px; color:var(--ink-muted); line-height:1.55;">SK디스커버리·한앤컴퍼니 보유 SK이터닉스 지분 43.09%의 이클립스 홀드코 처분 안건. 1차 보완 요구 후 재심의 끝에 승인하며 공정위 기업결합 신고 수리 단서 부착.</div>
-          </div>
-          <div style="position:relative; padding-left:22px; padding-bottom:12px; border-left:2px solid var(--line-strong); margin-left:6px;">
-            <span style="position:absolute; left:-6px; top:3px; width:10px; height:10px; border-radius:50%; background:var(--teal); border:2px solid var(--surface);"></span>
-            <div style="font-size:11.5px; font-weight:700; color:var(--teal); font-family:'JetBrains Mono', monospace;">2026.07.28</div>
-            <div style="font-size:13.5px; font-weight:700; color:var(--ink);">SK이터닉스 임시주총 — 기타비상무이사 2명 선임</div>
-            <div style="font-size:12.5px; color:var(--ink-muted); line-height:1.55;">마사히코 가토 · 아비셰크 샤르마 선임, 거래종결일(8.11) 효력 발생. 기존 남기중 · 김재민 사임.</div>
-          </div>
-          <div style="position:relative; padding-left:22px; padding-bottom:12px; border-left:2px solid var(--line-strong); margin-left:6px;">
-            <span style="position:absolute; left:-6px; top:3px; width:10px; height:10px; border-radius:50%; background:var(--teal); border:2px solid var(--surface);"></span>
-            <div style="font-size:11.5px; font-weight:700; color:var(--teal); font-family:'JetBrains Mono', monospace;">2026.08.11</div>
-            <div style="font-size:13.5px; font-weight:700; color:var(--ink);">SK이터닉스 최대주주 변경 — 이클립스 43.10%</div>
-            <div style="font-size:12.5px; color:var(--ink-muted); line-height:1.55;">이클립스가 SK디스커버리 10,455,825주와 한앤코WP 4,225,455주 취득 완료. 최대주주 측 지분 43.15%(김해중 대표 0.05% 포함). SK디스커버리 기본 매매대금 2,514.9억 원(주당 24,052원)으로 종결 조정, 경영성과 연동 조건부 대가 최대 221억 원.김해중 대표 재신임.</div>
-          </div>
-          <div style="position:relative; padding-left:22px; padding-bottom:12px; border-left:2px solid var(--line-strong); margin-left:6px;">
-            <span style="position:absolute; left:-6px; top:3px; width:10px; height:10px; border-radius:50%; background:var(--slate-gray); border:2px solid var(--surface);"></span>
-            <div style="font-size:11.5px; font-weight:700; color:var(--teal); font-family:'JetBrains Mono', monospace;">2026.08.12</div>
-            <div style="font-size:13.5px; font-weight:700; color:var(--ink);">나이스신평, SK이터닉스 단기등급 A3 → A3-</div>
-            <div style="font-size:12.5px; color:var(--ink-muted); line-height:1.55;">SK디스커버리 계열 지원 가능성 반영 1노치 상향이 제거.</div>
-          </div>
-          <div style="position:relative; padding-left:22px; padding-bottom:12px; border-left:2px solid var(--line-strong); margin-left:6px;">
-            <span style="position:absolute; left:-6px; top:3px; width:10px; height:10px; border-radius:50%; background:var(--slate-gray); border:2px solid var(--surface);"></span>
-            <div style="font-size:11.5px; font-weight:700; color:var(--teal); font-family:'JetBrains Mono', monospace;">2026.08.26</div>
-            <div style="font-size:13.5px; font-weight:700; color:var(--ink);">SK이노베이션, 해쌀태양광 지배력 상실 공시</div>
-            <div style="font-size:12.5px; color:var(--ink-muted); line-height:1.55;">의결권 감소·보유주식 일부 양도에 따른 자회사 탈퇴. 재생에너지 SPC 정리가 이어지는 흐름.</div>
-          </div>
-          <div style="position:relative; padding-left:22px; padding-bottom:12px; border-left:2px solid var(--line-strong); margin-left:6px;">
-            <span style="position:absolute; left:-6px; top:3px; width:10px; height:10px; border-radius:50%; background:var(--slate-gray); border:2px solid var(--surface);"></span>
-            <div style="font-size:11.5px; font-weight:700; color:var(--teal); font-family:'JetBrains Mono', monospace;">2026.09.23</div>
-            <div style="font-size:13.5px; font-weight:700; color:var(--ink);">SK에코플랜트 신재생 사업부 매각가 430억 원 확인 (딜사이트)</div>
-            <div style="font-size:12.5px; color:var(--ink-muted); line-height:1.55;">패키지 1조 8,000억 원 중 약 2.4%.</div>
-          </div>
-          <div style="position:relative; padding-left:22px; padding-bottom:12px; border-left:2px solid var(--line-strong); margin-left:6px;">
-            <span style="position:absolute; left:-6px; top:3px; width:10px; height:10px; border-radius:50%; background:var(--slate-gray); border:2px solid var(--surface);"></span>
-            <div style="font-size:11.5px; font-weight:700; color:var(--teal); font-family:'JetBrains Mono', monospace;">2026.10.13 · 12.08</div>
-            <div style="font-size:13.5px; font-weight:700; color:var(--ink);">SK이터닉스 태양광 구조화 — 솔라닉스 6호 · 7호</div>
-            <div style="font-size:12.5px; color:var(--ink-muted); line-height:1.55;">솔라닉스6호 3,203억 원 양도 · 개발용역 431억 원 수주, 솔라닉스7호 태양광 발전자원 113건 1,407억 원 양도. 자산유동화·개발용역 수익 모델.</div>
-          </div>
-          <div style="position:relative; padding-left:22px; padding-bottom:12px; border-left:2px solid var(--line-strong); margin-left:6px;">
-            <span style="position:absolute; left:-6px; top:3px; width:10px; height:10px; border-radius:50%; background:var(--slate-gray); border:2px solid var(--surface);"></span>
-            <div style="font-size:11.5px; font-weight:700; color:var(--teal); font-family:'JetBrains Mono', monospace;">2026.11.11</div>
-            <div style="font-size:13.5px; font-weight:700; color:var(--ink);">Infra Global Investor Awards 2026 — APAC '올해의 재생에너지 거래'</div>
-            <div style="font-size:12.5px; color:var(--ink-muted); line-height:1.55;">SK 측 자문 광장 · Davis Polk, KKR 측 자문 태평양.</div>
-          </div>
-          <div style="position:relative; padding-left:22px; padding-bottom:12px; border-left:2px solid var(--line-strong); margin-left:6px;">
-            <span style="position:absolute; left:-6px; top:3px; width:10px; height:10px; border-radius:50%; background:var(--brass); border:2px solid var(--surface);"></span>
-            <div style="font-size:11.5px; font-weight:700; color:var(--teal); font-family:'JetBrains Mono', monospace;">2026.11.17</div>
-            <div style="font-size:13.5px; font-weight:700; color:var(--ink);">SK이노베이션·KKR, 도시가스 RCPS 2.4조 원 상환 협의 2027년 1월 말로 연장</div>
-            <div style="font-size:12.5px; color:var(--ink-muted); line-height:1.55;">산업부 창구지도로 현물상환 보류. 양측의 10GW 신재생 합작사업이 협의 연장에 영향을 미친 것으로 전해짐.</div>
-          </div>
-          <div style="position:relative; padding-left:22px; padding-bottom:0; border-left:2px solid var(--line-strong); margin-left:6px;">
-            <span style="position:absolute; left:-6px; top:3px; width:10px; height:10px; border-radius:50%; background:var(--accent); border:2px solid var(--surface);"></span>
-            <div style="font-size:11.5px; font-weight:700; color:var(--teal); font-family:'JetBrains Mono', monospace;">2026.12.26 현재</div>
-            <div style="font-size:13.5px; font-weight:700; color:var(--ink);">통합법인 공식 출범 · 잔여 자산 이관 종결 공시 미확인</div>
-            <div style="font-size:12.5px; color:var(--ink-muted); line-height:1.55;">SK이노베이션 E&amp;S·SK에코플랜트 사업 이관과 공정위 기업결합 심사 결과는 공시·보도로 확인되지 않음. 2026년 말 출범 목표 유지 여부 포함 확인 필요.</div>
-          </div>
+        <div style="font-size:12px; font-weight:700; color:var(--ink); margin:16px 0 8px;">4. 예상 시나리오</div>
+        <div style="margin-bottom:6px;">
+          <div style="font-size:13px; font-weight:700; color:var(--ink); margin:0 0 8px;">1. 현행 유지 (KKR 51% 초기 경영권)</div>
+        <svg class="svg-chart" viewBox="0 0 760 196" role="img" aria-label="시나리오 1 현행 유지 — KKR 51% 초기 경영권, SK㈜ 49% 지분투자자, 통합법인이 SK이터닉스·SK이노 E&amp;S·SK에코플랜트·엔솔브 재생에너지 포트폴리오 보유">
+          <rect x="0" y="0" width="760" height="196" rx="8" fill="var(--surface-alt)"/>
+          <rect x="14" y="34" width="200" height="66" rx="6" fill="var(--surface)" stroke="var(--brass)" stroke-width="1.6"/>
+          <text x="114" y="52" text-anchor="middle" fill="var(--brass)" font-size="12.5" font-weight="700">KKR 51%</text>
+          <text x="114" y="67" text-anchor="middle" fill="var(--ink)" font-size="8.8">초기 경영권 · 이사회 주도</text>
+          <text x="114" y="81" text-anchor="middle" fill="var(--ink-muted)" font-size="8">Eclipse Holdco L.P. → 이클립스㈜</text>
+          <text x="114" y="93" text-anchor="middle" fill="var(--ink-muted)" font-size="8">이클립스 통해 지분 취득</text>
+
+          <rect x="264" y="34" width="232" height="66" rx="6" fill="var(--surface)" stroke="var(--accent)" stroke-width="1.8"/>
+          <text x="380" y="52" text-anchor="middle" fill="var(--ink)" font-size="11.2" font-weight="700">통합법인 HoldCo (가칭)</text>
+          <text x="380" y="68" text-anchor="middle" fill="var(--accent)" font-size="9.3" font-weight="700">KKR 51% · SK㈜ 49%</text>
+          <text x="380" y="82" text-anchor="middle" fill="var(--ink-muted)" font-size="8.8">운영 1.7GW → 2031년 10GW</text>
+          <text x="380" y="94" text-anchor="middle" fill="var(--ink-muted)" font-size="8.2">2026년 말 출범 목표</text>
+
+          <rect x="546" y="34" width="200" height="66" rx="6" fill="var(--surface)" stroke="var(--teal)" stroke-width="1.6"/>
+          <text x="646" y="52" text-anchor="middle" fill="var(--teal)" font-size="12.5" font-weight="700">SK㈜ 49%</text>
+          <text x="646" y="67" text-anchor="middle" fill="var(--ink)" font-size="8.8">지분투자 참여</text>
+          <text x="646" y="81" text-anchor="middle" fill="var(--ink-muted)" font-size="8">출자금액 비공개</text>
+          <text x="646" y="93" text-anchor="middle" fill="var(--ink-muted)" font-size="8">초기 경영권 없음</text>
+
+          <line x1="214" y1="67" x2="256" y2="67" stroke="var(--brass)" stroke-width="1.8"/>
+          <polygon points="264,67 255,62 255,72" fill="var(--brass)"/>
+          <text x="239" y="58" text-anchor="middle" fill="var(--brass)" font-size="8.5" font-weight="700">지배</text>
+          <line x1="546" y1="67" x2="504" y2="67" stroke="var(--teal)" stroke-width="1.8"/>
+          <polygon points="496,67 505,62 505,72" fill="var(--teal)"/>
+          <text x="521" y="58" text-anchor="middle" fill="var(--teal)" font-size="8.5" font-weight="700">지분</text>
+
+          <line x1="380" y1="100" x2="380" y2="120" stroke="var(--line-strong)" stroke-width="1.5"/>
+          <polygon points="380,128 375,119 385,119" fill="var(--line-strong)"/>
+          <rect x="140" y="128" width="480" height="44" rx="6" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.3"/>
+          <text x="380" y="146" text-anchor="middle" fill="var(--ink)" font-size="9.4" font-weight="700">재생에너지 포트폴리오 — SK이터닉스 · SK이노 E&amp;S · SK에코플랜트 · 엔솔브</text>
+          <text x="380" y="161" text-anchor="middle" fill="var(--ink-muted)" font-size="8.6">태양광 · 육상·해상풍력 · 연료전지 · ESS (수소 제외)</text>
+
+          <text x="380" y="189" text-anchor="middle" fill="var(--ink-muted)" font-size="8.5">현행 계약 구조 — 초기 경영권 KKR · SK㈜는 지분투자 방식으로 참여 (SK㈜ 보도자료 2026.07.01)</text>
+        </svg>
+        </div>
+        <div style="margin-bottom:6px;">
+          <div style="font-size:13px; font-weight:700; color:var(--ink); margin:16px 0 8px;">2. 추후 SK 경영권 확보 (협상 시) — 협상 가능성 열어둠 · 공시 미확인</div>
+        <svg class="svg-chart" viewBox="0 0 760 196" role="img" aria-label="시나리오 2 추후 SK 경영권 확보 (협상 시) — 가상 시나리오, 경영권 전환 시점·조건은 공시·보도로 확인되지 않음">
+          <rect x="0" y="0" width="760" height="196" rx="8" fill="var(--surface-alt)"/>
+          <rect x="14" y="34" width="200" height="66" rx="6" fill="var(--surface)" stroke="var(--brass)" stroke-width="1.6"/>
+          <text x="114" y="52" text-anchor="middle" fill="var(--brass)" font-size="12" font-weight="700">KKR 51%</text>
+          <text x="114" y="67" text-anchor="middle" fill="var(--ink)" font-size="8.8">지분 보유 (최대주주)</text>
+          <text x="114" y="81" text-anchor="middle" fill="var(--ink-muted)" font-size="8">경영권 — 협상 결과에 따라</text>
+          <text x="114" y="93" text-anchor="middle" fill="var(--ink-muted)" font-size="8">지분율은 그대로 유지</text>
+
+          <rect x="264" y="34" width="232" height="66" rx="6" fill="var(--surface)" stroke="var(--accent)" stroke-width="1.8"/>
+          <text x="380" y="52" text-anchor="middle" fill="var(--ink)" font-size="11.2" font-weight="700">통합법인 HoldCo (가칭)</text>
+          <text x="380" y="68" text-anchor="middle" fill="var(--accent)" font-size="9.3" font-weight="700">KKR 51% · SK㈜ 49%</text>
+          <text x="380" y="82" text-anchor="middle" fill="var(--teal)" font-size="9" font-weight="700">경영권 SK㈜ — 협상 시</text>
+          <text x="380" y="94" text-anchor="middle" fill="var(--ink-muted)" font-size="8.2">전환 시점·조건 공시 미확인</text>
+
+          <rect x="546" y="34" width="200" height="66" rx="6" fill="var(--surface)" stroke="var(--teal)" stroke-width="1.6"/>
+          <text x="646" y="52" text-anchor="middle" fill="var(--teal)" font-size="12" font-weight="700">SK㈜ 49% → 경영권</text>
+          <text x="646" y="67" text-anchor="middle" fill="var(--ink)" font-size="8.6">추후 협상으로 경영권 확보 여지</text>
+          <text x="646" y="81" text-anchor="middle" fill="var(--ink-muted)" font-size="8">SK㈜가 가능성만 열어둠</text>
+          <text x="646" y="93" text-anchor="middle" fill="var(--ink-muted)" font-size="8">(확정된 계약 조건 아님)</text>
+
+          <line x1="214" y1="67" x2="256" y2="67" stroke="var(--brass)" stroke-width="1.8"/>
+          <polygon points="264,67 255,62 255,72" fill="var(--brass)"/>
+          <text x="239" y="58" text-anchor="middle" fill="var(--brass)" font-size="8.5" font-weight="700">지분</text>
+          <line x1="546" y1="67" x2="504" y2="67" stroke="var(--teal)" stroke-width="1.8" stroke-dasharray="4 3"/>
+          <polygon points="496,67 505,62 505,72" fill="var(--teal)"/>
+          <text x="521" y="57" text-anchor="middle" fill="var(--teal)" font-size="7.8" font-weight="700">경영권 협상</text>
+
+          <line x1="380" y1="100" x2="380" y2="120" stroke="var(--line-strong)" stroke-width="1.5"/>
+          <polygon points="380,128 375,119 385,119" fill="var(--line-strong)"/>
+          <rect x="140" y="128" width="480" height="44" rx="6" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.3"/>
+          <text x="380" y="146" text-anchor="middle" fill="var(--ink)" font-size="9.4" font-weight="700">재생에너지 포트폴리오 — SK이터닉스 · SK이노 E&amp;S · SK에코플랜트 · 엔솔브</text>
+          <text x="380" y="161" text-anchor="middle" fill="var(--ink-muted)" font-size="8.6">태양광 · 육상·해상풍력 · 연료전지 · ESS (수소 제외)</text>
+
+          <text x="380" y="189" text-anchor="middle" fill="var(--ink-muted)" font-size="8.5">가상 시나리오 — 경영권 전환 시점·조건은 공시·보도로 확인되지 않음 (2026.12.26) · SK㈜ 보도자료 2026.07.01</text>
+        </svg>
         </div>
 
-        <div style="margin-top:8px; font-size:11px; color:var(--ink-muted); line-height:1.7;">
-          출처: <a href="https://www.sk-inc.com/kr/media/view.aspx?seq=368" target="_blank" rel="noopener" style="color:var(--teal);">SK㈜ 보도자료 2026.07.01</a> ·
+        <div style="font-size:12px; font-weight:700; color:var(--ink); margin:16px 0 8px;">5. 핵심 거래 조건 (통합법인 지분)</div>
+        <div class="data-table-wrap" style="margin-bottom:16px;">
+          <table class="data-table">
+            <thead>
+              <tr><th>구분</th><th>내용</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>발행인 (대상)</strong></td><td>재생에너지 통합법인 'HoldCo'(가칭) — 이클립스㈜</td></tr>
+              <tr><td><strong>주주 구성</strong></td><td>KKR 운용 펀드(Eclipse Holdco L.P. → 이클립스㈜) <strong>51%</strong> · SK㈜ <strong>49%</strong></td></tr>
+              <tr><td><strong>출자금액</strong></td><td>비공개 (통합법인 차입조달·출자금액 공시 미확인)</td></tr>
+              <tr><td><strong>거래 규모</strong></td><td>약 2조 원 (미화 약 13억 달러 · SK㈜ 발표) · 기업가치 약 1조 8,000억 원 추정(기사)</td></tr>
+              <tr><td><strong>경영권</strong></td><td>초기 경영권 <strong>KKR</strong> · 이사회 주도. SK㈜는 지분투자 방식으로 참여하고 추후 협상을 통한 경영권 확보 가능성은 열어둠</td></tr>
+              <tr><td><strong>편입 범위</strong></td><td>수소 제외 — 태양광 · 육상·해상풍력 · 연료전지 · ESS</td></tr>
+              <tr><td><strong>용량 목표</strong></td><td>출범 시점 운영 <strong>1.7GW</strong> → 2031년 <strong>10GW</strong></td></tr>
+              <tr><td><strong>출범 목표</strong></td><td>2026년 말 (공시 미확인)</td></tr>
+              <tr><td><strong>자금조달</strong></td><td>SK디스커버리 지분 취득자금 전액 자기자금(공시) · 패키지 매각대금 약 1조 8,000억 원 안팎(회사 발표 약 2조 원) · SK 유동성 9,000억~1조 원 추정(기사)</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div style="margin-top:12px; padding-top:10px; border-top:1px solid var(--line); font-size:11px; color:var(--ink-muted); line-height:1.8;">
+          출처:
+          <a href="https://www.sk-inc.com/kr/media/view.aspx?seq=368" target="_blank" rel="noopener" style="color:var(--teal);">SK㈜ 보도자료 2026.07.01</a> ·
           <a href="https://www.yna.co.kr/view/AKR20260701087900003" target="_blank" rel="noopener" style="color:var(--teal);">연합뉴스 2026.07.01</a> ·
-          <a href="https://www.sedaily.com/article/20077345" target="_blank" rel="noopener" style="color:var(--teal);">서울경제 2026.08.09</a> ·
-          <a href="https://www.sedaily.com/article/20053944" target="_blank" rel="noopener" style="color:var(--teal);">서울경제 2026.06.10</a> ·
-          <a href="https://news.nate.com/view/20260609n29673" target="_blank" rel="noopener" style="color:var(--teal);">한국경제 2026.06.09</a> ·
-          <a href="https://www.investchosun.com/site/data/html_dir/2026/06/10/2026061080098.html" target="_blank" rel="noopener" style="color:var(--teal);">인베스트조선 2026.06.10</a> ·
-          <a href="https://dealsite.co.kr/articles/169237" target="_blank" rel="noopener" style="color:var(--teal);">딜사이트 2026.09.23</a> ·
+          <a href="https://www.mt.co.kr/industry/2026/07/02/2026070119401413039" target="_blank" rel="noopener" style="color:var(--teal);">머니투데이 2026.07.01</a> ·
           <a href="https://dealsite.co.kr/articles/169456" target="_blank" rel="noopener" style="color:var(--teal);">딜사이트 2026.09.28</a> ·
           <a href="https://dealsite.co.kr/articles/172921" target="_blank" rel="noopener" style="color:var(--teal);">딜사이트 2026.11.18</a> ·
-          <a href="https://www.digitaltoday.co.kr/news/articleView.html?idxno=673599" target="_blank" rel="noopener" style="color:var(--teal);">디지털투데이 2026.06.10</a> ·
-          <a href="https://www.digitaltoday.co.kr/news/articleView.html?idxno=692180" target="_blank" rel="noopener" style="color:var(--teal);">디지털투데이 2026.08.11</a> ·
-          <a href="https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260811800670" target="_blank" rel="noopener" style="color:var(--teal);">SK디스커버리 처분 공시 2026.08.11</a> ·
-          <a href="https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260811800737" target="_blank" rel="noopener" style="color:var(--teal);">SK이터닉스 최대주주변경 2026.08.11</a> ·
-          <a href="https://samara.kr/disclosure/20261113001043" target="_blank" rel="noopener" style="color:var(--teal);">SK이터닉스 분기보고서 2026.09</a> ·
-          <a href="https://www.fnnews.com/news/202608121531328434" target="_blank" rel="noopener" style="color:var(--teal);">파이낸셜뉴스 2026.08.12</a> ·
-          <a href="https://www.mt.co.kr/industry/2026/07/02/2026070119401413039" target="_blank" rel="noopener" style="color:var(--teal);">머니투데이 2026.07.01</a> ·
-          <a href="https://www.hankyung.com/article/202608187193G" target="_blank" rel="noopener" style="color:var(--teal);">한국경제 2026.09.03</a> ·
           <a href="https://www.bkl.co.kr/patent/insight/information/6644" target="_blank" rel="noopener" style="color:var(--teal);">태평양 2026.11.11</a> ·
-          <a href="https://www.dealbook.co.kr/tag/skiteonigseu/" target="_blank" rel="noopener" style="color:var(--teal);">딜북뉴스 SK이터닉스</a> ·
-          <a href="https://fractalpartners.co.kr/ko/blog/news/sk-renewables-kkr" target="_blank" rel="noopener" style="color:var(--teal);">프렉탈파트너스 타임라인</a>
+          <a href="https://www.sedaily.com/article/20077345" target="_blank" rel="noopener" style="color:var(--teal);">서울경제 2026.08.09</a>
         </div>
+      </div>
       </div>
     </div><!-- /deal-holdco -->
 
@@ -2761,6 +3146,26 @@ svg.svg-chart {
     btn.addEventListener("click", function () { showRcps(btn.dataset.rcpsview); });
   });
   showRcps("first");
+})();
+
+// 2-2. HoldCo(이클립스) 세부 탭 (1. 계약 · SK이터닉스 / 2. E&S · 에코플랜트 이관 / 3. 통합법인 (HoldCo))
+(function () {
+  const hcBtns = document.querySelectorAll(".holdco-sub-btn");
+  const hcPanels = document.querySelectorAll(".holdco-sub-panel");
+  function showHoldco(target) {
+    hcBtns.forEach(function (b) {
+      const active = b.dataset.holdcoview === target;
+      b.classList.toggle("active", active);
+      b.setAttribute("aria-selected", active ? "true" : "false");
+    });
+    hcPanels.forEach(function (panel) {
+      panel.style.display = panel.id === "holdco-" + target ? "block" : "none";
+    });
+  }
+  hcBtns.forEach(function (btn) {
+    btn.addEventListener("click", function () { showHoldco(btn.dataset.holdcoview); });
+  });
+  showHoldco("sketernix");
 })();
 
 // 3. 화면 확대/축소 + SVG·이미지 전체화면 확대 모달
