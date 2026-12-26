@@ -19780,7 +19780,7 @@ document.querySelectorAll(".ess-year-btn").forEach(btn => {
     if (t.closest("#svg-zoom-modal")) return;
     const zoomEl = t.closest("svg.svg-chart, img.chart-img");
     if (!zoomEl) return;
-    if (t.closest("[data-plant], .pin-dot, .map-pin, .offshore-pin")) return;
+    if (t.closest("[data-plant], .pin-dot, .map-pin, .offshore-pin, .lng-map-pin")) return;
     if (!modal || !modalStage) return;
     const clone = zoomEl.cloneNode(true);
     clone.removeAttribute("style");
