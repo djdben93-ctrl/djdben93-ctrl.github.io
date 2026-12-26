@@ -6256,6 +6256,22 @@ svg.svg-chart {
 
     <!-- SUBTAB: LNG터미널 -->
     <div id="ind-lng" class="ind-sub-panel">
+      <div class="sub-tabs" id="lng-terminal-tabs" role="tablist" aria-label="LNG터미널 세부 목차" style="flex-wrap:wrap; gap:6px; margin-bottom:14px; scroll-margin-top:132px;">
+        <button class="tab-btn lng-term-btn active" role="tab" aria-selected="true" type="button" data-lngterm="overview" style="padding:7px 12px; font-size:12.5px;">개요 · 현황</button>
+        <button class="tab-btn lng-term-btn" role="tab" aria-selected="false" type="button" data-lngterm="incheon" style="padding:7px 12px; font-size:12.5px;">1. 인천</button>
+        <button class="tab-btn lng-term-btn" role="tab" aria-selected="false" type="button" data-lngterm="pyeongtaek" style="padding:7px 12px; font-size:12.5px;">2. 평택</button>
+        <button class="tab-btn lng-term-btn" role="tab" aria-selected="false" type="button" data-lngterm="tongyeong" style="padding:7px 12px; font-size:12.5px;">3. 통영</button>
+        <button class="tab-btn lng-term-btn" role="tab" aria-selected="false" type="button" data-lngterm="samcheok" style="padding:7px 12px; font-size:12.5px;">4. 삼척</button>
+        <button class="tab-btn lng-term-btn" role="tab" aria-selected="false" type="button" data-lngterm="jeju" style="padding:7px 12px; font-size:12.5px;">5. 제주(애월)</button>
+        <button class="tab-btn lng-term-btn" role="tab" aria-selected="false" type="button" data-lngterm="dangjin" style="padding:7px 12px; font-size:12.5px;">6. 당진</button>
+        <button class="tab-btn lng-term-btn" role="tab" aria-selected="false" type="button" data-lngterm="boryeong" style="padding:7px 12px; font-size:12.5px;">7. 보령</button>
+        <button class="tab-btn lng-term-btn" role="tab" aria-selected="false" type="button" data-lngterm="gwangyang" style="padding:7px 12px; font-size:12.5px;">8. 광양</button>
+        <button class="tab-btn lng-term-btn" role="tab" aria-selected="false" type="button" data-lngterm="ulsan" style="padding:7px 12px; font-size:12.5px;">9. 울산(KET)</button>
+        <button class="tab-btn lng-term-btn" role="tab" aria-selected="false" type="button" data-lngterm="tongyeongeco" style="padding:7px 12px; font-size:12.5px;">10. 통영에코파워</button>
+        <button class="tab-btn lng-term-btn" role="tab" aria-selected="false" type="button" data-lngterm="yeosu" style="padding:7px 12px; font-size:12.5px;">11. 여수(동북아)</button>
+      </div>
+
+      <div id="lng-term-overview" class="lng-term-panel">
       <div class="grid-2">
         <div class="panel-card">
           <div class="chart-header">
@@ -6300,19 +6316,19 @@ svg.svg-chart {
   <text class="kmap-inset-lb" x="320.0" y="19.8" text-anchor="middle" font-size="6.2">울릉도</text>
   <text class="kmap-inset-lb" x="343.0" y="57.0" text-anchor="start" font-size="6.2">독도</text>
   </g>
-  <circle cx="136.2" cy="113.4" r="5.5" fill="var(--teal)" stroke="#fff" stroke-width="1.5"/>
-  <circle cx="147.5" cy="150.4" r="5.5" fill="var(--teal)" stroke="#fff" stroke-width="1.5"/>
-  <circle cx="130.0" cy="148.1" r="5.5" fill="var(--teal)" stroke="#fff" stroke-width="1.5"/>
-  <circle cx="130.0" cy="148.1" r="8.5" fill="none" stroke="var(--teal)" stroke-width="1" stroke-dasharray="2 2"/>
-  <circle cx="129.4" cy="194.4" r="5.5" fill="var(--brass)" stroke="#fff" stroke-width="1.5"/>
-  <circle cx="296.9" cy="114.1" r="5.5" fill="var(--teal)" stroke="#fff" stroke-width="1.5"/>
-  <circle cx="310.1" cy="266.2" r="5.5" fill="var(--brass)" stroke="#fff" stroke-width="1.5"/>
-  <circle cx="250.7" cy="315.6" r="5.5" fill="var(--teal)" stroke="#fff" stroke-width="1.5"/>
-  <circle cx="261.7" cy="315.6" r="5" fill="var(--brass)" stroke="#fff" stroke-width="1.5"/>
-  <circle cx="209.4" cy="311.0" r="5.5" fill="var(--brass)" stroke="#fff" stroke-width="1.5"/>
-  <circle cx="198.8" cy="321.0" r="5.5" fill="var(--brass)" stroke="#fff" stroke-width="1.5"/>
-  <circle cx="198.8" cy="321.0" r="8.5" fill="none" stroke="var(--brass)" stroke-width="1" stroke-dasharray="2 2"/>
-  <circle cx="118.1" cy="421.4" r="5.5" fill="var(--teal)" stroke="#fff" stroke-width="1.5"/>
+  <circle cx="136.2" cy="113.4" r="5.5" fill="var(--teal)" stroke="#fff" stroke-width="1.5" class="lng-map-pin" data-lngpin="incheon" style="cursor:pointer;"><title>1. 인천 터미널</title></circle>
+  <circle cx="147.5" cy="150.4" r="5.5" fill="var(--teal)" stroke="#fff" stroke-width="1.5" class="lng-map-pin" data-lngpin="pyeongtaek" style="cursor:pointer;"><title>2. 평택 터미널</title></circle>
+  <circle cx="130.0" cy="148.1" r="5.5" fill="var(--teal)" stroke="#fff" stroke-width="1.5" class="lng-map-pin" data-lngpin="dangjin" style="cursor:pointer;"><title>6. 당진 터미널 (제5기지)</title></circle>
+  <circle cx="130.0" cy="148.1" r="8.5" fill="none" stroke="var(--teal)" stroke-width="1" stroke-dasharray="2 2" class="lng-map-pin" data-lngpin="dangjin" style="cursor:pointer;"><title>6. 당진 터미널 (제5기지)</title></circle>
+  <circle cx="129.4" cy="194.4" r="5.5" fill="var(--brass)" stroke="#fff" stroke-width="1.5" class="lng-map-pin" data-lngpin="boryeong" style="cursor:pointer;"><title>7. 보령 LNG터미널</title></circle>
+  <circle cx="296.9" cy="114.1" r="5.5" fill="var(--teal)" stroke="#fff" stroke-width="1.5" class="lng-map-pin" data-lngpin="samcheok" style="cursor:pointer;"><title>4. 삼척 터미널</title></circle>
+  <circle cx="310.1" cy="266.2" r="5.5" fill="var(--brass)" stroke="#fff" stroke-width="1.5" class="lng-map-pin" data-lngpin="ulsan" style="cursor:pointer;"><title>9. 울산 코리아에너지터미널 (KET)</title></circle>
+  <circle cx="250.7" cy="315.6" r="5.5" fill="var(--teal)" stroke="#fff" stroke-width="1.5" class="lng-map-pin" data-lngpin="tongyeong" style="cursor:pointer;"><title>3. 통영 터미널</title></circle>
+  <circle cx="261.7" cy="315.6" r="5" fill="var(--brass)" stroke="#fff" stroke-width="1.5" class="lng-map-pin" data-lngpin="tongyeongeco" style="cursor:pointer;"><title>10. 통영에코파워 LNG터미널</title></circle>
+  <circle cx="209.4" cy="311.0" r="5.5" fill="var(--brass)" stroke="#fff" stroke-width="1.5" class="lng-map-pin" data-lngpin="gwangyang" style="cursor:pointer;"><title>8. 광양 LNG터미널</title></circle>
+  <circle cx="198.8" cy="321.0" r="5.5" fill="var(--brass)" stroke="#fff" stroke-width="1.5" class="lng-map-pin" data-lngpin="yeosu" style="cursor:pointer;"><title>11. 여수 동북아LNG허브터미널</title></circle>
+  <circle cx="198.8" cy="321.0" r="8.5" fill="none" stroke="var(--brass)" stroke-width="1" stroke-dasharray="2 2" class="lng-map-pin" data-lngpin="yeosu" style="cursor:pointer;"><title>11. 여수 동북아LNG허브터미널</title></circle>
+  <circle cx="118.1" cy="421.4" r="5.5" fill="var(--teal)" stroke="#fff" stroke-width="1.5" class="lng-map-pin" data-lngpin="jeju" style="cursor:pointer;"><title>5. 제주(애월) 터미널</title></circle>
   <line x1="130.4" y1="109.6" x2="121.6" y2="100.2" stroke="var(--ink-muted)" stroke-width="1.05" stroke-linecap="round" opacity="0.85"/>
   <line x1="125.0" y1="143.8" x2="121.6" y2="132.0" stroke="var(--ink-muted)" stroke-width="1.05" stroke-linecap="round" opacity="0.85"/>
   <line x1="153.2" y1="154.4" x2="159.2" y2="167.0" stroke="var(--ink-muted)" stroke-width="1.05" stroke-linecap="round" opacity="0.85"/>
@@ -6405,6 +6421,737 @@ svg.svg-chart {
           </table>
         </div>
       </div>
+      </div>
+
+      <!-- 터미널별 세부 탭 -->
+      <div id="lng-term-incheon" class="lng-term-panel" style="display:none;">
+        <div class="panel-card">
+          <div class="chart-header" style="margin-bottom:12px;">
+            <div>
+              <span class="sector-tag">한국가스공사 기지 · 1996.10 운전개시</span>
+              <h3 class="chart-title" style="font-size:18px;">1. 인천 터미널</h3>
+            </div>
+            <span class="career-sector-badge">운영 중 · 154만톤 · 세계 최대 저장능력</span>
+          </div>
+
+          <div style="font-size:12px; font-weight:700; color:var(--ink); margin:10px 0 8px;">1. 터미널 개요</div>
+          <div class="data-table-wrap" style="margin-bottom:18px;">
+            <table class="data-table">
+              <tbody>
+                  <tr><th style="width:110px;">운영 주체 · 지분</th><td>한국가스공사 100% (공사 직영)</td></tr>
+                  <tr><th style="width:110px;">위치</th><td>인천광역시 연수구 인천신항대로 960 (인천신항) · 부지 41.8만평</td></tr>
+                  <tr><th style="width:110px;">저장 설비</th><td><strong>154만톤 (348만㎘ · 23기)</strong> — 10만㎘급×10기 · 14만㎘급×2기 · 20만㎘급×11기 (단일 기지 세계 최대)</td></tr>
+                  <tr><th style="width:110px;">기화 · 송출</th><td><strong>6,270 t/h</strong> (고압 ORV 180t×7기·240t×2기, SCV 90t×21기·120t×22기) — 단일 기지 세계 최대 송출능력</td></tr>
+                  <tr><th style="width:110px;">접안 · 하역</th><td>127천톤급 2선좌 (1부두 접안능력 75천톤급→127천톤급 확대 완료, 2025년)</td></tr>
+                  <tr><th style="width:110px;">상업운전</th><td>1996년 10월</td></tr>
+                  <tr><th style="width:110px;">주요 이용사 (TUA)</th><td>해당 없음 — 가스공사가 LNG를 직도입해 도시가스사·발전사에 공급 (제3자 이용계약 없음)</td></tr>
+                  <tr><th style="width:110px;">확장 · 증설</th><td>1부두 접안능력 확대 완료(2025) · 제16차 수급계획상 추가 저장탱크 없음</td></tr>
+                  <tr><th style="width:110px;">운영 현황</th><td>수도권 천연가스 사용량의 약 65% 공급(2024.06 언론 기준) · 인천기지는 2021년부터 통합 대드론 시스템 운영</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div style="font-size:12px; font-weight:700; color:var(--ink); margin:14px 0 10px;">2. 타임라인</div>
+          <div style="padding:6px 4px;">
+            <div style="position:relative; padding-left:22px; padding-bottom:14px; border-left:2px solid var(--line-strong); margin-left:6px;">
+              <span style="position:absolute; left:-6px; top:3px; width:10px; height:10px; border-radius:50%; background:var(--brass); border:2px solid var(--surface);"></span>
+              <div style="font-size:11.5px; font-weight:700; color:var(--teal); font-family:'JetBrains Mono', monospace; margin-bottom:2px;">1996.10</div>
+              <div style="font-size:13.5px; font-weight:700; color:var(--ink); margin-bottom:3px;">상업운전 개시</div>
+              <div style="font-size:12.5px; color:var(--ink-muted); line-height:1.55;">평택기지(1986)에 이어 두 번째 LNG 생산기지로 운영을 시작.</div>
+            </div>
+            <div style="position:relative; padding-left:22px; padding-bottom:14px; border-left:2px solid var(--line-strong); margin-left:6px;">
+              <span style="position:absolute; left:-6px; top:3px; width:10px; height:10px; border-radius:50%; background:var(--brass); border:2px solid var(--surface);"></span>
+              <div style="font-size:11.5px; font-weight:700; color:var(--teal); font-family:'JetBrains Mono', monospace; margin-bottom:2px;">2024.06</div>
+              <div style="font-size:13.5px; font-weight:700; color:var(--ink); margin-bottom:3px;">세계 최대 저장능력 기지</div>
+              <div style="font-size:12.5px; color:var(--ink-muted); line-height:1.55;">7.5만톤급·12.7만톤급 LNG선 2척 동시 접안, 수도권 천연가스 사용량의 약 65%를 공급.</div>
+            </div>
+            <div style="position:relative; padding-left:22px; padding-bottom:14px; border-left:2px solid var(--line-strong); margin-left:6px;">
+              <span style="position:absolute; left:-6px; top:3px; width:10px; height:10px; border-radius:50%; background:var(--brass); border:2px solid var(--surface);"></span>
+              <div style="font-size:11.5px; font-weight:700; color:var(--teal); font-family:'JetBrains Mono', monospace; margin-bottom:2px;">2025</div>
+              <div style="font-size:13.5px; font-weight:700; color:var(--ink); margin-bottom:3px;">1부두 접안능력 확대 완료</div>
+              <div style="font-size:12.5px; color:var(--ink-muted); line-height:1.55;">7만5천톤급→12만7천톤급으로 접안능력 확대(제16차 장기 천연가스 수급계획).</div>
+            </div>
+            <div style="position:relative; padding-left:22px; padding-bottom:0; border-left:2px solid var(--line-strong); margin-left:6px;">
+              <span style="position:absolute; left:-6px; top:3px; width:10px; height:10px; border-radius:50%; background:var(--teal); border:2px solid var(--surface);"></span>
+              <div style="font-size:11.5px; font-weight:700; color:var(--teal); font-family:'JetBrains Mono', monospace; margin-bottom:2px;">2026.03.01</div>
+              <div style="font-size:13.5px; font-weight:700; color:var(--ink); margin-bottom:3px;">저장탱크 23기 · 348만㎘</div>
+              <div style="font-size:12.5px; color:var(--ink-muted); line-height:1.55;">저장탱크 23기 348만㎘, 기화·송출 6,270 t/h (한국가스공사 생산현황).</div>
+            </div>
+          </div>
+
+          <div style="margin-top:14px; font-size:11px; color:var(--ink-muted); line-height:1.7;">출처: <a href="https://www.kogas.or.kr/site/koGas/1030303000000" target="_blank" rel="noopener noreferrer" style="color:var(--teal);">한국가스공사 생산현황 (2026.3.1 기준)</a> · <a href="https://kesis.keei.re.kr/boardDownload.es?bid=0028&amp;list_no=2543&amp;seq=1" target="_blank" rel="noopener noreferrer" style="color:var(--teal);">제16차 장기 천연가스 수급계획 (2026.07)</a> · <a href="https://www.newspim.com/news/view/20240629000168" target="_blank" rel="noopener noreferrer" style="color:var(--teal);">뉴스핌 인천기지 르포 (2024.06.30)</a></div>
+        </div>
+      </div>
+
+      <div id="lng-term-pyeongtaek" class="lng-term-panel" style="display:none;">
+        <div class="panel-card">
+          <div class="chart-header" style="margin-bottom:12px;">
+            <div>
+              <span class="sector-tag">한국가스공사 기지 · 1986.11 운전개시 (국내 최초)</span>
+              <h3 class="chart-title" style="font-size:18px;">2. 평택 터미널</h3>
+            </div>
+            <span class="career-sector-badge">운영 중 · 150만톤</span>
+          </div>
+
+          <div style="font-size:12px; font-weight:700; color:var(--ink); margin:10px 0 8px;">1. 터미널 개요</div>
+          <div class="data-table-wrap" style="margin-bottom:18px;">
+            <table class="data-table">
+              <tbody>
+                  <tr><th style="width:110px;">운영 주체 · 지분</th><td>한국가스공사 100% (공사 직영)</td></tr>
+                  <tr><th style="width:110px;">위치</th><td>경기도 평택시 포승읍 남양만로 175-88 · 부지 40.3만평</td></tr>
+                  <tr><th style="width:110px;">저장 설비</th><td><strong>150만톤 (336만㎘ · 23기)</strong> — 10만㎘급×10기 · 14만㎘급×4기 · 20만㎘급×9기</td></tr>
+                  <tr><th style="width:110px;">기화 · 송출</th><td><strong>4,680 t/h</strong> (고압 ORV 180t×13기, SCV 90t×10기·120t×12기) · 저압 ORV 90t×3기 별도</td></tr>
+                  <tr><th style="width:110px;">접안 · 하역</th><td>75천톤급 1선좌 · 127천톤급 1선좌 (1부두 접안능력 확대 추진, 2027년)</td></tr>
+                  <tr><th style="width:110px;">상업운전</th><td>1986년 11월 (국내 최초)</td></tr>
+                  <tr><th style="width:110px;">주요 이용사 (TUA)</th><td>해당 없음 — 가스공사가 LNG를 직도입해 도시가스사·발전사에 공급 (제3자 이용계약 없음)</td></tr>
+                  <tr><th style="width:110px;">확장 · 증설</th><td>1부두 접안능력 확대 추진(2027년, 제16차 수급계획) · 추가 저장탱크 없음</td></tr>
+                  <tr><th style="width:110px;">운영 현황</th><td>인천기지와 함께 단일 기지 세계 최대급 LNG 저장시설 (국내 첫 상업운전 기지)</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div style="font-size:12px; font-weight:700; color:var(--ink); margin:14px 0 10px;">2. 타임라인</div>
+          <div style="padding:6px 4px;">
+            <div style="position:relative; padding-left:22px; padding-bottom:14px; border-left:2px solid var(--line-strong); margin-left:6px;">
+              <span style="position:absolute; left:-6px; top:3px; width:10px; height:10px; border-radius:50%; background:var(--brass); border:2px solid var(--surface);"></span>
+              <div style="font-size:11.5px; font-weight:700; color:var(--teal); font-family:'JetBrains Mono', monospace; margin-bottom:2px;">1986.11</div>
+              <div style="font-size:13.5px; font-weight:700; color:var(--ink); margin-bottom:3px;">국내 최초 LNG 생산기지 상업운전</div>
+              <div style="font-size:12.5px; color:var(--ink-muted); line-height:1.55;">평택기지 준공으로 국내 천연가스 시대 개시.</div>
+            </div>
+            <div style="position:relative; padding-left:22px; padding-bottom:14px; border-left:2px solid var(--line-strong); margin-left:6px;">
+              <span style="position:absolute; left:-6px; top:3px; width:10px; height:10px; border-radius:50%; background:var(--brass); border:2px solid var(--surface);"></span>
+              <div style="font-size:11.5px; font-weight:700; color:var(--teal); font-family:'JetBrains Mono', monospace; margin-bottom:2px;">2025.12</div>
+              <div style="font-size:13.5px; font-weight:700; color:var(--ink); margin-bottom:3px;">제16차 수급계획 반영</div>
+              <div style="font-size:12.5px; color:var(--ink-muted); line-height:1.55;">평택기지 저장탱크 23기 150만톤·2선좌, 1부두 접안능력 확대(7.5만→12.7만톤급)는 2027년 추진.</div>
+            </div>
+            <div style="position:relative; padding-left:22px; padding-bottom:0; border-left:2px solid var(--line-strong); margin-left:6px;">
+              <span style="position:absolute; left:-6px; top:3px; width:10px; height:10px; border-radius:50%; background:var(--teal); border:2px solid var(--surface);"></span>
+              <div style="font-size:11.5px; font-weight:700; color:var(--teal); font-family:'JetBrains Mono', monospace; margin-bottom:2px;">2026.03.01</div>
+              <div style="font-size:13.5px; font-weight:700; color:var(--ink); margin-bottom:3px;">저장탱크 23기 · 336만㎘</div>
+              <div style="font-size:12.5px; color:var(--ink-muted); line-height:1.55;">저장탱크 23기 336만㎘, 기화·송출 4,680 t/h (한국가스공사 생산현황).</div>
+            </div>
+          </div>
+
+          <div style="margin-top:14px; font-size:11px; color:var(--ink-muted); line-height:1.7;">출처: <a href="https://www.kogas.or.kr/site/koGas/1030303000000" target="_blank" rel="noopener noreferrer" style="color:var(--teal);">한국가스공사 생산현황 (2026.3.1 기준)</a> · <a href="https://kesis.keei.re.kr/boardDownload.es?bid=0028&amp;list_no=2543&amp;seq=1" target="_blank" rel="noopener noreferrer" style="color:var(--teal);">제16차 장기 천연가스 수급계획 (2026.07)</a></div>
+        </div>
+      </div>
+
+      <div id="lng-term-tongyeong" class="lng-term-panel" style="display:none;">
+        <div class="panel-card">
+          <div class="chart-header" style="margin-bottom:12px;">
+            <div>
+              <span class="sector-tag">한국가스공사 기지 · 2002.9 운전개시</span>
+              <h3 class="chart-title" style="font-size:18px;">3. 통영 터미널</h3>
+            </div>
+            <span class="career-sector-badge">운영 중 · 116만톤</span>
+          </div>
+
+          <div style="font-size:12px; font-weight:700; color:var(--ink); margin:10px 0 8px;">1. 터미널 개요</div>
+          <div class="data-table-wrap" style="margin-bottom:18px;">
+            <table class="data-table">
+              <tbody>
+                  <tr><th style="width:110px;">운영 주체 · 지분</th><td>한국가스공사 100% (공사 직영)</td></tr>
+                  <tr><th style="width:110px;">위치</th><td>경상남도 통영시 광도면 안정로 770 (안정국가산업단지) · 부지 34만평</td></tr>
+                  <tr><th style="width:110px;">저장 설비</th><td><strong>116만톤 (262만㎘ · 17기)</strong> — 14만㎘급×13기 · 20만㎘급×4기</td></tr>
+                  <tr><th style="width:110px;">기화 · 송출</th><td><strong>3,030 t/h</strong> (고압 ORV 180t×12기, SCV 90t×3기·120t×5기)</td></tr>
+                  <tr><th style="width:110px;">접안 · 하역</th><td>75천톤급 1선좌 · 127천톤급 1선좌 (1부두 접안능력 확대 2026년)</td></tr>
+                  <tr><th style="width:110px;">상업운전</th><td>2002년 9월</td></tr>
+                  <tr><th style="width:110px;">주요 이용사 (TUA)</th><td>해당 없음 — 가스공사가 LNG를 직도입해 도시가스사·발전사에 공급 (제3자 이용계약 없음) · 인접 통영에코파워(발전사) LNG 저장탱크·직배관 연계</td></tr>
+                  <tr><th style="width:110px;">확장 · 증설</th><td>1부두 접안능력 확대(2026년) · 통영에코파워 LNG 저장탱크(1기) 포함 통합운영</td></tr>
+                  <tr><th style="width:110px;">운영 현황</th><td>가스공사 제어실이 자체 탱크와 통영에코파워 LNG 저장탱크 1기를 통합 운영</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div style="font-size:12px; font-weight:700; color:var(--ink); margin:14px 0 10px;">2. 타임라인</div>
+          <div style="padding:6px 4px;">
+            <div style="position:relative; padding-left:22px; padding-bottom:14px; border-left:2px solid var(--line-strong); margin-left:6px;">
+              <span style="position:absolute; left:-6px; top:3px; width:10px; height:10px; border-radius:50%; background:var(--brass); border:2px solid var(--surface);"></span>
+              <div style="font-size:11.5px; font-weight:700; color:var(--teal); font-family:'JetBrains Mono', monospace; margin-bottom:2px;">2002.09</div>
+              <div style="font-size:13.5px; font-weight:700; color:var(--ink); margin-bottom:3px;">상업운전 개시</div>
+              <div style="font-size:12.5px; color:var(--ink-muted); line-height:1.55;">영남권 천연가스 공급 기지로 운영 개시.</div>
+            </div>
+            <div style="position:relative; padding-left:22px; padding-bottom:14px; border-left:2px solid var(--line-strong); margin-left:6px;">
+              <span style="position:absolute; left:-6px; top:3px; width:10px; height:10px; border-radius:50%; background:var(--brass); border:2px solid var(--surface);"></span>
+              <div style="font-size:11.5px; font-weight:700; color:var(--teal); font-family:'JetBrains Mono', monospace; margin-bottom:2px;">2020.11</div>
+              <div style="font-size:13.5px; font-weight:700; color:var(--ink); margin-bottom:3px;">통영에코파워 가스공사 제조시설이용 합의</div>
+              <div style="font-size:12.5px; color:var(--ink-muted); line-height:1.55;">통영에코파워가 직도입 LNG를 가스공사 통영기지 제1·2 하역부두·기화송출설비로 하역·송출하고, 자체 저장탱크 1기를 통합운영.</div>
+            </div>
+            <div style="position:relative; padding-left:22px; padding-bottom:14px; border-left:2px solid var(--line-strong); margin-left:6px;">
+              <span style="position:absolute; left:-6px; top:3px; width:10px; height:10px; border-radius:50%; background:var(--brass); border:2px solid var(--surface);"></span>
+              <div style="font-size:11.5px; font-weight:700; color:var(--teal); font-family:'JetBrains Mono', monospace; margin-bottom:2px;">2025.04</div>
+              <div style="font-size:13.5px; font-weight:700; color:var(--ink); margin-bottom:3px;">1부두 접안능력 증대 검토·인허가 용역 발주</div>
+              <div style="font-size:12.5px; color:var(--ink-muted); line-height:1.55;">한국가스공사, 통영기지 1부두 접안능력 증대 검토 및 인허가 용역 공고(추정 4.6억 원).</div>
+            </div>
+            <div style="position:relative; padding-left:22px; padding-bottom:0; border-left:2px solid var(--line-strong); margin-left:6px;">
+              <span style="position:absolute; left:-6px; top:3px; width:10px; height:10px; border-radius:50%; background:var(--teal); border:2px solid var(--surface);"></span>
+              <div style="font-size:11.5px; font-weight:700; color:var(--teal); font-family:'JetBrains Mono', monospace; margin-bottom:2px;">2026</div>
+              <div style="font-size:13.5px; font-weight:700; color:var(--ink); margin-bottom:3px;">1부두 접안능력 확대 예정</div>
+              <div style="font-size:12.5px; color:var(--ink-muted); line-height:1.55;">제16차 장기 천연가스 수급계획상 통영 1부두 접안능력 확대 2026년 추진.</div>
+            </div>
+          </div>
+
+          <div style="margin-top:14px; font-size:11px; color:var(--ink-muted); line-height:1.7;">출처: <a href="https://www.kogas.or.kr/site/koGas/1030303000000" target="_blank" rel="noopener noreferrer" style="color:var(--teal);">한국가스공사 생산현황 (2026.3.1 기준)</a> · <a href="https://kesis.keei.re.kr/boardDownload.es?bid=0028&amp;list_no=2543&amp;seq=1" target="_blank" rel="noopener noreferrer" style="color:var(--teal);">제16차 장기 천연가스 수급계획 (2026.07)</a> · <a href="https://www.energy-news.co.kr/news/articleView.html?idxno=206995" target="_blank" rel="noopener noreferrer" style="color:var(--teal);">에너지신문 통영에코파워 상업운전 (2024.10.30)</a></div>
+        </div>
+      </div>
+
+      <div id="lng-term-samcheok" class="lng-term-panel" style="display:none;">
+        <div class="panel-card">
+          <div class="chart-header" style="margin-bottom:12px;">
+            <div>
+              <span class="sector-tag">한국가스공사 기지 · 2014.7 운전개시</span>
+              <h3 class="chart-title" style="font-size:18px;">4. 삼척 터미널</h3>
+            </div>
+            <span class="career-sector-badge">운영 중 · 116만톤</span>
+          </div>
+
+          <div style="font-size:12px; font-weight:700; color:var(--ink); margin:10px 0 8px;">1. 터미널 개요</div>
+          <div class="data-table-wrap" style="margin-bottom:18px;">
+            <table class="data-table">
+              <tbody>
+                  <tr><th style="width:110px;">운영 주체 · 지분</th><td>한국가스공사 100% (공사 직영)</td></tr>
+                  <tr><th style="width:110px;">위치</th><td>강원특별자치도 삼척시 원덕읍 호산해변길 18 · 부지 26.4만평</td></tr>
+                  <tr><th style="width:110px;">저장 설비</th><td><strong>116만톤 (261만㎘ · 12기)</strong> — 20만㎘급×9기 · 27만㎘급×3기</td></tr>
+                  <tr><th style="width:110px;">기화 · 송출</th><td><strong>1,320 t/h</strong> (고압 ORV 180t×6기, SCV 120t×2기)</td></tr>
+                  <tr><th style="width:110px;">접안 · 하역</th><td>127천톤급 1선좌</td></tr>
+                  <tr><th style="width:110px;">상업운전</th><td>2014년 7월</td></tr>
+                  <tr><th style="width:110px;">주요 이용사 (TUA)</th><td>해당 없음 — 가스공사가 LNG를 직도입해 도시가스사·발전사에 공급 (제3자 이용계약 없음)</td></tr>
+                  <tr><th style="width:110px;">확장 · 증설</th><td>제16차 수급계획상 국가 비축기지 활용 검토 · 액체수소 실증 인수기지 유치(2026.02 선정)</td></tr>
+                  <tr><th style="width:110px;">운영 현황</th><td>삼척기지 이후 12년 만의 신규 기지인 당진기지 시운전 노하우 공유(2026.04 워크숍) · 2026.01 대드론 시스템 구축 입찰</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div style="font-size:12px; font-weight:700; color:var(--ink); margin:14px 0 10px;">2. 타임라인</div>
+          <div style="padding:6px 4px;">
+            <div style="position:relative; padding-left:22px; padding-bottom:14px; border-left:2px solid var(--line-strong); margin-left:6px;">
+              <span style="position:absolute; left:-6px; top:3px; width:10px; height:10px; border-radius:50%; background:var(--brass); border:2px solid var(--surface);"></span>
+              <div style="font-size:11.5px; font-weight:700; color:var(--teal); font-family:'JetBrains Mono', monospace; margin-bottom:2px;">2014.07</div>
+              <div style="font-size:13.5px; font-weight:700; color:var(--ink); margin-bottom:3px;">상업운전 개시</div>
+              <div style="font-size:12.5px; color:var(--ink-muted); line-height:1.55;">동해권 천연가스 공급 기지로 운영 개시(저장탱크 12기 261만㎘).</div>
+            </div>
+            <div style="position:relative; padding-left:22px; padding-bottom:14px; border-left:2px solid var(--line-strong); margin-left:6px;">
+              <span style="position:absolute; left:-6px; top:3px; width:10px; height:10px; border-radius:50%; background:var(--brass); border:2px solid var(--surface);"></span>
+              <div style="font-size:11.5px; font-weight:700; color:var(--teal); font-family:'JetBrains Mono', monospace; margin-bottom:2px;">2026.01</div>
+              <div style="font-size:13.5px; font-weight:700; color:var(--ink); margin-bottom:3px;">대드론 시스템 구축 입찰</div>
+              <div style="font-size:12.5px; color:var(--ink-muted); line-height:1.55;">평택·삼척기지 대드론 시스템 구축 입찰(두 곳 합산 예상 35억 원).</div>
+            </div>
+            <div style="position:relative; padding-left:22px; padding-bottom:14px; border-left:2px solid var(--line-strong); margin-left:6px;">
+              <span style="position:absolute; left:-6px; top:3px; width:10px; height:10px; border-radius:50%; background:var(--brass); border:2px solid var(--surface);"></span>
+              <div style="font-size:11.5px; font-weight:700; color:var(--teal); font-family:'JetBrains Mono', monospace; margin-bottom:2px;">2026.02.27</div>
+              <div style="font-size:13.5px; font-weight:700; color:var(--ink); margin-bottom:3px;">액체수소 실증 인수기지 선정</div>
+              <div style="font-size:12.5px; color:var(--ink-muted); line-height:1.55;">국토부 '글로벌 액체수소 공급 인프라 건설 기술개발 사업' 실증지로 삼척 선정 — 국비 2,668억 원, 하루 5t 수소액화플랜트·4,000㎥(280t) 저장·하역 실증터미널, 2028년 착공·2034년 실증 완료 목표.</div>
+            </div>
+            <div style="position:relative; padding-left:22px; padding-bottom:0; border-left:2px solid var(--line-strong); margin-left:6px;">
+              <span style="position:absolute; left:-6px; top:3px; width:10px; height:10px; border-radius:50%; background:var(--teal); border:2px solid var(--surface);"></span>
+              <div style="font-size:11.5px; font-weight:700; color:var(--teal); font-family:'JetBrains Mono', monospace; margin-bottom:2px;">2026.09</div>
+              <div style="font-size:13.5px; font-weight:700; color:var(--ink); margin-bottom:3px;">액체수소 저장탱크·적하역 기술개발 착수</div>
+              <div style="font-size:12.5px; color:var(--ink-muted); line-height:1.55;">국토부 1단계 사업(국비 290억·총사업비 410억, 2026~2029) — 200㎥(약 14t) 저장탱크·2인치 로딩암 국산화, 14개 기관 컨소시엄(GS건설 주관).</div>
+            </div>
+          </div>
+
+          <div style="margin-top:14px; font-size:11px; color:var(--ink-muted); line-height:1.7;">출처: <a href="https://www.kogas.or.kr/site/koGas/1030303000000" target="_blank" rel="noopener noreferrer" style="color:var(--teal);">한국가스공사 생산현황 (2026.3.1 기준)</a> · <a href="https://kesis.keei.re.kr/boardDownload.es?bid=0028&amp;list_no=2543&amp;seq=1" target="_blank" rel="noopener noreferrer" style="color:var(--teal);">제16차 장기 천연가스 수급계획 (2026.07)</a> · <a href="https://www.yna.co.kr/view/AKR20260227120500062" target="_blank" rel="noopener noreferrer" style="color:var(--teal);">연합뉴스 액체수소 인수기지 삼척 선정 (2026.02.27)</a> · <a href="https://www.igasnet.com/news/articleView.html?idxno=30663" target="_blank" rel="noopener noreferrer" style="color:var(--teal);">온라인가스저널 (2026.09.02)</a></div>
+        </div>
+      </div>
+
+      <div id="lng-term-jeju" class="lng-term-panel" style="display:none;">
+        <div class="panel-card">
+          <div class="chart-header" style="margin-bottom:12px;">
+            <div>
+              <span class="sector-tag">한국가스공사 기지 · 2019.10 운전개시</span>
+              <h3 class="chart-title" style="font-size:18px;">5. 제주(애월) 터미널</h3>
+            </div>
+            <span class="career-sector-badge">운영 중 · 4만톤</span>
+          </div>
+
+          <div style="font-size:12px; font-weight:700; color:var(--ink); margin:10px 0 8px;">1. 터미널 개요</div>
+          <div class="data-table-wrap" style="margin-bottom:18px;">
+            <table class="data-table">
+              <tbody>
+                  <tr><th style="width:110px;">운영 주체 · 지분</th><td>한국가스공사 100% (공사 직영)</td></tr>
+                  <tr><th style="width:110px;">위치</th><td>제주특별자치도 제주시 애월읍 애월해안로 59-38 · 부지 2.3만평</td></tr>
+                  <tr><th style="width:110px;">저장 설비</th><td><strong>4만톤 (9만㎘ · 2기)</strong> — 4.5만㎘급×2기</td></tr>
+                  <tr><th style="width:110px;">기화 · 송출</th><td><strong>120 t/h</strong> (SCV 60t×1기, AAV 15t×4기) → 증설(60t/h) 시 180 t/h</td></tr>
+                  <tr><th style="width:110px;">접안 · 하역</th><td>6.5천톤급 1선좌</td></tr>
+                  <tr><th style="width:110px;">상업운전</th><td>2019년 10월</td></tr>
+                  <tr><th style="width:110px;">주요 이용사 (TUA)</th><td>해당 없음 — 가스공사가 LNG를 직도입해 도시가스사·발전사에 공급 (제3자 이용계약 없음) · 제주 전용 LNG선 'SM JEJU LNG 1호'로 통영기지에서 공급</td></tr>
+                  <tr><th style="width:110px;">확장 · 증설</th><td>기화송출설비 +60t/h 증설(2028년까지) — 2026.05 입찰 공고, 2026.06 재공고(추정 99.7억 원)</td></tr>
+                  <tr><th style="width:110px;">운영 현황</th><td>연간 약 35만톤 공급 계획(도시가스 12만톤 + 발전용 23만톤) · 주배관 약 81㎞</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div style="font-size:12px; font-weight:700; color:var(--ink); margin:14px 0 10px;">2. 타임라인</div>
+          <div style="padding:6px 4px;">
+            <div style="position:relative; padding-left:22px; padding-bottom:14px; border-left:2px solid var(--line-strong); margin-left:6px;">
+              <span style="position:absolute; left:-6px; top:3px; width:10px; height:10px; border-radius:50%; background:var(--brass); border:2px solid var(--surface);"></span>
+              <div style="font-size:11.5px; font-weight:700; color:var(--teal); font-family:'JetBrains Mono', monospace; margin-bottom:2px;">2019.09.24</div>
+              <div style="font-size:13.5px; font-weight:700; color:var(--ink); margin-bottom:3px;">제주 전용 LNG선 첫 입항</div>
+              <div style="font-size:12.5px; color:var(--ink-muted); line-height:1.55;">SM JEJU LNG 1호가 애월항 제주 LNG기지에 처음 입항(통영기지에서 공급).</div>
+            </div>
+            <div style="position:relative; padding-left:22px; padding-bottom:14px; border-left:2px solid var(--line-strong); margin-left:6px;">
+              <span style="position:absolute; left:-6px; top:3px; width:10px; height:10px; border-radius:50%; background:var(--brass); border:2px solid var(--surface);"></span>
+              <div style="font-size:11.5px; font-weight:700; color:var(--teal); font-family:'JetBrains Mono', monospace; margin-bottom:2px;">2019.10</div>
+              <div style="font-size:13.5px; font-weight:700; color:var(--ink); margin-bottom:3px;">상업운전 개시</div>
+              <div style="font-size:12.5px; color:var(--ink-muted); line-height:1.55;">4.5만㎘ 저장탱크 2기(9만㎘)와 기화송출설비(120 t/h), 주배관 약 81㎞ 준공.</div>
+            </div>
+            <div style="position:relative; padding-left:22px; padding-bottom:14px; border-left:2px solid var(--line-strong); margin-left:6px;">
+              <span style="position:absolute; left:-6px; top:3px; width:10px; height:10px; border-radius:50%; background:var(--brass); border:2px solid var(--surface);"></span>
+              <div style="font-size:11.5px; font-weight:700; color:var(--teal); font-family:'JetBrains Mono', monospace; margin-bottom:2px;">2026.05~07</div>
+              <div style="font-size:13.5px; font-weight:700; color:var(--ink); margin-bottom:3px;">기화송출설비 증설공사 입찰</div>
+              <div style="font-size:12.5px; color:var(--ink-muted); line-height:1.55;">한국가스공사 제주LNG본부, 제주기지 기화송출설비 증설공사 공고(2026.05.11, 추정 99.7억 원) → 2026.06.26 재공고·7.13 개찰.</div>
+            </div>
+            <div style="position:relative; padding-left:22px; padding-bottom:0; border-left:2px solid var(--line-strong); margin-left:6px;">
+              <span style="position:absolute; left:-6px; top:3px; width:10px; height:10px; border-radius:50%; background:var(--teal); border:2px solid var(--surface);"></span>
+              <div style="font-size:11.5px; font-weight:700; color:var(--teal); font-family:'JetBrains Mono', monospace; margin-bottom:2px;">2028</div>
+              <div style="font-size:13.5px; font-weight:700; color:var(--ink); margin-bottom:3px;">기화송출 180 t/h 목표</div>
+              <div style="font-size:12.5px; color:var(--ink-muted); line-height:1.55;">제16차 장기 천연가스 수급계획상 제주기지 기화송출설비 60 t/h 증설 포함.</div>
+            </div>
+          </div>
+
+          <div style="margin-top:14px; font-size:11px; color:var(--ink-muted); line-height:1.7;">출처: <a href="https://www.kogas.or.kr/site/koGas/1030303000000" target="_blank" rel="noopener noreferrer" style="color:var(--teal);">한국가스공사 생산현황 (2026.3.1 기준)</a> · <a href="https://kesis.keei.re.kr/boardDownload.es?bid=0028&amp;list_no=2543&amp;seq=1" target="_blank" rel="noopener noreferrer" style="color:var(--teal);">제16차 장기 천연가스 수급계획 (2026.07)</a> · <a href="https://www.gasnews.com/news/articleView.html?idxno=88795" target="_blank" rel="noopener noreferrer" style="color:var(--teal);">가스신문 제주기지 현장 (2019.10.04)</a> · <a href="https://www.modoobid.co.kr/bid/2606262026062607/2026" target="_blank" rel="noopener noreferrer" style="color:var(--teal);">제주기지 기화송출설비 증설공사 재공고 (2026.06.26)</a></div>
+        </div>
+      </div>
+
+      <div id="lng-term-dangjin" class="lng-term-panel" style="display:none;">
+        <div class="panel-card">
+          <div class="chart-header" style="margin-bottom:12px;">
+            <div>
+              <span class="sector-tag">한국가스공사 제5기지 · 건설 중 (1단계 '27.5 준공 목표)</span>
+              <h3 class="chart-title" style="font-size:18px;">6. 당진 터미널 (제5기지)</h3>
+            </div>
+            <span class="career-sector-badge">건설 중 · 2027.5 1단계 준공 목표 · 총 120만톤</span>
+          </div>
+
+          <div style="font-size:12px; font-weight:700; color:var(--ink); margin:10px 0 8px;">1. 터미널 개요</div>
+          <div class="data-table-wrap" style="margin-bottom:18px;">
+            <table class="data-table">
+              <tbody>
+                  <tr><th style="width:110px;">운영 주체 · 지분</th><td>한국가스공사 100% (공사 직영 예정)</td></tr>
+                  <tr><th style="width:110px;">위치</th><td>충청남도 당진시 석문면 산단8로 60 (석문국가산업단지) · 부지 약 89만㎡(26.7만평)</td></tr>
+                  <tr><th style="width:110px;">저장 설비</th><td>1단계 <strong>27만㎘급×4기</strong> (총 10기 <strong>120만톤</strong> 계획: 1단계 4기·2단계 3기·3단계 3기)</td></tr>
+                  <tr><th style="width:110px;">기화 · 송출</th><td>1단계 <strong>1,560 t/h</strong> (해수식 180t/h×4기, 연소식 120t/h×7기)</td></tr>
+                  <tr><th style="width:110px;">접안 · 하역</th><td>27만㎘급 LNG선 접안 1선좌 · 하역암(Unloading Arm) 1식</td></tr>
+                  <tr><th style="width:110px;">상업운전</th><td>미개시 (1단계 2027년 5월 준공 목표 · 2단계 2029년 12월 · 3단계 2033년)</td></tr>
+                  <tr><th style="width:110px;">주요 이용사 (TUA)</th><td>해당 없음 — 가스공사가 LNG를 직도입해 도시가스사·발전사에 공급 (제3자 이용계약 없음)</td></tr>
+                  <tr><th style="width:110px;">확장 · 증설</th><td>1단계 4기('27.5) → 2단계 3기('29.12) → 3단계 3기('33) → 총 10기 120만톤 (2038년 887만톤의 13.5%)</td></tr>
+                  <tr><th style="width:110px;">운영 현황</th><td>총사업비 약 3조 3,000억 원 · 2026.09.01 가스기술공사 시운전 인력 18명 투입 · 2026.10.28~12.04 제작사 현장교육 117시간 · 2025.12.30 통합 AI센터 개소</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div style="font-size:12px; font-weight:700; color:var(--ink); margin:14px 0 10px;">2. 타임라인</div>
+          <div style="padding:6px 4px;">
+            <div style="position:relative; padding-left:22px; padding-bottom:14px; border-left:2px solid var(--line-strong); margin-left:6px;">
+              <span style="position:absolute; left:-6px; top:3px; width:10px; height:10px; border-radius:50%; background:var(--brass); border:2px solid var(--surface);"></span>
+              <div style="font-size:11.5px; font-weight:700; color:var(--teal); font-family:'JetBrains Mono', monospace; margin-bottom:2px;">2018.03~04</div>
+              <div style="font-size:13.5px; font-weight:700; color:var(--ink); margin-bottom:3px;">제5 LNG기지 건설사업 확정</div>
+              <div style="font-size:12.5px; color:var(--ink-muted); line-height:1.55;">충남도·당진시·한국가스공사 협약 체결(2018.03), 제13차 장기 천연가스 수급계획 반영(2018.04).</div>
+            </div>
+            <div style="position:relative; padding-left:22px; padding-bottom:14px; border-left:2px solid var(--line-strong); margin-left:6px;">
+              <span style="position:absolute; left:-6px; top:3px; width:10px; height:10px; border-radius:50%; background:var(--brass); border:2px solid var(--surface);"></span>
+              <div style="font-size:11.5px; font-weight:700; color:var(--teal); font-family:'JetBrains Mono', monospace; margin-bottom:2px;">2021.10</div>
+              <div style="font-size:13.5px; font-weight:700; color:var(--ink); margin-bottom:3px;">저장탱크 공사계획 승인</div>
+              <div style="font-size:12.5px; color:var(--ink-muted); line-height:1.55;">산업통상자원부로부터 LNG 저장탱크 공사계획 승인.</div>
+            </div>
+            <div style="position:relative; padding-left:22px; padding-bottom:14px; border-left:2px solid var(--line-strong); margin-left:6px;">
+              <span style="position:absolute; left:-6px; top:3px; width:10px; height:10px; border-radius:50%; background:var(--brass); border:2px solid var(--surface);"></span>
+              <div style="font-size:11.5px; font-weight:700; color:var(--teal); font-family:'JetBrains Mono', monospace; margin-bottom:2px;">2022.02</div>
+              <div style="font-size:13.5px; font-weight:700; color:var(--ink); margin-bottom:3px;">1단계 1~4호 저장탱크 착공</div>
+              <div style="font-size:12.5px; color:var(--ink-muted); line-height:1.55;">27만㎘급 저장탱크 4기(두산에너빌리티 컨소시엄) 파일공사 착수.</div>
+            </div>
+            <div style="position:relative; padding-left:22px; padding-bottom:14px; border-left:2px solid var(--line-strong); margin-left:6px;">
+              <span style="position:absolute; left:-6px; top:3px; width:10px; height:10px; border-radius:50%; background:var(--brass); border:2px solid var(--surface);"></span>
+              <div style="font-size:11.5px; font-weight:700; color:var(--teal); font-family:'JetBrains Mono', monospace; margin-bottom:2px;">2025.12.30</div>
+              <div style="font-size:13.5px; font-weight:700; color:var(--ink); margin-bottom:3px;">통합 AI센터 개소</div>
+              <div style="font-size:12.5px; color:var(--ink-muted); line-height:1.55;">가스공사, 당진기지에 모든 공정데이터를 실시간 수집·이상 징후를 예측하는 '통합 AI센터' 개소.</div>
+            </div>
+            <div style="position:relative; padding-left:22px; padding-bottom:14px; border-left:2px solid var(--line-strong); margin-left:6px;">
+              <span style="position:absolute; left:-6px; top:3px; width:10px; height:10px; border-radius:50%; background:var(--brass); border:2px solid var(--surface);"></span>
+              <div style="font-size:11.5px; font-weight:700; color:var(--teal); font-family:'JetBrains Mono', monospace; margin-bottom:2px;">2026.09~12</div>
+              <div style="font-size:13.5px; font-weight:700; color:var(--ink); margin-bottom:3px;">시운전 준비</div>
+              <div style="font-size:12.5px; color:var(--ink-muted); line-height:1.55;">가스기술공사 1단계 인력 18명 투입(9.01), 중대형 공작기계 약 35종 점검(9월 중순~), 생산설비 28종 제작사 현장교육 117시간(10.28~12.04).</div>
+            </div>
+            <div style="position:relative; padding-left:22px; padding-bottom:0; border-left:2px solid var(--line-strong); margin-left:6px;">
+              <span style="position:absolute; left:-6px; top:3px; width:10px; height:10px; border-radius:50%; background:var(--teal); border:2px solid var(--surface);"></span>
+              <div style="font-size:11.5px; font-weight:700; color:var(--teal); font-family:'JetBrains Mono', monospace; margin-bottom:2px;">2027.05</div>
+              <div style="font-size:13.5px; font-weight:700; color:var(--ink); margin-bottom:3px;">1단계 준공 목표</div>
+              <div style="font-size:12.5px; color:var(--ink-muted); line-height:1.55;">저장탱크 4기·기화송출설비(1,560 t/h)·접안설비 준공 후 상업운전 개시 예정.</div>
+            </div>
+          </div>
+
+          <div style="margin-top:14px; font-size:11px; color:var(--ink-muted); line-height:1.7;">출처: <a href="https://www.kogas.or.kr/site/koGas/1030306000000" target="_blank" rel="noopener noreferrer" style="color:var(--teal);">한국가스공사 건설사업 추진현황 (2026.9.30 기준)</a> · <a href="https://www.energy-news.co.kr/news/articleView.html?idxno=229823" target="_blank" rel="noopener noreferrer" style="color:var(--teal);">에너지신문 당진 LNG기지 시운전 (2026.11.16)</a> · <a href="https://www.yna.co.kr/view/AKR20261116157500063" target="_blank" rel="noopener noreferrer" style="color:var(--teal);">연합뉴스 당진 LNG 터미널 시운전 (2026.11.16)</a> · <a href="https://www.yna.co.kr/view/RPR20260424004600353" target="_blank" rel="noopener noreferrer" style="color:var(--teal);">한국가스공사 2026년 워크숍 보도자료 (연합뉴스 2026.04.24)</a> · <a href="https://kesis.keei.re.kr/boardDownload.es?bid=0028&amp;list_no=2543&amp;seq=1" target="_blank" rel="noopener noreferrer" style="color:var(--teal);">제16차 장기 천연가스 수급계획 (2026.07)</a></div>
+        </div>
+      </div>
+
+      <div id="lng-term-boryeong" class="lng-term-panel" style="display:none;">
+        <div class="panel-card">
+          <div class="chart-header" style="margin-bottom:12px;">
+            <div>
+              <span class="sector-tag">민간 터미널 · 2017.1 상업운전</span>
+              <h3 class="chart-title" style="font-size:18px;">7. 보령 LNG터미널</h3>
+            </div>
+            <span class="career-sector-badge">운영 중 · 62만톤 · 민간 최대 140만㎘</span>
+          </div>
+
+          <div style="font-size:12px; font-weight:700; color:var(--ink); margin:10px 0 8px;">1. 터미널 개요</div>
+          <div class="data-table-wrap" style="margin-bottom:18px;">
+            <table class="data-table">
+              <tbody>
+                  <tr><th style="width:110px;">운영 주체 · 지분</th><td><strong>GS에너지 50.1% · IMM인베스트먼트(가이아투 유한회사) 35.9% · KB발해인프라투융자회사(영보그린허브 유한회사) 14.0%</strong> — 2025.12.24 SK이노베이션 지분 49.9% 매각(5,590억 원) 종결. 이사회 6인 중 GS에너지 측 4인(감사 포함)으로 GS에너지가 경영 주도</td></tr>
+                  <tr><th style="width:110px;">위치</th><td>충청남도 보령시 오천면 오천해안로 333 (영보산업단지)</td></tr>
+                  <tr><th style="width:110px;">저장 설비</th><td><strong>LNG 140만㎘ (20만㎘급×7기)</strong> + LPG 7.7만㎘ 1기(열조시설) · 제16차 수급계획상 62만톤</td></tr>
+                  <tr><th style="width:110px;">기화 · 송출</th><td><strong>1,590 t/h</strong> (열조서비스 포함)</td></tr>
+                  <tr><th style="width:110px;">접안 · 하역</th><td>2선좌 (연간 700만톤 LNG 직도입 하역)</td></tr>
+                  <tr><th style="width:110px;">상업운전</th><td>2017년 1월 (1단계) · 2019.07 4호기 · 2021.10 5·6호기·제2부두 · 2023.08 7호기</td></tr>
+                  <tr><th style="width:110px;">주요 이용사 (TUA)</th><td>2015.09 GS에너지·SK E&amp;S·GS EPS·파주에너지서비스·위례에너지 → 2016.12 GS칼텍스 → 2017.11 GS파워·신평택발전 (장기 TUA, 2047년까지 연장). 2026.03.27 GS파워가 GS에너지로부터 이용계약 지위 일부를 120억 원에 양수(2026.06 예정). 주요 이용사 12개사(2025.03): 파주ES·나래ES·SK하이닉스·SK인천석유화학·GS EPS·GS파워·서부발전·신평택발전·한화솔루션·현대케미칼·롯데이오네스화학 등</td></tr>
+                  <tr><th style="width:110px;">확장 · 증설</th><td>추가 증설 없음 (TUA 2047년까지 연장) · 2026.04 공모채 최대 2,600억 원 발행(차환, 신용등급 AA)</td></tr>
+                  <tr><th style="width:110px;">운영 현황</th><td>2024년 매출 2,560억 원 · 영업이익 939억 원 · EBITDA 약 2,000억 원 / 2026년 1분기 매출 613억 원 · 영업이익 243억 원 · 순이익 116억 원</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div style="font-size:12px; font-weight:700; color:var(--ink); margin:14px 0 10px;">2. 타임라인</div>
+          <div style="padding:6px 4px;">
+            <div style="position:relative; padding-left:22px; padding-bottom:14px; border-left:2px solid var(--line-strong); margin-left:6px;">
+              <span style="position:absolute; left:-6px; top:3px; width:10px; height:10px; border-radius:50%; background:var(--brass); border:2px solid var(--surface);"></span>
+              <div style="font-size:11.5px; font-weight:700; color:var(--teal); font-family:'JetBrains Mono', monospace; margin-bottom:2px;">2009.06</div>
+              <div style="font-size:13.5px; font-weight:700; color:var(--ink); margin-bottom:3px;">영보일반산업단지 실시계획 승인</div>
+              <div style="font-size:12.5px; color:var(--ink-muted); line-height:1.55;">보령 LNG터미널 입지 확정.</div>
+            </div>
+            <div style="position:relative; padding-left:22px; padding-bottom:14px; border-left:2px solid var(--line-strong); margin-left:6px;">
+              <span style="position:absolute; left:-6px; top:3px; width:10px; height:10px; border-radius:50%; background:var(--brass); border:2px solid var(--surface);"></span>
+              <div style="font-size:11.5px; font-weight:700; color:var(--teal); font-family:'JetBrains Mono', monospace; margin-bottom:2px;">2012.11</div>
+              <div style="font-size:13.5px; font-weight:700; color:var(--ink); margin-bottom:3px;">LNG터미널 공사계획 승인</div>
+              <div style="font-size:12.5px; color:var(--ink-muted); line-height:1.55;">산업통상자원부 공사계획 승인.</div>
+            </div>
+            <div style="position:relative; padding-left:22px; padding-bottom:14px; border-left:2px solid var(--line-strong); margin-left:6px;">
+              <span style="position:absolute; left:-6px; top:3px; width:10px; height:10px; border-radius:50%; background:var(--brass); border:2px solid var(--surface);"></span>
+              <div style="font-size:11.5px; font-weight:700; color:var(--teal); font-family:'JetBrains Mono', monospace; margin-bottom:2px;">2013.02~08</div>
+              <div style="font-size:13.5px; font-weight:700; color:var(--ink); margin-bottom:3px;">보령LNG터미널(주) 설립·착공·SK E&amp;S 참여</div>
+              <div style="font-size:12.5px; color:var(--ink-muted); line-height:1.55;">2013.02 GS에너지 단독 설립, 05월 착공, 08월 SK E&amp;S 50% 지분 참여.</div>
+            </div>
+            <div style="position:relative; padding-left:22px; padding-bottom:14px; border-left:2px solid var(--line-strong); margin-left:6px;">
+              <span style="position:absolute; left:-6px; top:3px; width:10px; height:10px; border-radius:50%; background:var(--brass); border:2px solid var(--surface);"></span>
+              <div style="font-size:11.5px; font-weight:700; color:var(--teal); font-family:'JetBrains Mono', monospace; margin-bottom:2px;">2015.09</div>
+              <div style="font-size:13.5px; font-weight:700; color:var(--ink); margin-bottom:3px;">장기 TUA 체결</div>
+              <div style="font-size:12.5px; color:var(--ink-muted); line-height:1.55;">GS에너지·SK E&amp;S·GS EPS·파주에너지서비스·위례에너지와 터미널이용계약 체결.</div>
+            </div>
+            <div style="position:relative; padding-left:22px; padding-bottom:14px; border-left:2px solid var(--line-strong); margin-left:6px;">
+              <span style="position:absolute; left:-6px; top:3px; width:10px; height:10px; border-radius:50%; background:var(--brass); border:2px solid var(--surface);"></span>
+              <div style="font-size:11.5px; font-weight:700; color:var(--teal); font-family:'JetBrains Mono', monospace; margin-bottom:2px;">2017.01~11</div>
+              <div style="font-size:13.5px; font-weight:700; color:var(--ink); margin-bottom:3px;">상업운전 개시·TUA 추가</div>
+              <div style="font-size:12.5px; color:var(--ink-muted); line-height:1.55;">2017.01 상업운전, 2016.12 GS칼텍스·2017.11 GS파워·신평택발전 TUA 추가.</div>
+            </div>
+            <div style="position:relative; padding-left:22px; padding-bottom:14px; border-left:2px solid var(--line-strong); margin-left:6px;">
+              <span style="position:absolute; left:-6px; top:3px; width:10px; height:10px; border-radius:50%; background:var(--brass); border:2px solid var(--surface);"></span>
+              <div style="font-size:11.5px; font-weight:700; color:var(--teal); font-family:'JetBrains Mono', monospace; margin-bottom:2px;">2019.07~2023.08</div>
+              <div style="font-size:13.5px; font-weight:700; color:var(--ink); margin-bottom:3px;">저장탱크 단계적 증설</div>
+              <div style="font-size:12.5px; color:var(--ink-muted); line-height:1.55;">4호기(2019.07) → 5·6호기 및 제2부두(2021.10) → 7호기(2023.08) 상업운전.</div>
+            </div>
+            <div style="position:relative; padding-left:22px; padding-bottom:14px; border-left:2px solid var(--line-strong); margin-left:6px;">
+              <span style="position:absolute; left:-6px; top:3px; width:10px; height:10px; border-radius:50%; background:var(--brass); border:2px solid var(--surface);"></span>
+              <div style="font-size:11.5px; font-weight:700; color:var(--teal); font-family:'JetBrains Mono', monospace; margin-bottom:2px;">2025.11.17</div>
+              <div style="font-size:13.5px; font-weight:700; color:var(--ink); margin-bottom:3px;">SK이노베이션 지분 매각 SPA</div>
+              <div style="font-size:12.5px; color:var(--ink-muted); line-height:1.55;">SK이노베이션(구 SK E&amp;S), IMM인베스트먼트·KB발해인프라 컨소시엄에 49.9%를 5,590억 원에 매각 계약. GS에너지가 0.1%를 추가 취득해 50.1% 최대주주.</div>
+            </div>
+            <div style="position:relative; padding-left:22px; padding-bottom:14px; border-left:2px solid var(--line-strong); margin-left:6px;">
+              <span style="position:absolute; left:-6px; top:3px; width:10px; height:10px; border-radius:50%; background:var(--brass); border:2px solid var(--surface);"></span>
+              <div style="font-size:11.5px; font-weight:700; color:var(--teal); font-family:'JetBrains Mono', monospace; margin-bottom:2px;">2025.12.24</div>
+              <div style="font-size:13.5px; font-weight:700; color:var(--ink); margin-bottom:3px;">거래 종결 · 주주 변경</div>
+              <div style="font-size:12.5px; color:var(--ink-muted); line-height:1.55;">GS에너지 50.1% · IMM 35.9% · KB발해 14.0%로 주주 변경. 2026.06 이사회 6인 체제(사내이사 2·기타비상무이사 3·감사 1), GS에너지 측 4인.</div>
+            </div>
+            <div style="position:relative; padding-left:22px; padding-bottom:0; border-left:2px solid var(--line-strong); margin-left:6px;">
+              <span style="position:absolute; left:-6px; top:3px; width:10px; height:10px; border-radius:50%; background:var(--teal); border:2px solid var(--surface);"></span>
+              <div style="font-size:11.5px; font-weight:700; color:var(--teal); font-family:'JetBrains Mono', monospace; margin-bottom:2px;">2026.03~04</div>
+              <div style="font-size:13.5px; font-weight:700; color:var(--ink); margin-bottom:3px;">회사채 발행 · 이용계약 양수</div>
+              <div style="font-size:12.5px; color:var(--ink-muted); line-height:1.55;">2026.03.27 GS파워가 GS에너지로부터 보령LNG터미널 이용계약 지위 일부를 120억 원에 양수 공시(2026.06 예정). 같은 달 공모채 최대 2,600억 원 발행 계획(4.1 수요예측, 4.9 발행).</div>
+            </div>
+          </div>
+
+          <div style="margin-top:14px; font-size:11px; color:var(--ink-muted); line-height:1.7;">출처: <a href="https://www.lng-tml.com/sub/company/history.asp" target="_blank" rel="noopener noreferrer" style="color:var(--teal);">보령LNG터미널 연혁 (회사 공식)</a> · <a href="https://www.lng-tml.com/sub/company/info.asp" target="_blank" rel="noopener noreferrer" style="color:var(--teal);">보령LNG터미널 회사소개 (회사 공식)</a> · <a href="https://www.financialpost.co.kr/news/articleView.html?idxno=242359" target="_blank" rel="noopener noreferrer" style="color:var(--teal);">파이낸셜포스트 SK이노 지분 매각 종결 (2025.12.24)</a> · <a href="https://www.thebell.co.kr/front/newsview.asp?key=202606151336418280106551" target="_blank" rel="noopener noreferrer" style="color:var(--teal);">더벨 보령LNG터미널 이사회 개편 (2026.06.16)</a> · <a href="https://www.edaily.co.kr/News/Read?mediaCodeNo=257&amp;newsId=04785526645383976" target="_blank" rel="noopener noreferrer" style="color:var(--teal);">이데일리 보령LNG터미널 회사채 (2026.03.16)</a> · <a href="https://www.bloter.net/news/articleView.html?idxno=657983" target="_blank" rel="noopener noreferrer" style="color:var(--teal);">블로터 GS파워 이용계약 양수 (2026.03.27)</a> · <a href="https://www.energy-news.co.kr/news/articleView.html?idxno=211921" target="_blank" rel="noopener noreferrer" style="color:var(--teal);">에너지신문 보령 LNG 터미널 이용사 (2025.03.21)</a></div>
+        </div>
+      </div>
+
+      <div id="lng-term-gwangyang" class="lng-term-panel" style="display:none;">
+        <div class="panel-card">
+          <div class="chart-header" style="margin-bottom:12px;">
+            <div>
+              <span class="sector-tag">민간 터미널 · 2005.7 상업운전 (국내 최초 민간)</span>
+              <h3 class="chart-title" style="font-size:18px;">8. 광양 LNG터미널</h3>
+            </div>
+            <span class="career-sector-badge">운영 중 · 59만톤 · 총 133만㎘</span>
+          </div>
+
+          <div style="font-size:12px; font-weight:700; color:var(--ink); margin:10px 0 8px;">1. 터미널 개요</div>
+          <div class="data-table-wrap" style="margin-bottom:18px;">
+            <table class="data-table">
+              <tbody>
+                  <tr><th style="width:110px;">운영 주체 · 지분</th><td><strong>포스코인터내셔널 100%</strong></td></tr>
+                  <tr><th style="width:110px;">위치</th><td>전남광주통합특별시 광양시 제철로 2148-581 (금호동) · 부지 60.9만㎡</td></tr>
+                  <tr><th style="width:110px;">저장 설비</th><td><strong>133만㎘ · 8기</strong> — 제1터미널 93만㎘(1·2호 10만㎘급×2, 3·4호 16만500㎘급×2, 5·6호 20만㎘급×2) + 제2터미널 40만㎘(7·8호 20만㎘급×2) · 수급계획상 59만톤</td></tr>
+                  <tr><th style="width:110px;">기화 · 송출</th><td><strong>1,410 t/h</strong> (제1터미널 680 t/h → 제2터미널 +600 t/h, 수급계획상 증설분 포함)</td></tr>
+                  <tr><th style="width:110px;">접안 · 하역</th><td>제1터미널 18만㎥급 1선좌 · 제2터미널 27만㎥급 LNG선 1선좌 + 2만㎥급 벙커링 부두 1선좌</td></tr>
+                  <tr><th style="width:110px;">상업운전</th><td>2005년 7월 (제1터미널) · 2024년 7월 9일 제1터미널 종합준공 · 2026년 11월 10일 제2터미널 종합준공</td></tr>
+                  <tr><th style="width:110px;">주요 이용사 (TUA)</th><td>포스코(광양제철소 5.5㎞ 직배관), S-OIL, SK E&amp;S 등 직도입 이용사 + 자체 물량 · 탱크 임대율 100% 유지(2025년 4분기 컨퍼런스콜)</td></tr>
+                  <tr><th style="width:110px;">확장 · 증설</th><td>9~12호기 저장탱크 증설 부지 사전 확보(미착공) · 제2터미널로 저장능력 93만㎘ → 133만㎘(약 43% 증가)</td></tr>
+                  <tr><th style="width:110px;">운영 현황</th><td>제2터미널 총 투자 9,492억 원·공사 47개월 · 누적 투자 약 2조 원 · 5~8호기에 포스코 고망간강 적용 · 2025년 포스코인터내셔널 에너지사업 영업이익 6,266억 원(터미널·발전 1,721억 원)</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div style="font-size:12px; font-weight:700; color:var(--ink); margin:14px 0 10px;">2. 타임라인</div>
+          <div style="padding:6px 4px;">
+            <div style="position:relative; padding-left:22px; padding-bottom:14px; border-left:2px solid var(--line-strong); margin-left:6px;">
+              <span style="position:absolute; left:-6px; top:3px; width:10px; height:10px; border-radius:50%; background:var(--brass); border:2px solid var(--surface);"></span>
+              <div style="font-size:11.5px; font-weight:700; color:var(--teal); font-family:'JetBrains Mono', monospace; margin-bottom:2px;">2002~2005.07</div>
+              <div style="font-size:13.5px; font-weight:700; color:var(--ink); margin-bottom:3px;">국내 최초 민간 LNG터미널 상업운전</div>
+              <div style="font-size:12.5px; color:var(--ink-muted); line-height:1.55;">포스코가 광양제철소 인근에 건설, 2005년 7월 상업운전 개시(1·2호기 10만㎘급).</div>
+            </div>
+            <div style="position:relative; padding-left:22px; padding-bottom:14px; border-left:2px solid var(--line-strong); margin-left:6px;">
+              <span style="position:absolute; left:-6px; top:3px; width:10px; height:10px; border-radius:50%; background:var(--brass); border:2px solid var(--surface);"></span>
+              <div style="font-size:11.5px; font-weight:700; color:var(--teal); font-family:'JetBrains Mono', monospace; margin-bottom:2px;">2019.04~09</div>
+              <div style="font-size:13.5px; font-weight:700; color:var(--ink); margin-bottom:3px;">포스코에너지로 운영 이관</div>
+              <div style="font-size:12.5px; color:var(--ink-muted); line-height:1.55;">포스코와 LNG터미널 영업양수도 계약(2019.04), 포스코에너지가 운영 개시(2019.09).</div>
+            </div>
+            <div style="position:relative; padding-left:22px; padding-bottom:14px; border-left:2px solid var(--line-strong); margin-left:6px;">
+              <span style="position:absolute; left:-6px; top:3px; width:10px; height:10px; border-radius:50%; background:var(--brass); border:2px solid var(--surface);"></span>
+              <div style="font-size:11.5px; font-weight:700; color:var(--teal); font-family:'JetBrains Mono', monospace; margin-bottom:2px;">2021.12</div>
+              <div style="font-size:13.5px; font-weight:700; color:var(--ink); margin-bottom:3px;">기화기 증설</div>
+              <div style="font-size:12.5px; color:var(--ink-muted); line-height:1.55;">360억 원을 투자해 기화송출설비를 480 t/h → 680 t/h로 증설.</div>
+            </div>
+            <div style="position:relative; padding-left:22px; padding-bottom:14px; border-left:2px solid var(--line-strong); margin-left:6px;">
+              <span style="position:absolute; left:-6px; top:3px; width:10px; height:10px; border-radius:50%; background:var(--brass); border:2px solid var(--surface);"></span>
+              <div style="font-size:11.5px; font-weight:700; color:var(--teal); font-family:'JetBrains Mono', monospace; margin-bottom:2px;">2024.07.09</div>
+              <div style="font-size:13.5px; font-weight:700; color:var(--ink); margin-bottom:3px;">제1터미널 종합준공</div>
+              <div style="font-size:12.5px; color:var(--ink-muted); line-height:1.55;">2002년 착공 후 약 20년·1조 450억 원 투자 — 1~6호기 93만㎘, 18만㎥급 부두 1선좌.</div>
+            </div>
+            <div style="position:relative; padding-left:22px; padding-bottom:0; border-left:2px solid var(--line-strong); margin-left:6px;">
+              <span style="position:absolute; left:-6px; top:3px; width:10px; height:10px; border-radius:50%; background:var(--teal); border:2px solid var(--surface);"></span>
+              <div style="font-size:11.5px; font-weight:700; color:var(--teal); font-family:'JetBrains Mono', monospace; margin-bottom:2px;">2026.11.10</div>
+              <div style="font-size:13.5px; font-weight:700; color:var(--ink); margin-bottom:3px;">제2터미널 종합준공</div>
+              <div style="font-size:12.5px; color:var(--ink-muted); line-height:1.55;">20만㎘급 7·8호기(40만㎘), 27만㎥급 부두, 2만㎥급 벙커링 부두 — 9,492억 원·47개월, 저장능력 133만㎘(전 국민 40일분 난방 가스).</div>
+            </div>
+          </div>
+
+          <div style="margin-top:14px; font-size:11px; color:var(--ink-muted); line-height:1.7;">출처: <a href="https://newsroom.posco.com/kr/%ed%8f%ac%ec%8a%a4%ec%bd%94%ec%9d%b8%ed%84%b0%eb%82%b4%ec%85%94%eb%84%90-%ea%b4%91%ec%96%91-%ec%a0%9c2-lng%ed%84%b0%eb%af%b8%eb%84%90-%ec%a4%80%ea%b3%b5%ea%b5%ad%ea%b0%80-%ec%97%90%eb%84%88/" target="_blank" rel="noopener noreferrer" style="color:var(--teal);">포스코그룹 뉴스룸 광양 제2 LNG터미널 준공 (2026.11.10)</a> · <a href="https://www.yna.co.kr/view/AKR20261109154600003" target="_blank" rel="noopener noreferrer" style="color:var(--teal);">연합뉴스 광양 제2 LNG 터미널 준공 (2026.11.10)</a> · <a href="https://newsroom.posco.com/kr/%ed%8f%ac%ec%8a%a4%ec%bd%94%ec%9d%b8%ed%84%b0%eb%82%b4%ec%85%94%eb%84%90-%ea%b4%91%ec%96%91-%ec%a0%9c1-lng%ed%84%b0%eb%af%b8%eb%84%90-%ec%a2%85%ed%95%a9%ec%a4%80%ea%b3%b5/" target="_blank" rel="noopener noreferrer" style="color:var(--teal);">포스코그룹 뉴스룸 제1 LNG터미널 종합준공 (2024.07.09)</a> · <a href="https://www.poscointl.com/lngBusiness" target="_blank" rel="noopener noreferrer" style="color:var(--teal);">포스코인터내셔널 LNG 사업 (회사 공식)</a> · <a href="https://www.energy-news.co.kr/news/articleView.html?idxno=92045" target="_blank" rel="noopener noreferrer" style="color:var(--teal);">에너지신문 광양 LNG터미널 르포 (2024.01.02)</a> · <a href="https://kesis.keei.re.kr/boardDownload.es?bid=0028&amp;list_no=2543&amp;seq=1" target="_blank" rel="noopener noreferrer" style="color:var(--teal);">제16차 장기 천연가스 수급계획 (2026.07)</a></div>
+        </div>
+      </div>
+
+      <div id="lng-term-ulsan" class="lng-term-panel" style="display:none;">
+        <div class="panel-card">
+          <div class="chart-header" style="margin-bottom:12px;">
+            <div>
+              <span class="sector-tag">민간 터미널 · 2024.11 상업운전 (국내 첫 석유·LNG 복합터미널)</span>
+              <h3 class="chart-title" style="font-size:18px;">9. 울산 코리아에너지터미널 (KET)</h3>
+            </div>
+            <span class="career-sector-badge">운영 중 · LNG 3기 64.5만㎘</span>
+          </div>
+
+          <div style="font-size:12px; font-weight:700; color:var(--ink); margin:10px 0 8px;">1. 터미널 개요</div>
+          <div class="data-table-wrap" style="margin-bottom:18px;">
+            <table class="data-table">
+              <tbody>
+                  <tr><th style="width:110px;">운영 주체 · 지분</th><td><strong>한국석유공사 52.4% · SK가스 47.6%</strong> (코리아에너지터미널㈜)</td></tr>
+                  <tr><th style="width:110px;">위치</th><td>울산광역시 남구 황성동 882-1 (울산 북항) · 부지 약 30만㎡(울산항만공사 매립지 임차)</td></tr>
+                  <tr><th style="width:110px;">저장 설비</th><td><strong>LNG 64.5만㎘ (21.5만㎘급×3기, 9% 니켈강 풀컨테인먼트)</strong> + 석유 27만㎘(2만㎘급×12기) = 91.5만㎘(575만 배럴)</td></tr>
+                  <tr><th style="width:110px;">기화 · 송출</th><td><strong>540 t/h</strong> (1·2호기 360 → 3호기 +180, 동서발전 온배수 활용) · 수급계획상 4호기까지 900 t/h</td></tr>
+                  <tr><th style="width:110px;">접안 · 하역</th><td>LNG 전용 2선좌 · 오일 1선좌(최대 10만 DWT) — 총 3선석 (LNG선 17.4만㎥급 하역 약 24시간)</td></tr>
+                  <tr><th style="width:110px;">상업운전</th><td>2024년 11월 (LNG 1·2호기) · 2026년 7월 (3호기) · 석유 터미널 2024년 3월</td></tr>
+                  <tr><th style="width:110px;">주요 이용사 (TUA)</th><td>LNG 3기 전량 20년 장기 이용계약(SK가스 경유) — 수요처: 울산GPS, SK에너지, SK멀티유틸리티, 고려아연, S-OIL(3호기, 2026.7 첫 송출)</td></tr>
+                  <tr><th style="width:110px;">확장 · 증설</th><td>제4 LNG 탱크는 복수 잠재 고객과 수요 논의 중(미확정) · 여유 부지 9.1만㎡ 추가 저장시설 검토</td></tr>
+                  <tr><th style="width:110px;">운영 현황</th><td>총사업비 1조 2,053억 원 · 2025.07 LNG 누적 송출 100만톤 · 2026.11 누적 319만톤·LNG선 55척 · 매출 285억(2024) → 1,059억 원(2025) · 신용등급 AA-</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div style="font-size:12px; font-weight:700; color:var(--ink); margin:14px 0 10px;">2. 타임라인</div>
+          <div style="padding:6px 4px;">
+            <div style="position:relative; padding-left:22px; padding-bottom:14px; border-left:2px solid var(--line-strong); margin-left:6px;">
+              <span style="position:absolute; left:-6px; top:3px; width:10px; height:10px; border-radius:50%; background:var(--brass); border:2px solid var(--surface);"></span>
+              <div style="font-size:11.5px; font-weight:700; color:var(--teal); font-family:'JetBrains Mono', monospace; margin-bottom:2px;">2008.02</div>
+              <div style="font-size:13.5px; font-weight:700; color:var(--ink); margin-bottom:3px;">동북아 오일허브 국정과제 선정</div>
+              <div style="font-size:12.5px; color:var(--ink-muted); line-height:1.55;">울산 북항 상업용 에너지 저장시설 구축 사업 출발.</div>
+            </div>
+            <div style="position:relative; padding-left:22px; padding-bottom:14px; border-left:2px solid var(--line-strong); margin-left:6px;">
+              <span style="position:absolute; left:-6px; top:3px; width:10px; height:10px; border-radius:50%; background:var(--brass); border:2px solid var(--surface);"></span>
+              <div style="font-size:11.5px; font-weight:700; color:var(--teal); font-family:'JetBrains Mono', monospace; margin-bottom:2px;">2019.11</div>
+              <div style="font-size:13.5px; font-weight:700; color:var(--ink); margin-bottom:3px;">SK가스 합작투자 계약</div>
+              <div style="font-size:12.5px; color:var(--ink-muted); line-height:1.55;">석유 중심 터미널을 석유·LNG 복합터미널로 전환 — 한국석유공사 52.4%·SK가스 47.6% 합작.</div>
+            </div>
+            <div style="position:relative; padding-left:22px; padding-bottom:14px; border-left:2px solid var(--line-strong); margin-left:6px;">
+              <span style="position:absolute; left:-6px; top:3px; width:10px; height:10px; border-radius:50%; background:var(--brass); border:2px solid var(--surface);"></span>
+              <div style="font-size:11.5px; font-weight:700; color:var(--teal); font-family:'JetBrains Mono', monospace; margin-bottom:2px;">2024.03~04</div>
+              <div style="font-size:13.5px; font-weight:700; color:var(--ink); margin-bottom:3px;">석유 터미널 상업운전</div>
+              <div style="font-size:12.5px; color:var(--ink-muted); line-height:1.55;">석유 저장탱크 12기(27만㎘) 상업운전 개시.</div>
+            </div>
+            <div style="position:relative; padding-left:22px; padding-bottom:14px; border-left:2px solid var(--line-strong); margin-left:6px;">
+              <span style="position:absolute; left:-6px; top:3px; width:10px; height:10px; border-radius:50%; background:var(--brass); border:2px solid var(--surface);"></span>
+              <div style="font-size:11.5px; font-weight:700; color:var(--teal); font-family:'JetBrains Mono', monospace; margin-bottom:2px;">2024.11</div>
+              <div style="font-size:13.5px; font-weight:700; color:var(--ink); margin-bottom:3px;">LNG 1·2호기 상업운전 · KET 준공</div>
+              <div style="font-size:12.5px; color:var(--ink-muted); line-height:1.55;">21.5만㎘급 2기(43만㎘)와 기화송출설비 360 t/h 가동 개시.</div>
+            </div>
+            <div style="position:relative; padding-left:22px; padding-bottom:14px; border-left:2px solid var(--line-strong); margin-left:6px;">
+              <span style="position:absolute; left:-6px; top:3px; width:10px; height:10px; border-radius:50%; background:var(--brass); border:2px solid var(--surface);"></span>
+              <div style="font-size:11.5px; font-weight:700; color:var(--teal); font-family:'JetBrains Mono', monospace; margin-bottom:2px;">2026.07</div>
+              <div style="font-size:13.5px; font-weight:700; color:var(--ink); margin-bottom:3px;">LNG 3호기 상업운전</div>
+              <div style="font-size:12.5px; color:var(--ink-muted); line-height:1.55;">21.5만㎘급 1기·기화송출설비 180 t/h 추가(대우건설 시공, 2022.07~2026.04) — LNG 64.5만㎘·540 t/h, S-OIL 첫 송출.</div>
+            </div>
+            <div style="position:relative; padding-left:22px; padding-bottom:0; border-left:2px solid var(--line-strong); margin-left:6px;">
+              <span style="position:absolute; left:-6px; top:3px; width:10px; height:10px; border-radius:50%; background:var(--teal); border:2px solid var(--surface);"></span>
+              <div style="font-size:11.5px; font-weight:700; color:var(--teal); font-family:'JetBrains Mono', monospace; margin-bottom:2px;">2026.11</div>
+              <div style="font-size:13.5px; font-weight:700; color:var(--ink); margin-bottom:3px;">누적 LNG 송출 319만톤</div>
+              <div style="font-size:12.5px; color:var(--ink-muted); line-height:1.55;">LNG선 55척 입항, 누적 송출 319만톤. 제4호기는 이용계약·가동시점 미확정.</div>
+            </div>
+          </div>
+
+          <div style="margin-top:14px; font-size:11px; color:var(--ink-muted); line-height:1.7;">출처: <a href="https://www.ket.co.kr/intro/history/index.jsp" target="_blank" rel="noopener noreferrer" style="color:var(--teal);">코리아에너지터미널 연혁 (회사 공식)</a> · <a href="https://m.knoc.co.kr/index.nm?menuCd=97" target="_blank" rel="noopener noreferrer" style="color:var(--teal);">한국석유공사 울산사업 (공식)</a> · <a href="https://www.businessplus.kr/news/articleView.html?idxno=119501" target="_blank" rel="noopener noreferrer" style="color:var(--teal);">비즈니스플러스 KET 현장 (2026.11.09)</a> · <a href="https://www.newsway.co.kr/news/view?ud=2026110913581785178" target="_blank" rel="noopener noreferrer" style="color:var(--teal);">뉴스웨이 KET (2026.11.09)</a> · <a href="https://edata.ekn.kr/article/view/ekn202607160012" target="_blank" rel="noopener noreferrer" style="color:var(--teal);">에너지경제 울산 북항 3단계 준공 (2026.07.16)</a> · <a href="https://kr.investing.com/news/global-filings/article-93CH-2176633" target="_blank" rel="noopener noreferrer" style="color:var(--teal);">KET LNG 3호기 상업운영 공시 (2026.11.16)</a></div>
+        </div>
+      </div>
+
+      <div id="lng-term-tongyeongeco" class="lng-term-panel" style="display:none;">
+        <div class="panel-card">
+          <div class="chart-header" style="margin-bottom:12px;">
+            <div>
+              <span class="sector-tag">민간 발전사 터미널 · 2024.10.29 상업운전</span>
+              <h3 class="chart-title" style="font-size:18px;">10. 통영에코파워 LNG터미널</h3>
+            </div>
+            <span class="career-sector-badge">운영 중 · 9만톤 (21.3만㎘ 1기)</span>
+          </div>
+
+          <div style="font-size:12px; font-weight:700; color:var(--ink); margin:10px 0 8px;">1. 터미널 개요</div>
+          <div class="data-table-wrap" style="margin-bottom:18px;">
+            <table class="data-table">
+              <tbody>
+                  <tr><th style="width:110px;">운영 주체 · 지분</th><td><strong>HDC 60.5% · 한화에너지 39.5%</strong> (통영에코파워㈜)</td></tr>
+                  <tr><th style="width:110px;">위치</th><td>경상남도 통영시 광도면 춘원1로 77 (안정국가산업단지) · 약 27.5만㎡(8.3만평)</td></tr>
+                  <tr><th style="width:110px;">저장 설비</th><td><strong>21.3만㎘ LNG 저장탱크 1기</strong> (발전사 자체 보유 국내 유일) · 제16차 수급계획상 9만톤</td></tr>
+                  <tr><th style="width:110px;">기화 · 송출</th><td>자체 기화설비 없음 — 가스공사 통영기지 하역부두·기화송출설비 이용 및 가스공사 직배관 연결</td></tr>
+                  <tr><th style="width:110px;">접안 · 하역</th><td>가스공사 통영기지 제1·2 하역부두 이용 (자체 부두 없음)</td></tr>
+                  <tr><th style="width:110px;">상업운전</th><td>2024년 10월 29일 (1,012MW LNG 복합발전소와 동시)</td></tr>
+                  <tr><th style="width:110px;">주요 이용사 (TUA)</th><td>자체 소비 — 1,012MW LNG 복합발전 연료. LNG 직도입: HORIZON ENERGY SINGAPORE(한화에너지 60% 지분), 2036년까지</td></tr>
+                  <tr><th style="width:110px;">확장 · 증설</th><td>저장탱크 2기 수준 추가 투자 검토 · LNG 벙커링·수소(가스터빈 수소 혼소)·태양광 검토</td></tr>
+                  <tr><th style="width:110px;">운영 현황</th><td>GE 7HA.02 가스터빈 2기 + HRSG 2기 + 스팀터빈 1기(복합효율 약 64%) · 총사업비 약 1조 3,000억 원 · 2025년 매출 8,026억·영업이익 2,631억·순이익 1,540억 원 · 2026년 상반기 발전량 2,639GWh(가동률 82%)</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div style="font-size:12px; font-weight:700; color:var(--ink); margin:14px 0 10px;">2. 타임라인</div>
+          <div style="padding:6px 4px;">
+            <div style="position:relative; padding-left:22px; padding-bottom:14px; border-left:2px solid var(--line-strong); margin-left:6px;">
+              <span style="position:absolute; left:-6px; top:3px; width:10px; height:10px; border-radius:50%; background:var(--brass); border:2px solid var(--surface);"></span>
+              <div style="font-size:11.5px; font-weight:700; color:var(--teal); font-family:'JetBrains Mono', monospace; margin-bottom:2px;">2013.05</div>
+              <div style="font-size:13.5px; font-weight:700; color:var(--ink); margin-bottom:3px;">통영에코파워 설립</div>
+              <div style="font-size:12.5px; color:var(--ink-muted); line-height:1.55;">HDC(당시 현대산업개발) 100% 출자로 설립, 제6차 전력수급기본계획에 통영천연가스발전사업 반영.</div>
+            </div>
+            <div style="position:relative; padding-left:22px; padding-bottom:14px; border-left:2px solid var(--line-strong); margin-left:6px;">
+              <span style="position:absolute; left:-6px; top:3px; width:10px; height:10px; border-radius:50%; background:var(--brass); border:2px solid var(--surface);"></span>
+              <div style="font-size:11.5px; font-weight:700; color:var(--teal); font-family:'JetBrains Mono', monospace; margin-bottom:2px;">2019.11</div>
+              <div style="font-size:13.5px; font-weight:700; color:var(--ink); margin-bottom:3px;">HDC현대산업개발–한화에너지 공동추진 협약</div>
+              <div style="font-size:12.5px; color:var(--ink-muted); line-height:1.55;">발전소·LNG 저장탱크 건설 사업 본격화.</div>
+            </div>
+            <div style="position:relative; padding-left:22px; padding-bottom:14px; border-left:2px solid var(--line-strong); margin-left:6px;">
+              <span style="position:absolute; left:-6px; top:3px; width:10px; height:10px; border-radius:50%; background:var(--brass); border:2px solid var(--surface);"></span>
+              <div style="font-size:11.5px; font-weight:700; color:var(--teal); font-family:'JetBrains Mono', monospace; margin-bottom:2px;">2020.11</div>
+              <div style="font-size:13.5px; font-weight:700; color:var(--ink); margin-bottom:3px;">가스공사 제조시설이용 합의</div>
+              <div style="font-size:12.5px; color:var(--ink-muted); line-height:1.55;">국내 복합화력 최초로 가스공사 통영기지 하역부두·기화송출설비 이용 합의 — 자체 LNG 저장탱크 1기 포함 통합운영.</div>
+            </div>
+            <div style="position:relative; padding-left:22px; padding-bottom:14px; border-left:2px solid var(--line-strong); margin-left:6px;">
+              <span style="position:absolute; left:-6px; top:3px; width:10px; height:10px; border-radius:50%; background:var(--brass); border:2px solid var(--surface);"></span>
+              <div style="font-size:11.5px; font-weight:700; color:var(--teal); font-family:'JetBrains Mono', monospace; margin-bottom:2px;">2021.12</div>
+              <div style="font-size:13.5px; font-weight:700; color:var(--ink); margin-bottom:3px;">한화그룹 출자 완료</div>
+              <div style="font-size:12.5px; color:var(--ink-muted); line-height:1.55;">지분구조 HDC 60.5% · 한화에너지 39.5% (한화건설·한화에너지 출자).</div>
+            </div>
+            <div style="position:relative; padding-left:22px; padding-bottom:14px; border-left:2px solid var(--line-strong); margin-left:6px;">
+              <span style="position:absolute; left:-6px; top:3px; width:10px; height:10px; border-radius:50%; background:var(--brass); border:2px solid var(--surface);"></span>
+              <div style="font-size:11.5px; font-weight:700; color:var(--teal); font-family:'JetBrains Mono', monospace; margin-bottom:2px;">2024.10.29</div>
+              <div style="font-size:13.5px; font-weight:700; color:var(--ink); margin-bottom:3px;">상업운전 개시</div>
+              <div style="font-size:12.5px; color:var(--ink-muted); line-height:1.55;">1,012MW LNG 복합발전소와 21.3만㎘ LNG 저장탱크 1기 상업운전. 총사업비 약 1조 3,000억 원.</div>
+            </div>
+            <div style="position:relative; padding-left:22px; padding-bottom:0; border-left:2px solid var(--line-strong); margin-left:6px;">
+              <span style="position:absolute; left:-6px; top:3px; width:10px; height:10px; border-radius:50%; background:var(--teal); border:2px solid var(--surface);"></span>
+              <div style="font-size:11.5px; font-weight:700; color:var(--teal); font-family:'JetBrains Mono', monospace; margin-bottom:2px;">2025~2026</div>
+              <div style="font-size:13.5px; font-weight:700; color:var(--ink); margin-bottom:3px;">LNG 직도입·REC 장기계약</div>
+              <div style="font-size:12.5px; color:var(--ink-muted); line-height:1.55;">한화에너지 계열 HORIZON ENERGY SINGAPORE와 LNG 직도입 계약(2036년까지), REC 장기 매매계약 체결(2025.06·2026.02). 2026년 상반기 가동률 82%.</div>
+            </div>
+          </div>
+
+          <div style="margin-top:14px; font-size:11px; color:var(--ink-muted); line-height:1.7;">출처: <a href="https://www.hdc-holdings.com/ko/business/energy/tongyeong-ecopower" target="_blank" rel="noopener noreferrer" style="color:var(--teal);">HDC홀딩스 통영에코파워 소개 (공식)</a> · <a href="https://www.tepower.kr/technology/facility" target="_blank" rel="noopener noreferrer" style="color:var(--teal);">통영에코파워 주요 설비 (공식)</a> · <a href="https://www.energy-news.co.kr/news/articleView.html?idxno=206995" target="_blank" rel="noopener noreferrer" style="color:var(--teal);">에너지신문 통영에코파워 상업운전 (2024.10.30)</a> · <a href="https://www.thebell.co.kr/front/newsview.asp?key=202603061321134200102771" target="_blank" rel="noopener noreferrer" style="color:var(--teal);">더벨 통영에코파워 (2026.03.06)</a> · <a href="https://www.asiatoday.co.kr/kn/view.php?key=20260805010001698" target="_blank" rel="noopener noreferrer" style="color:var(--teal);">아시아투데이 통영에코파워 실적 (2026.08.05)</a> · <a href="https://www.rezyeconomics.com/numbers/2026/11/03/hdc-tongyeong-power-plant-rebound/" target="_blank" rel="noopener noreferrer" style="color:var(--teal);">리지경제학 통영에코파워 (2026.11.03)</a></div>
+        </div>
+      </div>
+
+      <div id="lng-term-yeosu" class="lng-term-panel" style="display:none;">
+        <div class="panel-card">
+          <div class="chart-header" style="margin-bottom:12px;">
+            <div>
+              <span class="sector-tag">민간 터미널 · 2024.10 착공 (건설 중)</span>
+              <h3 class="chart-title" style="font-size:18px;">11. 여수 동북아LNG허브터미널</h3>
+            </div>
+            <span class="career-sector-badge">건설 중 · 1·2호기 2027.12 목표</span>
+          </div>
+
+          <div style="font-size:12px; font-weight:700; color:var(--ink); margin:10px 0 8px;">1. 터미널 개요</div>
+          <div class="data-table-wrap" style="margin-bottom:18px;">
+            <table class="data-table">
+              <tbody>
+                  <tr><th style="width:110px;">운영 주체 · 지분</th><td><strong>BS한양 55.2%</strong>(2026.10 국회 제출 자료) · GS에너지 · 전라남도 · 여수시 · 지역활성화투자펀드 — 2024.03 BS한양·GS에너지 주주간계약, 2024.11 변경주주협약 (자본금 2,425억 원)</td></tr>
+                  <tr><th style="width:110px;">위치</th><td>전라남도 여수시 묘도동 2016번지 일대 (묘도 준설토 매립장) · 1단계 부지 8.3만평(약 27.5만㎡)</td></tr>
+                  <tr><th style="width:110px;">저장 설비</th><td>20만㎘급×4기 공사계획 승인 · 1단계 3기(300만톤) 건설 중 · 제16차 수급계획상 36만톤(4기)</td></tr>
+                  <tr><th style="width:110px;">기화 · 송출</th><td>기화기 해수식 140t/h×3기 + 연소식 140t/h×1기 = 560 t/h (1단계 3기 기준) · 수급계획상 860 t/h · 주배관 5.2㎞(육상 3.1·해상 2.1)</td></tr>
+                  <tr><th style="width:110px;">접안 · 하역</th><td>10만 DWT급 1선좌</td></tr>
+                  <tr><th style="width:110px;">상업운전</th><td>미개시 (1·2호기 2027년 12월 · 3호기 2028년 12월 · 종합준공 2029년 3월 목표)</td></tr>
+                  <tr><th style="width:110px;">주요 이용사 (TUA)</th><td>1단계 완료 시 연 300만톤 공급 — GS칼텍스 등 여수산단 산업용 150만톤 + 한화 집단에너지 등 발전용 150만톤 · 한국서부발전 낙찰</td></tr>
+                  <tr><th style="width:110px;">확장 · 증설</th><td>1단계 4기 중 3기 우선 건설(4호기 2029.12 목표) · 5~8호기 확장 계획 · 2026.08 산업부, BS한양 단독 신청 탱크 조건부 승인(보도)</td></tr>
+                  <tr><th style="width:110px;">운영 현황</th><td>총사업비 1조 4,000억 원(1-1단계 1.2조·1-2단계 0.2조) · 2025.04 PF 1조 1,490억 원 약정(신한은행·NH농협은행 등) · 2026.06 공정률 60% · 기회발전특구·지역활성화투자펀드 최대 사업</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div style="font-size:12px; font-weight:700; color:var(--ink); margin:14px 0 10px;">2. 타임라인</div>
+          <div style="padding:6px 4px;">
+            <div style="position:relative; padding-left:22px; padding-bottom:14px; border-left:2px solid var(--line-strong); margin-left:6px;">
+              <span style="position:absolute; left:-6px; top:3px; width:10px; height:10px; border-radius:50%; background:var(--brass); border:2px solid var(--surface);"></span>
+              <div style="font-size:11.5px; font-weight:700; color:var(--teal); font-family:'JetBrains Mono', monospace; margin-bottom:2px;">2020.03~2021.09</div>
+              <div style="font-size:13.5px; font-weight:700; color:var(--ink); margin-bottom:3px;">법인 설립 · 탱크 4기 공사계획 승인</div>
+              <div style="font-size:12.5px; color:var(--ink-muted); line-height:1.55;">2020.03 동북아엘엔지허브터미널(주) 설립 및 1호기 승인 → 2020.12 2호기 → 2021.09 3·4호기 공사계획 승인.</div>
+            </div>
+            <div style="position:relative; padding-left:22px; padding-bottom:14px; border-left:2px solid var(--line-strong); margin-left:6px;">
+              <span style="position:absolute; left:-6px; top:3px; width:10px; height:10px; border-radius:50%; background:var(--brass); border:2px solid var(--surface);"></span>
+              <div style="font-size:11.5px; font-weight:700; color:var(--teal); font-family:'JetBrains Mono', monospace; margin-bottom:2px;">2024.03~11</div>
+              <div style="font-size:13.5px; font-weight:700; color:var(--ink); margin-bottom:3px;">주주 참여 · 착공</div>
+              <div style="font-size:12.5px; color:var(--ink-muted); line-height:1.55;">2024.03 BS한양·GS에너지 주주간계약, 06 기회발전특구 지정, 09 지역활성화투자펀드 참여 확정, 10 착공식, 11 변경주주협약(전남도·여수시).</div>
+            </div>
+            <div style="position:relative; padding-left:22px; padding-bottom:14px; border-left:2px solid var(--line-strong); margin-left:6px;">
+              <span style="position:absolute; left:-6px; top:3px; width:10px; height:10px; border-radius:50%; background:var(--brass); border:2px solid var(--surface);"></span>
+              <div style="font-size:11.5px; font-weight:700; color:var(--teal); font-family:'JetBrains Mono', monospace; margin-bottom:2px;">2025.04~12</div>
+              <div style="font-size:13.5px; font-weight:700; color:var(--ink); margin-bottom:3px;">PF 약정 · 탱크 상량</div>
+              <div style="font-size:12.5px; color:var(--ink-muted); line-height:1.55;">2025.04 PF 1조 1,490억 원 약정(1조 1,000억 원대, HUG 지역활성화 특례PF 보증). 11~12월 1·2호 저장탱크 지붕 상량식.</div>
+            </div>
+            <div style="position:relative; padding-left:22px; padding-bottom:14px; border-left:2px solid var(--line-strong); margin-left:6px;">
+              <span style="position:absolute; left:-6px; top:3px; width:10px; height:10px; border-radius:50%; background:var(--brass); border:2px solid var(--surface);"></span>
+              <div style="font-size:11.5px; font-weight:700; color:var(--teal); font-family:'JetBrains Mono', monospace; margin-bottom:2px;">2026.06</div>
+              <div style="font-size:13.5px; font-weight:700; color:var(--ink); margin-bottom:3px;">전체 공정률 60%</div>
+              <div style="font-size:12.5px; color:var(--ink-muted); line-height:1.55;">1·2호기 상량 완료, 3호기 벽체·LNG 부두·기화송출설비·해저배관 공사 진행.</div>
+            </div>
+            <div style="position:relative; padding-left:22px; padding-bottom:14px; border-left:2px solid var(--line-strong); margin-left:6px;">
+              <span style="position:absolute; left:-6px; top:3px; width:10px; height:10px; border-radius:50%; background:var(--brass); border:2px solid var(--surface);"></span>
+              <div style="font-size:11.5px; font-weight:700; color:var(--teal); font-family:'JetBrains Mono', monospace; margin-bottom:2px;">2026.08~10</div>
+              <div style="font-size:13.5px; font-weight:700; color:var(--ink); margin-bottom:3px;">탱크 조건부 승인 · 특혜 의혹 제기</div>
+              <div style="font-size:12.5px; color:var(--ink-muted); line-height:1.55;">산업부가 2026.08 BS한양 단독 신청 탱크를 조건부 승인(파이낸셜뉴스 2026.10.28). 같은 보도에서 4호기 착공이 2025.11 → 2028년으로 연기된 점 등이 지적됨.</div>
+            </div>
+            <div style="position:relative; padding-left:22px; padding-bottom:0; border-left:2px solid var(--line-strong); margin-left:6px;">
+              <span style="position:absolute; left:-6px; top:3px; width:10px; height:10px; border-radius:50%; background:var(--teal); border:2px solid var(--surface);"></span>
+              <div style="font-size:11.5px; font-weight:700; color:var(--teal); font-family:'JetBrains Mono', monospace; margin-bottom:2px;">2027.12~2029.03</div>
+              <div style="font-size:13.5px; font-weight:700; color:var(--ink); margin-bottom:3px;">상업운전 · 종합준공 목표</div>
+              <div style="font-size:12.5px; color:var(--ink-muted); line-height:1.55;">1·2호기 2027년 12월, 3호기 2028년 12월 상업운전, 2029년 3월 종합준공 목표.</div>
+            </div>
+          </div>
+
+          <div style="margin-top:14px; font-size:11px; color:var(--ink-muted); line-height:1.7;">출처: <a href="https://www.nea-lng.com/site/main/content/lngHubTerminal" target="_blank" rel="noopener noreferrer" style="color:var(--teal);">동북아LNG허브터미널 LNG 허브 터미널 (회사 공식)</a> · <a href="https://www.nea-lng.com/site/main/content/history" target="_blank" rel="noopener noreferrer" style="color:var(--teal);">동북아LNG허브터미널 연혁 (회사 공식)</a> · <a href="https://www.energy-news.co.kr/news/articleView.html?idxno=221842" target="_blank" rel="noopener noreferrer" style="color:var(--teal);">에너지신문 대표 인터뷰 (2026.01.09)</a> · <a href="https://www.mk.co.kr/news/politics/12077355" target="_blank" rel="noopener noreferrer" style="color:var(--teal);">매일경제 묘도 LNG허브 (2026.06.18)</a> · <a href="https://www.fnnews.com/news/202610281017094976" target="_blank" rel="noopener noreferrer" style="color:var(--teal);">파이낸셜뉴스 BS 묘도 LNG 사업 의혹 (2026.10.28)</a> · <a href="https://www.bloter.net/news/articleView.html?idxno=653110" target="_blank" rel="noopener noreferrer" style="color:var(--teal);">블로터 BS그룹 에너지사업 (2026.01.30)</a> · <a href="https://kesis.keei.re.kr/boardDownload.es?bid=0028&amp;list_no=2543&amp;seq=1" target="_blank" rel="noopener noreferrer" style="color:var(--teal);">제16차 장기 천연가스 수급계획 (2026.07)</a></div>
+        </div>
+      </div>
+
+
     </div>
 
     <!-- SUBTAB: LNG배관 -->
@@ -14876,6 +15623,32 @@ document.querySelectorAll(".ind-sub-btn").forEach(btn => {
     if (target) target.style.display = "block";
   });
 });
+
+// LNG터미널 세부 탭 전환 (개요 · 현황 / 터미널별)
+(function () {
+  const btns = document.querySelectorAll(".lng-term-btn");
+  const panels = document.querySelectorAll(".lng-term-panel");
+  if (!btns.length || !panels.length) return;
+  function selectLngTerm(id, scroll) {
+    let found = false;
+    btns.forEach(b => {
+      const on = b.dataset.lngterm === id;
+      if (on) found = true;
+      b.classList.toggle("active", on);
+      b.setAttribute("aria-selected", on ? "true" : "false");
+    });
+    if (!found) return;
+    panels.forEach(p => { p.style.display = p.id === "lng-term-" + id ? "block" : "none"; });
+    if (scroll) {
+      const bar = document.getElementById("lng-terminal-tabs");
+      if (bar && bar.scrollIntoView) bar.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  }
+  btns.forEach(b => b.addEventListener("click", () => selectLngTerm(b.dataset.lngterm, true)));
+  document.querySelectorAll("[data-lngpin]").forEach(pin => {
+    pin.addEventListener("click", () => selectLngTerm(pin.dataset.lngpin, true));
+  });
+})();
 
 // 입찰시장 세부 탭 전환
 document.querySelectorAll(".auc-sub-btn").forEach(btn => {
