@@ -19866,8 +19866,10 @@ renderOffshoreProjectMap();
 (function renderOffshoreSummaryTable() {
   const tbody = document.getElementById("offshore-summary-tbody");
   if (!tbody || typeof OFFSHORE_PROJECTS_DETAIL === "undefined") return;
-  const cleanCap = (s) => (s || "").split("(")[0].trim();
+  const roundNums = (s) => (s || "").replace(/\d+\.\d+/g, m => String(Math.round(parseFloat(m))));
+  const cleanCap = (s) => roundNums((s || "").split("(")[0].trim());
   const cleanCapex = (s) => (s || "").split("(")[0].replace(/\s*규모\s*$/, "").trim();
+  const cleanUnit = (s) => roundNums(s || "-");
   const cleanSponsor = (s) => {
     return (s || "").split(" — ")[0].split(" / 202")[0].trim();
   };
@@ -19878,7 +19880,7 @@ renderOffshoreProjectMap();
       <td style="white-space:nowrap;"><strong>${i + 1}. ${p.tab}</strong></td>
       <td class="num" style="white-space:nowrap;">${cleanCap(ov.capacity)}</td>
       <td class="num" style="white-space:nowrap;">${cleanCapex(ov.capex)}</td>
-      <td class="num" style="white-space:nowrap;">${ov.unitCapex || "-"}</td>
+      <td class="num" style="white-space:nowrap;">${cleanUnit(ov.unitCapex)}</td>
       <td style="font-size:12px; line-height:1.45;">${cleanSponsor(ov.sponsor)}</td>
     </tr>`;
   }).join("") + `<tr class="total-row">
