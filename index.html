@@ -12425,6 +12425,24 @@ svg.svg-chart {
 
       <div id="offshore-project-map-info" class="policy-note" style="display:none; margin-top:8px;"></div>
     </div>
+
+    <div class="panel-card" style="margin-bottom:14px;">
+      <div style="font-size:12px; font-weight:700; color:var(--ink); margin:0 0 8px;">2. 해상풍력 18개소 요약표</div>
+      <div class="data-table-wrap" style="margin-top:0;">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th style="white-space:nowrap;">발전소</th>
+              <th class="num" style="white-space:nowrap;">용량</th>
+              <th class="num" style="white-space:nowrap;">총사업비</th>
+              <th class="num" style="white-space:nowrap;">단위당 사업비</th>
+              <th>사업주</th>
+            </tr>
+          </thead>
+          <tbody id="offshore-summary-tbody"></tbody>
+        </table>
+      </div>
+    </div>
     </div>
 
     <div id="offshore-detail-panel" style="scroll-margin-top:132px; display:none;"></div>
@@ -19844,6 +19862,38 @@ function renderOffshoreProjectMap() {
 }
 
 renderOffshoreProjectMap();
+
+(function renderOffshoreSummaryTable() {
+  const tbody = document.getElementById("offshore-summary-tbody");
+  if (!tbody || typeof OFFSHORE_PROJECTS_DETAIL === "undefined") return;
+  const cleanCap = (s) => (s || "").split("(")[0].trim();
+  const cleanCapex = (s) => (s || "").split("(")[0].replace(/\s*규모\s*$/, "").trim();
+  const cleanSponsor = (s) => {
+    return (s || "").split(" — ")[0].split(" / 202")[0].trim();
+  };
+  const totalMw = 5891;
+  tbody.innerHTML = OFFSHORE_PROJECTS_DETAIL.map((p, i) => {
+    const ov = p.overview || {};
+    return `<tr style="cursor:pointer;" data-proj="${p.id}">
+      <td style="white-space:nowrap;"><strong>${i + 1}. ${p.tab}</strong></td>
+      <td class="num" style="white-space:nowrap;">${cleanCap(ov.capacity)}</td>
+      <td class="num" style="white-space:nowrap;">${cleanCapex(ov.capex)}</td>
+      <td class="num" style="white-space:nowrap;">${ov.unitCapex || "-"}</td>
+      <td style="font-size:12px; line-height:1.45;">${cleanSponsor(ov.sponsor)}</td>
+    </tr>`;
+  }).join("") + `<tr class="total-row">
+    <td>합계 (18개소)</td>
+    <td class="num">${totalMw.toLocaleString()} MW</td>
+    <td class="num">—</td>
+    <td class="num">—</td>
+    <td>—</td>
+  </tr>`;
+  tbody.querySelectorAll("tr[data-proj]").forEach(tr => {
+    tr.addEventListener("click", () => {
+      if (typeof selectOffshoreProject === "function") selectOffshoreProject(tr.dataset.proj);
+    });
+  });
+})();
 
 // ==================== 7. 집단에너지 발전소별 개요·연혁 (전력현황 › LNG 집단에너지) ====================
 function chpPinNo(n) {
