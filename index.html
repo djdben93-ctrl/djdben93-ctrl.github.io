@@ -19087,7 +19087,7 @@ const OFFSHORE_PROJECTS_DETAIL = [
       capexUrl: "https://www.investchosun.com/site/data/html_dir/2026/07/09/2026070980200.html",
       capexSource: "2026.07.10 인베스트조선",
       unitCapex: "약 82.5억 원/MW",
-      supply: "국산 10 MW급 터빈(두산에너빌리티 또는 유니슨 중 선정 방침)",
+      supply: "터빈: 국산 10 MW급 터빈(두산에너빌리티 또는 유니슨 중 선정 방침)",
       finance: "공기업 SPC 출자 + KB국민은행 금융자문 (2026.07 · 약 3조 3,000억 원 금융구조)",
       track: "2025년 1H 해상풍력 경쟁입찰 (공공주도형 최초 신설)",
       schedule: "2026년 3월 REC 계약 목표 → 2029년 4월 착공 → 2032년 8월 준공 목표"
@@ -19554,21 +19554,94 @@ function offshoreSponsorHtml(s) {
   return `${main}<div style="margin-top:4px; font-size:11.5px; color:var(--ink-muted); line-height:1.55;">${src}</div>`;
 }
 
-function offshoreSupplyHtml(s) {
-  const parts = s.split(/\s*\/\s*/).filter(Boolean);
-  const rows = parts.map(p => {
+function offshoreSupplyRows(s) {
+  const parts = String(s || "").split(/\s*\/\s*/).filter(Boolean);
+  const labelMap = { "하부": "하부구조물" };
+  return parts.map(p => {
     const i = p.indexOf(":");
-    if (i > 0 && i <= 14) return [p.slice(0, i).trim(), p.slice(i + 1).trim()];
+    if (i > 0 && i <= 14) {
+      const k = p.slice(0, i).trim();
+      return [labelMap[k] || k, p.slice(i + 1).trim()];
+    }
     return ["기타", p.trim()];
   });
-  const labelMap = { "하부": "하부구조물" };
-  return `<table style="width:100%; border-collapse:collapse; font-size:12.5px; line-height:1.5;">` +
-    rows.map(([k, v], idx) => {
-      const label = labelMap[k] || k;
-      const border = idx === rows.length - 1 ? "" : "border-bottom:1px solid var(--line);";
-      return `<tr><td style="padding:4px 10px 4px 0; color:var(--ink-muted); font-weight:600; vertical-align:top; white-space:nowrap;">${label}</td><td style="padding:4px 0; ${border}">${v}</td></tr>`;
-    }).join("") + `</table>`;
 }
+
+// 2. 사업자 · 지분 표 (발전소별 주주 명세 — ov.sponsor 원문을 항목별 행으로 분리)
+const OFFSHORE_SPONSOR_TABLE = {
+  jeonnam1: {
+    rows: [["SK이노베이션", "51%"], ["CI JN1 Cooperatief U.A.", "49%"]],
+    note: "2025.12 말 · DART 감사보고서"
+  },
+  nakwol: {
+    rows: [["명운산업개발", "시행사: 낙월블루하트"]],
+    note: "2025.12 말 · DART 감사보고서 (최대주주, 지분율 미기재)"
+  },
+  shinanui: {
+    rows: [["미래에너지펀드", "40% (KIAMCO 신탁·농협은행 수탁)"], ["한화오션", "26.33%"], ["한국중부발전", "18.84%"], ["SK이터닉스", "10%"], ["현대건설", "4.83%"]],
+    note: "2026.05.16 변동 · DART 공정위 공시(한화오션·농협은행 신탁) + 언론 보도(나머지)"
+  },
+  wandogeumil: {
+    rows: [["한국남동발전", "51%"], ["그린하버펀드", "48.5%"], ["영림산업", "0.5%"]],
+    note: "2026.08 · 언론 보도 (개발권리 기준, 최종 주주는 2026년 4분기 확정 예정)"
+  },
+  gochang: {
+    rows: [["동촌풍력발전(주)", "사업시행사"], ["디엔아이코퍼레이션", "31%"], ["한국중부발전", "29%"], ["중앙해양공업", "15%"], ["그린에너지", "15%"], ["MYSK", "10%"], ["주민참여", "4% 이상"]],
+    note: "2025.08~09 · 언론 보도"
+  },
+  taean: {
+    rows: [["한국서부발전", "25%"], ["뷔나에너지", "37.5%"], ["CIP", "37.5%"]],
+    note: "2026.07 · 언론 보도 / 2025.12 말 DART 감사보고서: Vena Energy Taean 49.9% · 윈드글로벌서해 49.0% · 한국에코윈드 1.1%"
+  },
+  anma: {
+    rows: [["에퀴스(Equis Wind)", "78.09%"], ["호반산업", "6.64%"], ["한국산업은행", "6.13%"], ["씨에스윈드", "4.38%"], ["대명에너지", "4.11%"], ["대명지이씨", "0.65%"]],
+    note: "2025.12 말 · DART 감사보고서 (동서발전 지분 인수 검토 · 2026.12.07 동서발전·현대건설 MOU)"
+  },
+  yawol: {
+    rows: [["한국남부발전", "40%"], ["두산지오솔루션", "40%"], ["FI 펀드", "20%"]],
+    note: "2026.06 · 언론 보도 / 2025.12 말 DART 감사보고서: KB증권(미래에셋ESG해상풍력일반사모투자신탁2호 신탁업자) 100%"
+  },
+  banditbul: {
+    rows: [["에퀴노르", "Equinor Wind Power AS 100%"]],
+    note: "2025.12 말 · DART 감사보고서 (반딧불이에너지) — 2026.05 사업 중단 · 2026.06 발전사업허가 반납 (한수원 지분 투자 예타 무산)"
+  },
+  southwest: {
+    rows: [["한국해상풍력(주)", "사업시행사"], ["한국전력공사", "25%"], ["한국수력원자력", "12.5%"], ["남동·중부·서부·남부·동서발전", "각 12.5%"]],
+    note: "2025.12 말 · DART 감사보고서"
+  },
+  handong: {
+    rows: [["한국동서발전 컨소시엄", "사업시행사"], ["제주에너지공사", "10%"], ["평대리", "13%"], ["동서발전 컨소시엄", "77%"]],
+    note: "2023.12 · 언론 보도"
+  },
+  dadaepo: {
+    rows: [["코리오", "시행사: 부산해상풍력발전"], ["한국남부발전", "맥쿼리 철수 후 지분 40~60% 참여 추진"]],
+    note: "2026.11 · 언론 보도"
+  },
+  aphae: {
+    rows: [["우리기술", "76.25%"], ["인프라성장투자", "11.18%"], ["NH투자증권", "6.98%"], ["엠디엠인프라투융자", "5.59%"]],
+    note: "2025.12 말 · DART 감사보고서 / 공공주도형 출자 계획: 한국전력기술 10% · 광주도시공사 12% · 전남개발공사 12% — 2025.09 언론 보도"
+  },
+  haesong3: {
+    rows: [["코펜하겐 인프라스트럭쳐 파트너스", "CIP / COP 코리아 · 지분율 미공개"]],
+    note: "2026.09 · 회사 발표 (해송해상풍력발전(주))"
+  },
+  hanbit: {
+    rows: [["명운산업개발", "최대주주 김강학 · 지분율 미기재"], ["비그림파워", "49%"]],
+    note: "2025.12 말 · DART 감사보고서 / 2024.06 언론 보도"
+  },
+  guleopdo: {
+    rows: [["굴업풍력개발", "사업시행사"], ["씨앤아이레저산업", "50%"], ["SK이터닉스", "30%"], ["대우건설", "20%"]],
+    note: "2026.05.01 · DART 공정위 공시(씨앤아이레저산업 50%) / 언론 보도(나머지)"
+  },
+  geumodo: {
+    rows: [["DL에너지", "100%"], ["한국중부발전", "사업권 양도 결정 (2026.11.10 · 2027.01.08 예정)"]],
+    note: "2026.05.01 · DART 공정위 공시"
+  },
+  haeuli2: {
+    rows: [["코펜하겐 인프라스트럭쳐 파트너스", "CIP / COP 코리아 · 지분율 미공개"]],
+    note: "2026.09 · 회사 발표 (해울이해상풍력발전(주))"
+  }
+};
 
 function renderOffshoreProjectDetail(projId) {
   const tabsWrap = document.getElementById("offshore-project-tabs");
@@ -19608,6 +19681,10 @@ function renderOffshoreProjectDetail(projId) {
   const proj = OFFSHORE_PROJECTS_DETAIL.find(p => p.id === activeId) || OFFSHORE_PROJECTS_DETAIL[0];
 
   const ov = proj.overview;
+  const sponsorTable = OFFSHORE_SPONSOR_TABLE[proj.id];
+  const sponsorRows = sponsorTable ? sponsorTable.rows : [["사업자", offshoreSponsorHtml(ov.sponsor)]];
+  const sponsorNote = sponsorTable ? sponsorTable.note : "";
+  const supplyRows = offshoreSupplyRows(ov.supply);
   const timelineHtml = proj.timeline.map((item, idx) => `
     <div style="position:relative; padding-left:22px; padding-bottom:${idx === proj.timeline.length - 1 ? "0" : "14px"}; border-left:2px solid var(--line-strong); margin-left:6px;">
       <span style="position:absolute; left:-6px; top:3px; width:10px; height:10px; border-radius:50%; background:${idx === proj.timeline.length - 1 ? "var(--teal)" : "var(--brass)"}; border:2px solid var(--surface);"></span>
@@ -19633,19 +19710,38 @@ function renderOffshoreProjectDetail(projId) {
           <tbody>
             <tr><th style="width:110px;">설비용량</th><td><strong>${ov.capacity}</strong></td></tr>
             <tr><th>위치 · 해역</th><td>${ov.location}</td></tr>
-            <tr><th>사업자 · 지분</th><td>${offshoreSponsorHtml(ov.sponsor)}</td></tr>
             <tr><th>총사업비</th><td><strong>${ov.capexUrl ? `<a href="${ov.capexUrl}" target="_blank" rel="noopener noreferrer" style="color:inherit; text-decoration:underline; text-underline-offset:3px;"${ov.capexSource ? ` title="${ov.capexSource}"` : ""}>${ov.capex}</a>` : ov.capex}</strong></td></tr>
             <tr><th>단위당 사업비</th><td>${ov.unitCapex}</td></tr>
             <tr><th>금융주선 · PF</th><td>${ov.finance}${ov.lenders ? `<div style="margin-top:6px; font-size:12.5px; line-height:1.6;">${ov.lenders}</div>` : ""}${ov.financeSources ? `<div style="margin-top:4px; font-size:11.5px; color:var(--ink-muted); line-height:1.6;">출처: ${ov.financeSources.map(s => `<a href="${s.url}" target="_blank" rel="noopener noreferrer" style="color:var(--teal);">${s.label}</a>`).join(" · ")}</div>` : ""}${ov.financeNote ? `<div style="margin-top:6px; font-size:11.5px; color:var(--ink-muted); line-height:1.6;">${ov.financeNote}</div>` : ""}</td></tr>
             <tr><th>입찰 · 트랙</th><td>${ov.track}</td></tr>
-            <tr><th>터빈 · 공급망</th><td>${offshoreSupplyHtml(ov.supply)}</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div style="font-size:12px; font-weight:700; color:var(--ink); margin:14px 0 8px;">2. 사업자 · 지분</div>
+      <div class="data-table-wrap" style="margin-bottom:6px;">
+        <table class="data-table">
+          <thead><tr><th style="width:38%;">구분/주주</th><th>지분 · 비고</th></tr></thead>
+          <tbody>
+            ${sponsorRows.map(([who, stake]) => `<tr><td><strong>${who}</strong></td><td>${stake}</td></tr>`).join("")}
+          </tbody>
+        </table>
+      </div>
+      ${sponsorNote ? `<div style="font-size:11.5px; color:var(--ink-muted); line-height:1.55; margin-bottom:18px;">${sponsorNote}</div>` : `<div style="margin-bottom:18px;"></div>`}
+
+      <div style="font-size:12px; font-weight:700; color:var(--ink); margin:14px 0 8px;">3. 터빈 · 공급망</div>
+      <div class="data-table-wrap" style="margin-bottom:18px;">
+        <table class="data-table">
+          <thead><tr><th style="width:120px;">구분</th><th>업체 · 내용</th></tr></thead>
+          <tbody>
+            ${supplyRows.map(([k, v]) => `<tr><td style="color:var(--ink-muted); font-weight:600; white-space:nowrap;">${k}</td><td>${v}</td></tr>`).join("")}
           </tbody>
         </table>
       </div>
 
       ${offshoreFinancingBlock(proj)}
 
-      <div style="font-size:12px; font-weight:700; color:var(--ink); margin:14px 0 10px;">2. 타임라인</div>
+      <div style="font-size:12px; font-weight:700; color:var(--ink); margin:14px 0 10px;">4. 타임라인</div>
       <div style="padding:6px 4px;">
         ${timelineHtml}
       </div>
