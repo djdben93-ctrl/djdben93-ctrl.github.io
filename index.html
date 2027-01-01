@@ -12291,6 +12291,9 @@ svg.svg-chart {
       <span class="section-num">OFFSHORE WIND · 18 PROJECTS</span>
     </div>
 
+    <div class="sub-tabs" id="offshore-project-tabs" role="tablist" aria-label="해상풍력 개요 및 발전소별 세부 목차" style="flex-wrap:wrap; gap:6px; margin-bottom:14px;"></div>
+
+    <div id="offshore-overview-panel">
     <div class="panel-card" style="margin-bottom:14px;">
       <div style="font-size:12px; font-weight:700; color:var(--ink); margin:0 0 8px;">1. 해상풍력 개요</div>
       <div class="data-table-wrap" style="margin-top:0;">
@@ -12422,10 +12425,9 @@ svg.svg-chart {
 
       <div id="offshore-project-map-info" class="policy-note" style="display:none; margin-top:8px;"></div>
     </div>
+    </div>
 
-    <div class="sub-tabs" id="offshore-project-tabs" role="tablist" aria-label="해상풍력 발전소별 세부 목차" style="flex-wrap:wrap; gap:6px; margin-bottom:14px;"></div>
-
-    <div id="offshore-detail-panel" style="scroll-margin-top:132px;"></div>
+    <div id="offshore-detail-panel" style="scroll-margin-top:132px; display:none;"></div>
   </section>
 
   <!-- ==================== 8. 딜 · 구조화 ==================== -->
@@ -19515,25 +19517,41 @@ function offshoreSupplyHtml(s) {
 }
 
 function renderOffshoreProjectDetail(projId) {
-  const proj = OFFSHORE_PROJECTS_DETAIL.find(p => p.id === projId) || OFFSHORE_PROJECTS_DETAIL[0];
   const tabsWrap = document.getElementById("offshore-project-tabs");
+  const overviewPanel = document.getElementById("offshore-overview-panel");
   const panel = document.getElementById("offshore-detail-panel");
   if (!tabsWrap || !panel) return;
 
+  const activeId = projId === "overview" ? "overview" : ((OFFSHORE_PROJECTS_DETAIL.find(p => p.id === projId) || OFFSHORE_PROJECTS_DETAIL[0]).id);
+
   if (!tabsWrap.dataset.rendered) {
-    tabsWrap.innerHTML = OFFSHORE_PROJECTS_DETAIL.map((p, i) =>
-      `<button class="tab-btn offshore-proj-btn${p.id === proj.id ? " active" : ""}" type="button" data-proj="${p.id}" style="padding:7px 12px; font-size:12.5px;">${i + 1}. ${p.tab}</button>`
+    const overviewBtn = `<button class="tab-btn offshore-proj-btn${activeId === "overview" ? " active" : ""}" type="button" data-proj="overview" style="padding:7px 12px; font-size:12.5px;">개요</button>`;
+    const projBtns = OFFSHORE_PROJECTS_DETAIL.map((p, i) =>
+      `<button class="tab-btn offshore-proj-btn${p.id === activeId ? " active" : ""}" type="button" data-proj="${p.id}" style="padding:7px 12px; font-size:12.5px;">${i + 1}. ${p.tab}</button>`
     ).join("");
+    tabsWrap.innerHTML = overviewBtn + projBtns;
     tabsWrap.dataset.rendered = "1";
     tabsWrap.querySelectorAll(".offshore-proj-btn").forEach(btn => {
       btn.addEventListener("click", () => {
         tabsWrap.querySelectorAll(".offshore-proj-btn").forEach(b => b.classList.remove("active"));
         btn.classList.add("active");
         renderOffshoreProjectDetail(btn.dataset.proj);
-        if (typeof highlightOffshoreMapPin === "function") highlightOffshoreMapPin(btn.dataset.proj);
+        if (typeof highlightOffshoreMapPin === "function") highlightOffshoreMapPin(btn.dataset.proj === "overview" ? null : btn.dataset.proj);
       });
     });
+  } else {
+    tabsWrap.querySelectorAll(".offshore-proj-btn").forEach(b => b.classList.toggle("active", b.dataset.proj === activeId));
   }
+
+  if (activeId === "overview") {
+    if (overviewPanel) overviewPanel.style.display = "";
+    panel.style.display = "none";
+    return;
+  }
+
+  if (overviewPanel) overviewPanel.style.display = "none";
+  panel.style.display = "";
+  const proj = OFFSHORE_PROJECTS_DETAIL.find(p => p.id === activeId) || OFFSHORE_PROJECTS_DETAIL[0];
 
   const ov = proj.overview;
   const timelineHtml = proj.timeline.map((item, idx) => `
@@ -19581,7 +19599,7 @@ function renderOffshoreProjectDetail(projId) {
   `;
 }
 
-renderOffshoreProjectDetail("jeonnam1");
+renderOffshoreProjectDetail("overview");
 
 // ==================== 25년 전력현황 원전 8개 단지 세부 (해상풍력 발전소별 개요와 동일 구성) ====================
 const NUCLEAR_PLANTS_DETAIL = [
