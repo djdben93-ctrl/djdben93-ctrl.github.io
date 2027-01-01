@@ -12433,9 +12433,9 @@ svg.svg-chart {
           <thead>
             <tr>
               <th style="white-space:nowrap;">발전소</th>
-              <th class="num" style="white-space:nowrap;">용량</th>
-              <th class="num" style="white-space:nowrap;">총사업비</th>
-              <th class="num" style="white-space:nowrap;">단위당 사업비</th>
+              <th class="num" style="white-space:nowrap;">용량<br><span style="font-weight:400; font-size:10.5px; color:var(--ink-muted);">(MW)</span></th>
+              <th class="num" style="white-space:nowrap;">총사업비<br><span style="font-weight:400; font-size:10.5px; color:var(--ink-muted);">(억 원)</span></th>
+              <th class="num" style="white-space:nowrap;">단위당 사업비<br><span style="font-weight:400; font-size:10.5px; color:var(--ink-muted);">(억 원/MW)</span></th>
               <th>사업주</th>
             </tr>
           </thead>
@@ -19866,10 +19866,30 @@ renderOffshoreProjectMap();
 (function renderOffshoreSummaryTable() {
   const tbody = document.getElementById("offshore-summary-tbody");
   if (!tbody || typeof OFFSHORE_PROJECTS_DETAIL === "undefined") return;
+  const CAPEX_NUM = {
+    jeonnam1: "8,700",
+    nakwol: "23,000",
+    shinanui: "34,000",
+    wandogeumil: "45,000",
+    gochang: "4,000",
+    taean: "50,000",
+    anma: "49,000",
+    yawol: "7,570",
+    banditbul: "50,000~60,000",
+    southwest: "33,000",
+    handong: "5,900",
+    dadaepo: "7,500~8,000",
+    aphae: "4,200",
+    haesong3: "35,000~40,000",
+    hanbit: "22,000",
+    guleopdo: "15,000~18,000",
+    geumodo: "8,600",
+    haeuli2: "40,000"
+  };
   const roundNums = (s) => (s || "").replace(/\d+\.\d+/g, m => String(Math.round(parseFloat(m))));
-  const cleanCap = (s) => roundNums((s || "").split("(")[0].trim());
-  const cleanCapex = (s) => (s || "").split("(")[0].replace(/\s*규모\s*$/, "").trim();
-  const cleanUnit = (s) => roundNums(s || "-");
+  const cleanCap = (s) => roundNums((s || "").split("(")[0]).replace(/\s*MW\s*/g, "").trim();
+  const cleanCapex = (s, id) => CAPEX_NUM[id] || (s || "").split("(")[0].trim();
+  const cleanUnit = (s) => roundNums(s || "-").replace(/^약\s*/, "").replace(/\s*억\s*원\/MW\s*/g, "").replace(/\s*~\s*/g, "~").trim();
   const cleanSponsor = (s) => {
     return (s || "").split(" — ")[0].split(" / 202")[0].trim();
   };
@@ -19879,13 +19899,13 @@ renderOffshoreProjectMap();
     return `<tr style="cursor:pointer;" data-proj="${p.id}">
       <td style="white-space:nowrap;"><strong>${i + 1}. ${p.tab}</strong></td>
       <td class="num" style="white-space:nowrap;">${cleanCap(ov.capacity)}</td>
-      <td class="num" style="white-space:nowrap;">${cleanCapex(ov.capex)}</td>
+      <td class="num" style="white-space:nowrap;">${cleanCapex(ov.capex, p.id)}</td>
       <td class="num" style="white-space:nowrap;">${cleanUnit(ov.unitCapex)}</td>
       <td style="font-size:12px; line-height:1.45;">${cleanSponsor(ov.sponsor)}</td>
     </tr>`;
   }).join("") + `<tr class="total-row">
     <td>합계 (18개소)</td>
-    <td class="num">${totalMw.toLocaleString()} MW</td>
+    <td class="num">${totalMw.toLocaleString()}</td>
     <td class="num">—</td>
     <td class="num">—</td>
     <td>—</td>
